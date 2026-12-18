@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.1](https://img.shields.io/badge/version-2.0.1-black.svg)](CHANGELOG.md)
+[![Version 2.0.2](https://img.shields.io/badge/version-2.0.2-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -21,7 +21,7 @@ Français : [README.fr.md](README.fr.md)
 
 Keywords: UI, UX, product design, mobile UX, installed web app, desktop product, forms, dashboards, landing pages, brand surfaces, accessibility, design review, AI agents.
 
-> **Try it now, no install:** point your agent at [SKILL.md](SKILL.md) and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast. One finding per line: file:line, rule ID, P0 to P3, evidence, correction. Write Not reviewed for what you did not cover. Do not modify anything.”
+> **Try it now, no install:** give your agent the whole folder at the exact commit you reviewed, pin that commit, never [SKILL.md](SKILL.md) alone or a moving branch, and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast. One finding per line: file:line, rule ID, P0 to P3, evidence, correction. Write Not reviewed for what you did not cover. Do not modify anything.”
 
 **Install in one command:**
 
@@ -102,7 +102,7 @@ The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-Honest state: up to 1.3.0 this command found no skill, because the [SKILL.md](SKILL.md) frontmatter did not parse as YAML. The frontmatter is now quoted, and the install was run from a local copy of the corrected folder into a clean project: one skill found, the whole folder installed for Claude Code and Codex. The run from GitHub, and the skill actually triggering in two agents, are still open in [docs/known-gaps.md](docs/known-gaps.md). The installer is a third-party tool with its own policies; this repository sends nothing.
+Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) records install and triggering proof, open blockers and waivers; this README does not recopy that state. The installer is a third-party tool with its own policies; this repository sends nothing.
 
 - **Manual copy, the whole folder travels, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
   - Claude Code: `~/.claude/skills/no-more-ugly/` for every project, or `.claude/skills/no-more-ugly/` inside one project.
@@ -112,7 +112,7 @@ Honest state: up to 1.3.0 this command found no skill, because the [SKILL.md](SK
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.0.1, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.1 release notes](docs/releases/v2.0.1.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 2.0.2, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.2 release notes](docs/releases/v2.0.2.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -167,4 +167,5 @@ Built in the open-source spirit: learn from the best, credit them, improve on na
 MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.1.
+
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.2.

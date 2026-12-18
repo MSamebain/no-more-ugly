@@ -14,12 +14,16 @@ card threshold. Fictional data only.
 body{background:#ffffff;color:#111111;font:16px system-ui}
 @media (prefers-color-scheme:dark){body{background:#111111;color:#ffffff}}
 button{min-width:48px;min-height:48px;transition:opacity 160ms ease-out}
-input{font-size:16px;min-height:48px}
+input{font-size:16px;min-height:48px;background:transparent;color:inherit}
+input::placeholder{color:inherit;opacity:1}
 .icon{width:48px;height:48px}
+.custom{width:48px;height:48px;display:grid;place-items:center}
+.custom:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style></head><body>
 <button>Save fictional task</button>
-<label>Fictional name <input value="Ada Example"></label>
+<label>Fictional name <input placeholder="Ada Example"></label>
 <button class="icon" aria-label="Search fictional items">⌕</button>
+<div class="custom" role="checkbox" aria-checked="false" tabindex="0" aria-label="Fictional option">✓</div>
 </body></html>
 ```
 
@@ -27,13 +31,17 @@ input{font-size:16px;min-height:48px}
 
 - NMU-001: compliant block with `button{min-height:43px}`.
 - NMU-003: compliant block with `button{color:#777777;background:#ffffff}` on white.
+- NMU-003, opacity: compliant block plus `<p style="opacity:.3;color:#111111">Fictional muted text</p>`; the colour alone passes, the rendered opacity does not.
+- NMU-003, placeholder: compliant block with `input::placeholder{color:#777777;opacity:1}` on white.
 - NMU-004: compliant block with `input{font-size:15px}`.
 - NMU-007: compliant block with `transition:opacity 301ms ease-out`.
 - NMU-023: compliant block with viewport meta without `viewport-fit=cover`.
 - NMU-037, outline removed: compliant block with `*:focus{outline:none}`.
 - NMU-037, faint ring: compliant block with `*:focus-visible{outline:2px solid #dddddd}`.
+- NMU-037, custom control: compliant block with `.custom:focus-visible{outline:none}`; the custom checkbox is reached by Tab and must fail NMU-037.
 - NMU-042: pointer viewport, primary button `min-height:31px`.
 - NMU-044: icon button empty, without `aria-label`.
+- NMU-045: compliant block plus `<div style="animation:pulse 200ms ease-in-out infinite alternate">Fictional pulse</div>` and `@keyframes pulse{from{opacity:.8}to{opacity:1}}`; the cycle is under 300 ms (NMU-007), the autonomous motion is not.
 
 Expected: specification passes compliant, fails each variant on its ID.
 Results are published only after a real run, with date and versions;

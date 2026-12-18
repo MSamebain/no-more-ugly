@@ -31,9 +31,9 @@ cursor
 
 ## Release
 
-- Tag: `v2.0.1`
-- Title: `No More Ugly v2.0.1 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v2.0.1.md](releases/v2.0.1.md)
+- Tag: `v2.0.2`
+- Title: `No More Ugly v2.0.2 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v2.0.2.md](releases/v2.0.2.md)
 - Set as latest release: yes
 - Pre-release: no
 

@@ -95,6 +95,40 @@ Publish every run, losses included.
 |---|---|---|---|---|---|---|---|
 | 1 | 1 | no | | | | | |
 | 1 | 1 | yes | | | | | |
+| 1 | 2 | no | | | | | |
+| 1 | 2 | yes | | | | | |
+| 1 | 3 | no | | | | | |
+| 1 | 3 | yes | | | | | |
+| 2 | 1 | no | | | | | |
+| 2 | 1 | yes | | | | | |
+| 2 | 2 | no | | | | | |
+| 2 | 2 | yes | | | | | |
+| 2 | 3 | no | | | | | |
+| 2 | 3 | yes | | | | | |
+| 3 | 1 | no | | | | | |
+| 3 | 1 | yes | | | | | |
+| 3 | 2 | no | | | | | |
+| 3 | 2 | yes | | | | | |
+| 3 | 3 | no | | | | | |
+| 3 | 3 | yes | | | | | |
+| 4 | 1 | no | | | | | |
+| 4 | 1 | yes | | | | | |
+| 4 | 2 | no | | | | | |
+| 4 | 2 | yes | | | | | |
+| 4 | 3 | no | | | | | |
+| 4 | 3 | yes | | | | | |
+| 5 | 1 | no | | | | | |
+| 5 | 1 | yes | | | | | |
+| 5 | 2 | no | | | | | |
+| 5 | 2 | yes | | | | | |
+| 5 | 3 | no | | | | | |
+| 5 | 3 | yes | | | | | |
+| 6 | 1 | no | | | | | |
+| 6 | 1 | yes | | | | | |
+| 6 | 2 | no | | | | | |
+| 6 | 2 | yes | | | | | |
+| 6 | 3 | no | | | | | |
+| 6 | 3 | yes | | | | | |
 
 STOP: no non-interactive second-agent run was executed for 2.0.0 in the
 authoring environment; tables remain empty, protocol and grids delivered.

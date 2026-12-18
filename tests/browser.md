@@ -5,19 +5,27 @@ project with `@playwright/test` installed, set `NMU_BASE_URL`, run there.
 It measures the rendered page at 390 × 844 touch and 1280 × 800 pointer,
 light and dark:
 
-- hit boxes of every link, button, field and `role="button"`: NMU-001 on
-  touch, NMU-042 on pointer (buttons as primary, other controls as dense
-  secondary);
-- contrast of every visible element that holds its own text, colours
-  composited on the effective background: NMU-003;
-- computed font of touch fields: NMU-004;
-- duration plus delay of every transition and animation on the page, not
-  only controls: NMU-007, except selectors listed in `WAIVED_MOTION`, each
-  tied to a waiver ID and cap from the gap register;
-- an accessible name holding a letter or a digit on icon-only links and
-  buttons, so a glyph such as ☰ alone fails: NMU-044;
-- keyboard focus walked with Tab on the pointer viewport, indicator
-  present and at least the card ratio against its surroundings: NMU-037;
+- hit boxes of links, buttons, fields and custom controls (`role` button,
+  checkbox, switch, radio, tab, menu item, option, link, textbox, combobox,
+  slider, spinbutton, `contenteditable`, focusable `tabindex`): at least
+  44 px on touch (NMU-001), 32 px primary and 24 px dense secondary on
+  pointer (NMU-042);
+- contrast of every visible element that holds its own text, placeholder
+  text included, colour alpha and effective `opacity` of the element and
+  its ancestors composited on the effective background: at least 4.5:1
+  (NMU-003);
+- computed font of touch fields: at least 16 px (NMU-004);
+- duration plus delay of every transition and animation cycle on the page,
+  not only controls: at most 300 ms (NMU-007), except selectors listed in
+  `WAIVED_MOTION`, each tied to a waiver ID and cap from the gap register;
+  autonomous animation over 5 s, infinite included, without a documented
+  pause, stop or hide waiver: NMU-045;
+- an accessible name holding a letter or a digit on icon-only controls, so
+  a glyph such as ☰ alone fails: NMU-044;
+- keyboard focus walked through the real Tab sequence on the pointer
+  viewport until it returns to the first stop or ends, custom controls
+  included, indicator present and at least 3:1 against its surroundings
+  (NMU-037);
 - `viewport-fit=cover` in the viewport meta: NMU-023.
 
 Every check is soft: one run lists every failure, not only the first.
@@ -29,8 +37,9 @@ Threshold values are canonical in
 // Every check is soft: one run lists every failure, not only the first.
 const { test, expect } = require('@playwright/test');
 const BASE_URL = process.env.NMU_BASE_URL || 'http://localhost:3000';
-// Selectors excused from NMU-007, each tied to a waiver in the gap register.
-// Empty by default. Example: { selector: '.celebrate', waiver: 'W3', capMs: 600 }
+// Selectors excused from NMU-007 or NMU-045, each tied to a waiver in the
+// gap register. Empty by default.
+// Example: { selector: '.celebrate', waiver: 'W3', capMs: 600 }
 const WAIVED_MOTION = [];
 const VIEWPORTS = [
   { name: 'touch', width: 390, height: 844, hasTouch: true },
@@ -44,7 +53,8 @@ const ratio = (a, b) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
-// Runs in the page: colour parsing, effective background, accessible name.
+// Runs in the page: colour parsing, effective opacity and background,
+// accessible name, stable element signature for the Tab walk.
 const HELPERS = `
   window.__nmu = {
     parse(s) {
@@ -52,20 +62,35 @@ const HELPERS = `
       const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number);
       return { rgb: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 };
     },
+    parseAll(s) {
+      return [...(s || '').matchAll(/rgba?\\(([^)]+)\\)/g)].map((m) => {
+        const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number);
+        return { rgb: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 };
+      });
+    },
+    opacity(el) {
+      let o = 1;
+      for (let n = el; n; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity || '1');
+      return o;
+    },
     bg(el) {
       const layers = [];
       for (let n = el; n; n = n.parentElement) {
         const c = this.parse(getComputedStyle(n).backgroundColor);
-        if (c && c.a > 0) layers.push(c);
-        if (c && c.a === 1) break;
+        const a = c ? c.a * this.opacity(n) : 0;
+        if (c && a > 0) layers.push({ rgb: c.rgb, a });
+        if (a >= 0.999) break;
       }
       let base = [255, 255, 255];
       for (const l of layers.reverse()) base = l.rgb.map((v, i) => v * l.a + base[i] * (1 - l.a));
       return base;
     },
-    fg(el, bg) {
-      const c = this.parse(getComputedStyle(el).color);
-      return c ? c.rgb.map((v, i) => v * c.a + bg[i] * (1 - c.a)) : bg;
+    fg(el, bg, pseudo) {
+      const cs = getComputedStyle(el, pseudo || undefined);
+      const c = this.parse(cs.color);
+      if (!c) return bg;
+      const a = c.a * this.opacity(el) * (pseudo ? parseFloat(cs.opacity || '1') : 1);
+      return c.rgb.map((v, i) => v * a + bg[i] * (1 - a));
     },
     name(el) {
       const by = (el.getAttribute('aria-labelledby') || '').split(/\\s+/)
@@ -78,7 +103,14 @@ const HELPERS = `
     label(el) {
       const id = el.id ? '#' + el.id : '';
       const cls = typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '';
-      return el.tagName.toLowerCase() + id + cls + ' "' + (el.innerText || el.value || '').trim().slice(0, 30) + '"';
+      return el.tagName.toLowerCase() + id + cls + ' "' + (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().slice(0, 30) + '"';
+    },
+    signature(el) {
+      const parts = [];
+      for (let n = el; n && n !== document.body; n = n.parentElement) {
+        parts.unshift(n.tagName + ':' + [...n.parentElement.children].indexOf(n));
+      }
+      return parts.join('/');
     },
   };`;
 for (const vp of VIEWPORTS) {
@@ -94,7 +126,7 @@ for (const vp of VIEWPORTS) {
       const data = await page.evaluate((waived) => {
         const N = window.__nmu;
         const visible = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
-        const controls = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[role="button"]')].filter(visible);
+        const controls = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[role="button"],[role="checkbox"],[role="switch"],[role="radio"],[role="tab"],[role="menuitem"],[role="option"],[role="link"],[role="textbox"],[role="combobox"],[role="slider"],[role="spinbutton"],[contenteditable="true"],[tabindex]:not([tabindex="-1"])')].filter(visible);
         const texts = [...document.querySelectorAll('body *')].filter((el) => visible(el)
           && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
         const ms = (list) => list.split(',').map((d) => parseFloat(d) * (d.includes('ms') ? 1 : 1000));
@@ -103,9 +135,12 @@ for (const vp of VIEWPORTS) {
           const t = ms(cs.transitionDuration), td = ms(cs.transitionDelay);
           const a = ms(cs.animationDuration), ad = ms(cs.animationDelay);
           const total = Math.max(0, ...t.map((d, i) => d + (td[i] || 0)), ...a.map((d, i) => d + (ad[i] || 0)));
+          const iterations = cs.animationIterationCount.split(',').map((x) => x.trim() === 'infinite' ? Infinity : parseFloat(x));
+          const autonomous = Math.max(0, ...a.map((d, i) => d > 0
+            ? (iterations[i] === Infinity ? 999999 : d * (iterations[i] || 1) + (ad[i] || 0)) : 0));
           const w = waived.find((x) => el.matches(x.selector));
-          return { label: N.label(el), total, cap: w ? w.capMs : 300 };
-        }).filter((m) => m.total > 0);
+          return { label: N.label(el), total, autonomous, waived: Boolean(w), cap: w ? w.capMs : 300 };
+        }).filter((m) => m.total > 0 || m.autonomous > 0);
         return {
           meta: document.querySelector('meta[name="viewport"]')?.content || '',
           controls: controls.map((el) => {
@@ -115,11 +150,16 @@ for (const vp of VIEWPORTS) {
               label: N.label(el), tag: el.tagName, w: r.width, h: r.height,
               fontSize: parseFloat(getComputedStyle(el).fontSize),
               named: /[\p{L}\p{N}]/u.test(name),
-              iconOnly: el.matches('a,button,[role="button"]') && !/[\p{L}\p{N}]/u.test(el.innerText || ''),
+              iconOnly: el.matches('a,button,[role="button"],[role="checkbox"],[role="switch"],[role="radio"],[role="tab"],[role="menuitem"],[role="option"],[role="link"]')
+                && !/[\p{L}\p{N}]/u.test(el.innerText || ''),
               primary: el.matches('button,[role="button"],input[type=submit]'),
             };
           }),
-          texts: texts.map((el) => { const bg = N.bg(el); return { label: N.label(el), fg: N.fg(el, bg), bg }; }),
+          texts: [
+            ...texts.map((el) => { const bg = N.bg(el); return { label: N.label(el), fg: N.fg(el, bg), bg }; }),
+            ...[...document.querySelectorAll('input[placeholder],textarea[placeholder]')].filter(visible)
+              .map((el) => { const bg = N.bg(el); return { label: N.label(el) + '::placeholder', fg: N.fg(el, bg, '::placeholder'), bg }; }),
+          ],
           moving,
         };
       }, WAIVED_MOTION);
@@ -138,28 +178,47 @@ for (const vp of VIEWPORTS) {
       }
       for (const m of data.moving) {
         expect.soft(m.total, `NMU-007 duration plus delay ${m.label}`).toBeLessThanOrEqual(m.cap);
+        if (!m.waived) {
+          expect.soft(m.autonomous, `NMU-045 autonomous motion over 5 s without pause, stop or hide ${m.label}`)
+            .toBeLessThanOrEqual(5000);
+        }
       }
-      if (!vp.hasTouch) {
-        // NMU-037: walk the page with Tab, read the indicator of each focused control.
-        for (let i = 0; i < data.controls.length; i++) {
+      if (!vp.hasTouch && data.controls.length) {
+        // NMU-037: walk the real Tab sequence, custom controls included,
+        // until it returns to the first stop or leaves the page. A stop
+        // that cannot be read is counted, never silently skipped.
+        const seen = new Set();
+        let first = null, unmeasured = 0, completed = false;
+        for (let i = 0; i < 500; i++) {
           await page.keyboard.press('Tab');
           const f = await page.evaluate(() => {
             const N = window.__nmu, el = document.activeElement;
             if (!el || el === document.body) return null;
             const cs = getComputedStyle(el);
-            let color = null;
+            const signature = N.signature(el);
             // 'auto' is the browser's own two-tone ring: visible on light and dark.
-            if (cs.outlineStyle === 'auto') return { label: N.label(el), auto: true };
+            if (cs.outlineStyle === 'auto') return { label: N.label(el), signature, auto: true };
+            let color = null;
             if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) color = N.parse(cs.outlineColor);
-            else if (cs.boxShadow !== 'none') color = N.parse(cs.boxShadow);
+            else if (cs.boxShadow !== 'none') color = N.parseAll(cs.boxShadow).at(-1) || null;
             const around = N.bg(el.parentElement || el);
-            return { label: N.label(el), color: color && color.rgb, around };
+            const rendered = color ? color.rgb.map((v, j) => {
+              const a = color.a * N.opacity(el);
+              return v * a + around[j] * (1 - a);
+            }) : null;
+            return { label: N.label(el), signature, color: rendered, around };
           });
-          if (!f) break;
+          if (!f) { if (seen.size) { completed = true; break; } unmeasured++; continue; }
+          if (seen.has(f.signature)) { completed = f.signature === first; break; }
+          if (!first) first = f.signature;
+          seen.add(f.signature);
           if (f.auto) continue;
           expect.soft(f.color, `NMU-037 focus indicator visible ${f.label}`).not.toBeNull();
           if (f.color) expect.soft(ratio(f.color, f.around), `NMU-037 focus contrast ${f.label}`).toBeGreaterThanOrEqual(3);
         }
+        expect.soft(completed, 'NMU-037 Tab sequence completed').toBe(true);
+        expect.soft(unmeasured, 'NMU-037 Tab stops unmeasured').toBe(0);
+        expect.soft(seen.size, 'NMU-037 Tab stops measured').toBeGreaterThan(0);
       }
       await ctx.close();
     });
@@ -183,6 +242,23 @@ rendered measures at two viewports and nothing more:
 - **Backgrounds.** Images and gradients behind text are not composited;
   text over them is measured against the nearest solid colour, so check it
   by hand.
+- **Opacity compositing.** Effective `opacity` of the element and its
+  ancestors is composited for text, placeholder and focus colours. Group
+  compositing where a translucent ancestor contains its own background and
+  text over a patterned page is approximated against the nearest solid
+  background; check that case by hand.
+- **Placeholder.** `::placeholder` colour and opacity are measured where
+  the browser exposes them; a placeholder hidden behind a value is still
+  measured, because it returns when the field empties.
+- **Autonomous motion.** Infinite or over-5 s animation fails NMU-045
+  unless its selector is listed in `WAIVED_MOTION` with a waiver naming
+  the pause, stop or hide control; the specification cannot prove that
+  control works, the human retest does.
+- **Focus walk.** The real Tab sequence is followed for at most 500 stops;
+  a longer sequence, a focus trap that never returns, or stops inside
+  shadow roots and iframes are reported incomplete, not passed. A
+  `box-shadow` indicator is read from its last colour layer; multi-layer
+  decorative shadows need an eye check.
 - **Names.** The accessible name is approximated from `aria-label`,
   `aria-labelledby`, labels, text, image `alt` and `title`; a screen reader
   retest settles it.
@@ -195,7 +271,7 @@ rendered measures at two viewports and nothing more:
 1.66.1, Chromium, fixtures from [fixtures/README.md](fixtures/README.md).
 Compliant passed; each of the seven variants failed on its ID.
 
-**Run 2, 2026-12-18, 2.0.1 specification (above):** Node v22.23.5,
+**Run 2, 2026-12-18, 2.0.1 specification:** Node v22.23.5,
 Playwright 1.63.0, Chromium, same fixtures plus two focus variants and the
 fictional app of [the review example](../examples/review-fictional-app.md).
 Run 1 was replayed first and reproduced.
@@ -218,3 +294,25 @@ The 2.0.0 specification stopped at the first failure in each context and
 accepted a glyph as a name. On the review example app it reported only
 `viewport-fit`; with that fixed, only the burger target on touch. Both
 limits are fixed above.
+
+**Run 3, 2026-12-18, 2.0.2 specification (above):** Node v24.22.1,
+Playwright 1.66.1, Chromium, fixtures from
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository.
+
+| Fixture | Result, 2.0.2 specification |
+|---|---|
+| Compliant, custom checkbox and placeholder included | Pass, 4 of 4 contexts |
+| NMU-001 variant | Fail, NMU-001, target 43 px, touch |
+| NMU-003 variant | Fail, NMU-003, 4.48:1 |
+| NMU-003 opacity variant | Fail, NMU-003, effective opacity composited |
+| NMU-003 placeholder variant | Fail, NMU-003, `::placeholder` measured |
+| NMU-004 variant | Fail, NMU-004, field 15 px, touch |
+| NMU-007 variant | Fail, NMU-007, 301 ms |
+| NMU-023 variant | Fail, NMU-023, `viewport-fit` absent |
+| NMU-037 outline removed | Fail, NMU-037, no indicator |
+| NMU-037 faint ring | Fail, NMU-037, under 3:1 |
+| NMU-037 custom control | Fail, NMU-037, custom checkbox reached by Tab, no indicator |
+| NMU-042 variant | Fail, NMU-042 at 31 px pointer, and NMU-001 on touch |
+| NMU-044 variant | Fail, NMU-044, name empty |
+| NMU-045 variant | Fail, NMU-045, infinite 200 ms cycle, autonomous over 5 s |

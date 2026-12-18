@@ -19,15 +19,27 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | Hero visual | Lowest text contrast 7.05:1, measured from its colours. Rendered headless at 400 × 210: title and promise legible, panel labels not, as expected at that size. GitHub social preview needs a PNG, JPG or GIF, not this SVG | P1 major | Export a 1280 × 640 PNG for the social preview, see [repository-showcase.md](repository-showcase.md); check it once in a real link card | Bounded, partly verified |
 | GitHub repository settings | Description in place with UI and UX, checked 2026-12-18. Topics empty, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): topics, social preview PNG | Open, maintainer action |
 | Evals | Six briefs written, no run scored against baseline | P2 minor | Run one brief without and with the skill, same model and state, publish both scores, losses included | Open |
+| Report contract additions | Operating rules name verdict words PASS, REVISE, ESCALATE and lab/field method labels; the fixed v2 report has no verdict field, no lab/field marker and no named human retester. Adding any of them changes the report contract | P2 minor | Maintainer decision, then version the contract and document SemVer for report changes in CONTRIBUTING.md | Open, decision needed |
+| NMU-001 exceptions | Card cites WCAG 2.5.5 without its equivalent, inline, user-agent and essential exceptions; the browser specification already refuses inline links under threshold and says fix or waive | P2 minor | Maintainer decision: keep stricter applicability, or write bounded exceptions into the card as a behaviour change | Open, decision needed |
 | Applicability rule, over-downgrade risk | In the 1.4.1 rerun, code never called from the reviewed screen (a validation handler with NMU-008, NMU-014 and NMU-038 failures) was reported as debt, not blockers. Correct for that fictional fixture, where nothing calls it; risky on a partial code excerpt. One run | P2 minor | Watch in evals and the second-agent test; if a wired handler is downgraded, the rule requires searching callers before any downgrade | Open, watch |
 
 ## Waivers, with expiry
 
-| ID | Rule masked | Reason | Scope | Alternative proof | Owner | Expiry |
-|---|---|---|---|---|---|---|
-| W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | Rules, retests and checklists written per surface | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
+| ID | Rule masked | Reason | Scope | Cap | Test | Owner | Expiry |
+|---|---|---|---|---|---|---|---|
+| W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | No worked prove claim for those surfaces; announcement states the limit | Second-domain prove case in v2 format, or expiry review renewing with a new reason | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 2.0.2
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Browser specification contrast ignored effective opacity and placeholder text; Tab walk bounded by a partial control list and stopped at the first unread stop; autonomous motion unmeasured | 2.0.2 tests/browser.md and fixtures | Fixture run 2026-12-18, Node v24.22.1, Playwright 1.66.1, Chromium, host project outside the repository: compliant passes 4 of 4 contexts, opacity, placeholder, custom-control focus and infinite-motion variants fail on NMU-003, NMU-003, NMU-037 and NMU-045 |
+| README and llms.txt recopied a stale install state contradicting this register | 2.0.2 coherence pass | Install and triggering state stated only here; READMEs and llms.txt point here |
+| Rule IDs cited without their value; checklist listed P1 cards under Blockers; try-it prompt pointed at SKILL.md alone on a moving branch | 2.0.2 coherence pass | Values next to IDs in references and llms.txt; NMU-044 and NMU-045 under Majors; whole folder at a pinned commit in both READMEs |
+| Repository waiver table lacked cap and test columns required by NMU-032 | 2.0.2 register alignment | W2 carries cap and test; delivery checklist waiver line aligned |
+| 2.0.1 changelog wording claim incomplete | 2.0.2 corrective entry | Residues fixed in 2.0.2, 2.0.1 entry left as recorded |
 
 ## History, fixed in 2.0.1
 

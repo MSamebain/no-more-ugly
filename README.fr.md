@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.1](https://img.shields.io/badge/version-2.0.1-black.svg)](CHANGELOG.md)
+[![Version 2.0.2](https://img.shields.io/badge/version-2.0.2-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -21,7 +21,7 @@ English: [README.md](README.md)
 
 Mots-clés : UI, UX, product design, UX mobile, webapp installée, produit desktop, formulaires, tableaux de bord, landing pages, surfaces de marque, accessibilité, revue design, agents IA.
 
-> **Essayez tout de suite, sans installation :** pointez votre agent sur [SKILL.md](SKILL.md) et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes. Un constat par ligne : fichier:ligne, ID de règle, P0 à P3, preuve, correction. Écris Not reviewed pour ce que tu n'as pas couvert. Ne modifie rien. »
+> **Essayez tout de suite, sans installation :** donnez à votre agent le dossier entier au commit exact que vous avez relu, épinglez ce commit, jamais [SKILL.md](SKILL.md) seul ni une branche qui bouge, et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes. Un constat par ligne : fichier:ligne, ID de règle, P0 à P3, preuve, correction. Écris Not reviewed pour ce que tu n'as pas couvert. Ne modifie rien. »
 
 **Installation en une commande :**
 
@@ -54,7 +54,7 @@ No More Ugly ne promet pas le beau. Il promet le refus : sous le seuil, l'écran
 | État vide sans action | erreur sans réparation |
 | Livraison sans rapport chiffré | pas de chiffres, pas de livraison |
 
-Critères complets : [references/rejection.md](references/rejection.md)
+Critères, sévérités et raisonnement complets : [references/rejection.md](references/rejection.md)
 
 ## Quatre verbes
 
@@ -102,7 +102,7 @@ Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zé
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-État honnête : jusqu'à 1.3.0, cette commande ne trouvait aucun skill, car le frontmatter de [SKILL.md](SKILL.md) ne se lisait pas en YAML. Le frontmatter est désormais entre guillemets, et l'installation a été lancée depuis une copie locale du dossier corrigé dans un projet propre : un skill trouvé, le dossier entier installé pour Claude Code et Codex. Le lancement depuis GitHub, et le déclenchement réel du skill dans deux agents, restent ouverts dans [docs/known-gaps.md](docs/known-gaps.md). L'installeur est un outil tiers avec ses propres règles ; ce dépôt n'envoie rien.
+L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.md) consigne les preuves d'installation et de déclenchement, les bloquants ouverts et les waivers ; ce README ne recopie pas cet état. L'installeur est un outil tiers avec ses propres règles ; ce dépôt n'envoie rien.
 
 - **Copie manuelle, le dossier entier voyage, jamais SKILL.md seul** (ses liens pointent vers `references/`, `checklists/` et `examples/` à côté) :
   - Claude Code : `~/.claude/skills/no-more-ugly/` pour tous les projets, ou `.claude/skills/no-more-ugly/` dans un projet.
@@ -112,7 +112,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.0.1, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.1](docs/releases/v2.0.1.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.0.2, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.2](docs/releases/v2.0.2.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -167,4 +167,5 @@ Esprit open source : apprendre des meilleurs, les créditer, améliorer sur un t
 Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.1.
+
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.2.

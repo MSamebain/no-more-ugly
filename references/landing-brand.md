@@ -24,8 +24,8 @@ measured, conversion tricks that deceive.
 
 - The hero states what it is, for whom, and the next action, readable in
   one glance, primary action visible without scrolling on the target
-  device, target meeting NMU-001 on touch, contrast measured at least
-  NMU-003 over the actual background, image included.
+  device, target meeting 44 px (NMU-001) on touch, contrast measured at least
+  4.5:1 (NMU-003) over the actual background, image included.
 - Proof before superlative: no superlative, no figure, no logo, no
   testimonial without a source the maintainer can show. Numbers state
   their period and source; estimation is marked estimation.
@@ -40,7 +40,7 @@ measured, conversion tricks that deceive.
 - Brand motion may breathe where interface motion must be instant: slower,
   once, in service of the story, never agitating, never looping over the
   call to action, never delaying the useful content. Anything that moves,
-  blinks or scrolls by itself beyond the NMU-045 duration has pause, stop
+  blinks or scrolls by itself beyond 5 s (NMU-045) has pause, stop
   or hide (WCAG 2.2.2).
 - Daily-gesture rules still hold for interactive elements: press feedback,
   menus from their trigger, keyboard instant, exits faster than entries.
@@ -55,7 +55,7 @@ measured, conversion tricks that deceive.
   skill's working thresholds, stated as such, median of three runs on the
   default mobile profile, or the miss registered with its chosen fix
   (NMU-041).
-- Largest contentful paint and layout shift within NMU-041, the
+- Largest contentful paint at most 2.5 s and layout shift under 0.1 (NMU-041), the
   Core Web Vitals "good" bounds, lab or field stated, fonts and hero media budgeted, nothing essential behind a
   script that can fail silently.
 - Semantic structure, heading order, alt text that says something, focus
@@ -69,7 +69,7 @@ measured, conversion tricks that deceive.
   pre-ticked consent, no countdown that resets, no price revealed only at
   the last step where the product knows it earlier.
 - Forms on landing pages obey [forms-dashboards.md](forms-dashboards.md):
-  labels, repairable errors, NMU-004 touch inputs, draft kept, success felt
+  labels, repairable errors, 16 px touch inputs (NMU-004), draft kept, success felt
   at the gesture.
 - Analytics and consent respect the visitor and the law of the market;
   what is measured is stated in the delivery report, nothing is smuggled.

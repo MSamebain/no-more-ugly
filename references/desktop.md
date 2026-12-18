@@ -15,7 +15,7 @@ register, measured report.
   report; a density toggle, when offered, is remembered per user.
 - Pointer targets: at least 32 px high for primary desktop controls, 24 px
   minimum for dense secondary controls with clear spacing, and never below
-  the NMU-001 touch threshold where the same surface is used by touch. These
+  the 44 px touch threshold (NMU-001) where the same surface is used by touch. These
   are this skill's thresholds, assumed as such (NMU-042), never below the
   24 px of WCAG 2.5.8.
 - Long names truncate with the full value reachable, tooltip or detail panel,
@@ -27,7 +27,7 @@ register, measured report.
 ## Keyboard first, instant
 
 - Every daily action is reachable and operable by keyboard alone: logical
-  tab order following the visual order, visible focus meeting NMU-037, focus
+  tab order following the visual order, visible focus meeting 3:1 (NMU-037), focus
   never lost to the body after a dialog, menu or panel closes, focus
   returned to the trigger.
 - Shortcuts for frequent actions, documented in the interface, never
@@ -52,7 +52,7 @@ register, measured report.
 ## Windows, panels, layers
 
 - Panels are born from their edge, popovers and menus from their trigger,
-  dialogs centred with a stated purpose. Entry ease-out within NMU-007, exit
+  dialogs centred with a stated purpose. Entry ease-out within 300 ms (NMU-007), exit
   faster or instant, interruptible.
 - One layer owns the keyboard at a time. A modal traps focus, returns it on
   close, and closing during sending states explicitly whether the gesture

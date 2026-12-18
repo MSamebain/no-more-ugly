@@ -2,6 +2,42 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.0.2 — 2026-12-18
+
+Audit patch from four independent audits of 2.0.1 compiled together. No
+threshold changed, no rule added, report format unchanged. Corrective note:
+the 2.0.1 wording entry said ID-for-number sentences were rewritten; that
+rewrite was incomplete. The residues are fixed here, the 2.0.1 entry stays
+as recorded.
+
+- Browser specification: contrast composites effective `opacity` of the
+  element and its ancestors and measures `::placeholder` text (NMU-003);
+  the Tab walk follows the real sequence to return or end, custom controls
+  included, unmeasured stops counted (NMU-037); focus shadow read from its
+  last colour layer; autonomous animation over 5 s, infinite included,
+  fails without a documented pause, stop or hide waiver (NMU-045). Limits
+  written. Fixtures add opacity, placeholder, custom-control focus and
+  infinite-motion variants; run recorded in tests/browser.md.
+- Coherence: install and triggering state lives only in
+  docs/known-gaps.md, READMEs and llms.txt point there without recopying;
+  values sit next to their IDs in references and llms.txt; delivery
+  checklist lists NMU-044 and NMU-045 as P1 majors, not blockers; try-it
+  prompts give the whole folder at a pinned commit, never SKILL.md alone;
+  French parity, counts paragraph, evals result skeleton (36 rows) and
+  tests README pointer-viewport wording fixed.
+- Cards and register: compact card index without threshold values;
+  NMU-003 method and applicability name placeholder and effective opacity;
+  NMU-006 non-applicability clarified, reduced-motion state with animation
+  removed; NMU-037 method names the real Tab sequence; NMU-041 method
+  labels lab median and field percentile; NMU-045 test links the browser
+  specification. Repository waiver table aligned on NMU-032: cap and test
+  columns, W2 capped to no worked prove claim for the waived surfaces.
+  Frontmatter `metadata.version` quoted.
+- Not changed, maintainer decision still open: report verdict word,
+  lab/field marker and named human retester would change the report v2
+  contract; NMU-001 WCAG 2.5.5 exceptions would change applicability.
+  Both are registered in docs/known-gaps.md, neither is silently applied.
+
 ## 2.0.1 — 2026-12-18
 
 Verification of 2.0.0. No threshold changed, no rule added, report format unchanged.

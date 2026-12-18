@@ -15,7 +15,7 @@ Every module gets a written class before interface code. The class decides which
 Rules:
 
 - The class is stated in the delivery report, per module touched. Unsettled class: STOP and ask, with a recommendation.
-- A B or C screen still owes safe areas, legible type, NMU-001 targets and a visible way back. Degraded never means careless.
+- A B or C screen still owes safe areas, legible type, 44 px targets (NMU-001) and a visible way back. Degraded never means careless.
 - Promoting B to A is a product decision with its own proof loop, not a responsive accident.
 
 Worked example: [examples/mobile-classification.md](../examples/mobile-classification.md)
@@ -36,7 +36,7 @@ Mobile adaptation is fenced by its breakpoint: desktop stays identical, pixel fo
 
 Local numbers flatter. Budgets are measured on the deployed preview, real network, real shell:
 
-- Lighthouse mobile performance at least 80, accessibility at least 90, on the preview URL, not localhost: median of three runs, default mobile profile (NMU-041). Layout shift under 0.1, largest contentful paint at most NMU-041.
+- Lighthouse mobile performance at least 80, accessibility at least 90, on the preview URL, not localhost: median of three runs, default mobile profile (NMU-041). Layout shift under 0.1, largest contentful paint at most 2.5 s (NMU-041).
 - Installed web app shell loads usefully before secondary data; request count before the useful screen reported.
 - A budget missed on preview is a major, recorded in the gap register with its chosen fix, never rounded up in the report.
 
@@ -44,10 +44,10 @@ Local numbers flatter. Budgets are measured on the deployed preview, real networ
 
 - **No side menu by default on mobile.** Bottom bar for main screens, a More page for secondary screens, clients, projects, settings, account.
 - Count taps per screen before and after. Report both. Main screens in one tap, creation in one tap, search in one tap.
-- Creation in the thumb zone, central or bottom, meeting NMU-001, with a visible label or, when icon-only, an accessible name (NMU-044).
+- Creation in the thumb zone, central or bottom, meeting 44 px (NMU-001), with a visible label or, when icon-only, an accessible name (NMU-044).
 - Visible back on secondary screens. Permanent screen title, truncated cleanly, never hidden to save space.
 - Active state readable without opening anything. Small accent touch, label kept.
-- Badges for waiting work, review queue, open tasks, legible at a glance, meeting NMU-021 text.
+- Badges for waiting work, review queue, open tasks, legible at a glance, meeting 11 px text (NMU-021).
 - Desktop may keep its sidebar. Say clearly what is mobile-only and never degrade desktop to fix mobile.
 
 ## Safe areas, the silent killer
@@ -60,8 +60,8 @@ Local numbers flatter. Budgets are measured on the deployed preview, real networ
 
 ## Touch
 
-- Targets meeting NMU-001, full column width where possible, 46 to 52 px for primary navigation rows. Native apps: 44 pt on iOS, 48 dp on Android, as their platform guidance asks.
-- Inputs meeting NMU-004 on touch iOS, anti-zoom.
+- Targets meeting 44 px (NMU-001), full column width where possible, 46 to 52 px for primary navigation rows. Native apps: 44 pt on iOS, 48 dp on Android, as their platform guidance asks.
+- Inputs meeting 16 px (NMU-004) on touch iOS, anti-zoom.
 - No hover-only action. No sticky hover states on touch.
 - No HTML5 drag and drop on touch. It captures the finger and kills the tap. Fine pointers only.
 - Veils and overlays must physically avoid covering menu items. A full-screen close veil under a panel will intercept taps when stacking shifts.

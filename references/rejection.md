@@ -2,6 +2,56 @@
 
 Canonical rule cards. Threshold values live here only; other files cite the ID. Below a blocker threshold, remake, never decorate. A verdict needs rule, applicability evidence on this surface, and one correction; otherwise write a hypothesis. A suspicion never raises severity.
 
+## Card index
+
+One line per card: ID, title, severity. Threshold values live only in the cards below.
+
+- NMU-001 — Touch target — P0
+- NMU-002 — Home-indicator zone — P0
+- NMU-003 — Text contrast — P0
+- NMU-004 — Touch input font — P0
+- NMU-005 — Mobile side menu — P0
+- NMU-006 — Keyboard animation — P0
+- NMU-007 — Daily-gesture duration — P0
+- NMU-008 — Gesture feedback — P0
+- NMU-009 — Toast focus — P0
+- NMU-010 — Loading indicator — P0
+- NMU-011 — Loading completion — P0
+- NMU-012 — Empty state — P0
+- NMU-013 — Error state — P0
+- NMU-014 — Lost gesture — P0
+- NMU-015 — Delivery report — P0
+- NMU-016 — Counted taps — P1
+- NMU-017 — Title back active state — P1
+- NMU-018 — Accent surfaces — P1
+- NMU-019 — Popover origin motion — P1
+- NMU-020 — Blocking secondary loading — P1
+- NMU-021 — Bottom-bar legibility — P1
+- NMU-022 — Touch hover/drag — P1
+- NMU-023 — Safe areas — P1
+- NMU-024 — Illustration standard — P1
+- NMU-025 — Desktop journey — P1
+- NMU-026 — Forms — P1
+- NMU-027 — Tables and dashboards — P1
+- NMU-028 — Landing and brand claims — P1
+- NMU-029 — Installed web app — P1
+- NMU-030 — Same-state proof — P1
+- NMU-031 — Triple proof — P1
+- NMU-032 — Waiver expiry — P1
+- NMU-033 — Intent gate — P1
+- NMU-034 — Already-good screen — P1
+- NMU-035 — Not reviewed — P1
+- NMU-036 — Token role — P1
+- NMU-037 — Focus indicator — P0
+- NMU-038 — Submission and role guard — P0
+- NMU-039 — Reduced motion — P1
+- NMU-040 — Colour alone — P1
+- NMU-041 — Preview budgets — P1
+- NMU-042 — Pointer target — P1
+- NMU-043 — Fictional data — P1
+- NMU-044 — Icon-only name — P1
+- NMU-045 — Autonomous motion — P1
+
 ## Operating rules
 
 - **Severities.** P0 blocker: the screen is remade, not embellished, not shipped. P1 major: fixed in the same lot as the work that touched it. P2 minor: fixed when the surface is touched, otherwise registered with its chosen fix. P3 polish: only after blockers and majors are clean; rebounds, halos, micro-strokes play once, never loop on a work screen, and reduced motion removes them.
@@ -42,8 +92,8 @@ Canonical rule cards. Threshold values live here only; other files cite the ID. 
 - **Threshold:** At least 4.5:1, light and dark, including large text.
 - **Severity:** P0
 - **Source:** WCAG 1.4.3 AA; stricter large text
-- **Method:** Computed colours composited on effective background.
-- **Applies when:** Visible text under threshold either theme.
+- **Method:** Computed colours and effective opacity composited on effective background; placeholder text included.
+- **Applies when:** Visible text, placeholder included, under threshold either theme.
 - **Does not apply when:** Unused token/unreachable state: debt.
 - **Verdict example:** `Card.vue:9 — NMU-003 — P0 — visible 3.2:1 — darken.`
 - **Hypothesis example:** `tokens.css:4 — NMU-003 — hypothesis — unused token 3.2:1.`
@@ -83,7 +133,7 @@ Canonical rule cards. Threshold values live here only; other files cite the ID. 
 - **Source:** NMU, assumed
 - **Method:** Trigger by keyboard; inspect computed transition.
 - **Applies when:** Keyboard-triggered change animates.
-- **Does not apply when:** Pointer-only decorative change; reduced-motion state.
+- **Does not apply when:** Pointer-only decorative change; reduced-motion state with animation removed.
 - **Verdict example:** `src/Menu.vue:8 — NMU-006 — P0 — keyboard open animates 160 ms — instant.`
 - **Hypothesis example:** `src/Menu.vue:8 — NMU-006 — hypothesis — trigger path not tested.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
@@ -484,7 +534,7 @@ Canonical rule cards. Threshold values live here only; other files cite the ID. 
 - **Threshold:** At least 3:1 against surroundings and visible.
 - **Severity:** P0
 - **Source:** WCAG 1.4.11 AA; WCAG 2.4.7 AA
-- **Method:** Keyboard focus; computed indicator and surrounding colours.
+- **Method:** Real Tab sequence; indicator, opacity, surroundings computed.
 - **Applies when:** Rendered focus indicator invisible or under threshold.
 - **Does not apply when:** No keyboard-focusable control in scope.
 - **Verdict example:** `src/Button.vue:14 — NMU-037 — P0 — focus ring 1.8:1 — strengthen ring.`
@@ -536,7 +586,7 @@ Canonical rule cards. Threshold values live here only; other files cite the ID. 
 - **Threshold:** Lighthouse performance ≥80, accessibility ≥90, CLS <0.1, LCP ≤2.5s.
 - **Severity:** P1
 - **Source:** NMU, assumed; Core Web Vitals
-- **Method:** Median three deployed-preview runs.
+- **Method:** Lab: median three deployed-preview runs; field: percentile and period named.
 - **Applies when:** Preview misses budget.
 - **Does not apply when:** No preview: not verified.
 - **Verdict example:** `preview:1 — NMU-041 — P1 — accessibility 84 median — fix then rerun.`
@@ -594,7 +644,7 @@ Canonical rule cards. Threshold values live here only; other files cite the ID. 
 - **Verdict example:** `src/Carousel.vue:12 — NMU-045 — P1 — auto-scroll 12 s, no pause — add pause.`
 - **Hypothesis example:** `src/Carousel.vue:12 — NMU-045 — hypothesis — duration not observed.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [motion](../tests/motion.md)
+- **Test:** [motion](../tests/motion.md), [browser](../tests/browser.md)
 
 ## Living gap register
 
