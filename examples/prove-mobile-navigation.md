@@ -10,9 +10,9 @@ Findings:
 - mobile navigation — NMU-022 — P1 — draggable rows captured finger — disable drag on touch
 Hypotheses:
 - installed landscape and keyboard — NMU-023 — hypothesis — not verified on real phone — human retest
-Waivers: 1; W1 human retest, expiry 2027-01-31
-Not reviewed: final finger proof on installed app; landscape; keyboard
-Human retest: six gestures at end of this report
+Waivers: 0; W1 closed 2026-12-18 by maintainer finger retest, global result OK
+Not reviewed: landscape; keyboard, not separately reported
+Human retest: six gestures at end of this report; maintainer reported global OK on 2026-12-18, no gesture-by-gesture detail supplied
 
 
 A complete `prove` report, run retrospectively with No More Ugly 1.1.0 on a real
@@ -31,9 +31,10 @@ can prove it.
 reliably one-handed, and the first bottom-bar attempt put its buttons in the
 home-indicator zone.
 
-**After: PASS on code evidence, ESCALATE to the human for the finger retest.** Blockers fixed in code and counted,
-automated tests green, desktop untouched. Final proof still belongs to a real
-finger on the installed app, listed precisely at the end. Not claimed here.
+**After: PASS, finger proof reported by the maintainer on 2026-12-18.** Blockers fixed in code and counted,
+automated tests green, desktop untouched. The maintainer ran the human retest
+on the installed app and reported a global OK; no gesture-by-gesture detail
+was supplied, so none is claimed here.
 
 ## 1. Classification before coding
 
@@ -152,8 +153,8 @@ The menu buttons are slightly too low."
 | Gap | Severity | Chosen fix | State |
 |---|---|---|---|
 | Folder management read-only on mobile | Polish, class C assumed | Desktop keeps create, rename, members | Open, bounded, said in the interface |
-| Final finger proof on the installed app | Major until done | Human retest below | **Not verified by the agent** |
-| Landscape and keyboard behaviour | Major | Insets applied in code | **Not verified on a real phone** |
+| Final finger proof on the installed app | Major until done | Human retest below | **Closed 2026-12-18, maintainer global OK** |
+| Landscape and keyboard behaviour | Major | Insets applied in code | **Not separately reported** |
 
 No gap was closed by wording. Each is either fixed and counted, or open and
 named.
@@ -175,6 +176,10 @@ does not claim otherwise. The retest that closes the proof:
 
 If one element stays mute, name that element. "It does not work" restarts the
 loop; "More does not answer" closes it in one fix.
+
+Result, recorded 2026-12-18: the maintainer reported the retest OK, global
+result only. Waiver W1 is closed on that word; landscape and keyboard were not
+separately reported and stay named as such above.
 
 ## 9. Lesson retained
 

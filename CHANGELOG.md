@@ -15,6 +15,8 @@ Additions:
 - Browser test specifications and fictional fixtures in Markdown blocks, measuring rendered page; static specifications keep written limits.
 - Eval fixtures and frozen answer grids committed before runs; empty results stay empty.
 - Second-domain prove template, empty, awaiting real maintainer material; waiver W2 expiry 2027-01-31.
+- Maintainer finger retest of the mobile prove report closed 2026-12-18, global OK, waiver W1 retired to history.
+- Fictional-app review test published: grid sealed before review, 11 of 11 planted defects found, 0 false positives, 3 of 3 traps kept as hypotheses, bias stated.
 
 ## 1.4.1 — 2026-12-18
 

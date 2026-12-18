@@ -15,7 +15,6 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| Prove report | Human phone retest, six precise gestures, still open; the report says so in its own text | P1 major, waived | Maintainer retest on the installed web app, result dated in the prove report, gaps named if any | Waiver W1, see below |
 | Proof breadth | Before-and-after cases and the prove report come from one product and one day; desktop, forms, dashboards and landing references ship without a worked prove case yet | P1 major, waived | State it in the announcement; second-domain prove case, form or dashboard, anonymised | Waiver W2, see below |
 | Hero visual | Lowest text contrast 7.05:1, measured from its colours. Rendered headless at 400 × 210: title and promise legible, panel labels not, as expected at that size. GitHub social preview needs a PNG, JPG or GIF, not this SVG | P1 major | Export a 1280 × 640 PNG for the social preview, see [repository-showcase.md](repository-showcase.md); check it once in a real link card | Bounded, partly verified |
 | GitHub repository settings | Description in place with UI and UX, checked 2026-12-18. Topics empty, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): topics, social preview PNG | Open, maintainer action |
@@ -26,7 +25,6 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | ID | Rule masked | Reason | Scope | Alternative proof | Owner | Expiry |
 |---|---|---|---|---|---|---|
-| W1 | Prove report human retest | The report states plainly that the finger proof is not done; nothing is claimed | examples/prove-mobile-navigation.md only | 72 of 72 app tests and build green, recorded in the report | Maintainer | 2027-01-31 |
 | W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | Rules, retests and checklists written per surface | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
@@ -38,6 +36,8 @@ An expired waiver equals failure: at expiry it is renewed with a new reason or t
 | Threshold values repeated outside canonical cards | 2.0.0 rule cards NMU-001 to NMU-045 | Cards carry threshold, source, method, applicability |
 | Report format not comparable line by line | 2.0.0 fixed report fields | SKILL.md, checklists, examples aligned |
 | Browser measures absent | 2.0.0 Playwright specification and fictional fixtures | Results recorded only after real run; otherwise not run |
+| Prove report human retest, waiver W1 | Maintainer finger retest on installed app, 2026-12-18 | Global result OK reported by maintainer; no gesture-by-gesture detail supplied, landscape and keyboard not separately reported |
+| Skill untested on a fictional app with planted defects | 2.0.0 fictional review, examples/review-fictional-app.md | Grid sealed before review: 11 of 11 planted found with correct ID and severity, 0 false positives, 3 of 3 traps kept as hypotheses, one run, fixture author knows the rules |
 
 ## History, fixed in 1.4.1
 

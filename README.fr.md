@@ -78,6 +78,7 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
 6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
 7. [Audit localisé, IDs de règles](examples/audit-file-line.md) — constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
+8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 0 faux positif, pièges gardés en hypothèses, biais écrit.
 
 ## Pourquoi pas un skill design plus grand ?
 

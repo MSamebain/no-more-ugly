@@ -24,8 +24,9 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 - [Animation](references/animation.md), [Colour](references/color.md), [Loading](references/loading.md), [States](references/states.md): durations and origins, small touches and contrast, honest progress, complete states and stress protocols break, state-machine, viewport-audit.
 
 ## Proof
-- [Prove report: mobile navigation](examples/prove-mobile-navigation.md): complete prove run, human retest still open and named.
+- [Prove report: mobile navigation](examples/prove-mobile-navigation.md): complete prove run, maintainer finger retest closed 2026-12-18, global OK.
 - [Located audit example](examples/audit-file-line.md): rule IDs, triple proof, waiver, Not reviewed.
+- [Fictional app review test](examples/review-fictional-app.md): sealed grid, 11 of 11 planted found, 0 false positives, traps as hypotheses.
 - [Delivery checklist](checklists/delivery.md) · [Review checklist](checklists/review.md)
 - [Prompts to try](examples/prompts.md) · [Mobile classification](examples/mobile-classification.md) · [Gap register](examples/gap-register.md)
 - [Copyable test specifications](tests/README.md) · [Evals against baseline](tests/evals.md)
