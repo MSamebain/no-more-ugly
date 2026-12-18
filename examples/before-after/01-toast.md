@@ -23,7 +23,7 @@ Contrast: white on the raw brand pink measured 3.28:1, refused for text. Toast b
 | Emission | after network calls | at the gesture |
 | Entry | 240 ms, 12 px | 480 ms, 32 px, controlled overshoot |
 | Badge | 22 px, tinted | 36 px, full accent background |
-| Total motion | about 460 ms, unseen | capped 600 ms, felt |
+| Total motion | not reconstructed: entry 240 ms, ring 280 ms, check 200 ms, sequence not recorded; unseen | capped 600 ms, felt |
 | White text contrast | not applicable, ink text | 4.75:1 measured |
 
 ## What the agent must retain

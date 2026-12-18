@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-black.svg)](CHANGELOG.md)
+[![Version 1.4.0](https://img.shields.io/badge/version-1.4.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -21,7 +21,7 @@ Français : [README.fr.md](README.fr.md)
 
 Keywords: UI, UX, product design, mobile UX, installed web app, desktop product, forms, dashboards, landing pages, brand surfaces, accessibility, design review, AI agents.
 
-> **Try it now, no install:** point your agent at [SKILL.md](SKILL.md) and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast, classify blocker, major, polish, and do not modify anything.”
+> **Try it now, no install:** point your agent at [SKILL.md](SKILL.md) and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast. One finding per line: file:line, rule ID, P0 to P3, evidence, correction. Write Not reviewed for what you did not cover. Do not modify anything.”
 
 **Install in one command:**
 
@@ -46,7 +46,8 @@ No More Ugly does not promise beauty. It promises refusal: below the threshold, 
 | Navigation in the home-indicator zone | any target the system gesture can steal |
 | Animation on a keyboard action | any |
 | Daily-gesture animation too long | over 300 ms, undocumented exception |
-| Toast emitted after network calls | feedback must start at the gesture |
+| Focus indicator | under 3:1 or invisible |
+| Toast emitted after network calls | feedback must start at the gesture, success never claimed before it is true |
 | Invisible loading indicator | zero-length arc, no minimum segment, fake 100% |
 | Mobile side menu imposed | no one-handed alternative |
 | Accent colour on whole surfaces | small touches only, semantic colours preserved |
@@ -59,7 +60,7 @@ Full criteria, severities and reasoning: [references/rejection.md](references/re
 
 Four verbs maximum. Each is something a human can say and an agent can execute with the same proof loop.
 
-- **`review`** — audit a screen against the thresholds. Findings classified blocker, major, polish, each with measure, threshold and proposed fix. No modification without being asked.
+- **`review`** — audit a screen against the thresholds. Findings classified P0 blocker, P1 major, P2 minor, P3 polish, each with rule ID, measure, threshold and proposed fix. No modification without being asked.
 - **`refuse`** — remake what fails. Fix blockers and majors inside the authorised scope, never change business rules, then re-verify every touched criterion.
 - **`mobile`** — turn a desktop-thought interface into daily mobile product. One hand, bottom bar and More page by default, safe areas, taps counted before and after.
 - **`prove`** — prove the delivery. Delivery checklist, measured numbers, honest limits, precise human retest. Never claim a test that did not happen.
@@ -100,7 +101,7 @@ The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-Honest state: this one-command install is documented and its structure checked against the skill format, name in [SKILL.md](SKILL.md) frontmatter matching the folder, but it has not yet been executed in a clean environment on two agents. That verification is an open blocker in [docs/known-gaps.md](docs/known-gaps.md). Until it closes, the manual copy below is the proven path.
+Honest state: up to 1.3.0 this command found no skill, because the [SKILL.md](SKILL.md) frontmatter did not parse as YAML. The frontmatter is now quoted, and the install was run from a local copy of the corrected folder into a clean project: one skill found, the whole folder installed for Claude Code and Codex. The run from GitHub, and the skill actually triggering in two agents, are still open in [docs/known-gaps.md](docs/known-gaps.md). The installer is a third-party tool with its own policies; this repository sends nothing.
 
 - **Manual copy, the whole folder travels, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
   - Claude Code: `~/.claude/skills/no-more-ugly/` for every project, or `.claude/skills/no-more-ugly/` inside one project.
@@ -110,7 +111,7 @@ Honest state: this one-command install is documented and its structure checked a
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 1.3.0, see [CHANGELOG.md](CHANGELOG.md) and the [v1.3.0 release notes](docs/releases/v1.3.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 1.4.0, see [CHANGELOG.md](CHANGELOG.md) and the [v1.4.0 release notes](docs/releases/v1.4.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -118,7 +119,7 @@ Trust check: the skill is Markdown only, plus this README illustration. Read the
 
 - **The agent does not trigger the skill.** Name it: "with No More Ugly", and point at the copied `SKILL.md` once. Check the folder name is exactly `no-more-ugly` and the frontmatter `name` matches.
 - **Reference links do not resolve.** SKILL.md was copied alone. Copy the whole folder; references, checklists and examples travel beside it.
-- **The one command fails or installs elsewhere.** Its clean-environment verification is still open, see [docs/known-gaps.md](docs/known-gaps.md). Fall back to the manual copy above, the proven path, and report the exact error in an issue.
+- **The one command says "No valid skills found".** The frontmatter does not parse: check that the `description` line of `SKILL.md` is quoted. Otherwise fall back to the manual copy above and report the exact error in an issue.
 - **The agent loads everything and dilutes the thresholds.** It ignored the router: restate "route first, three references maximum, state the route".
 - **Findings without measures.** Refuse the report: triple proof, rule ID, evidence, correction, or hypothesis labelled. No numbers, no delivery.
 
@@ -143,7 +144,7 @@ Tests you can copy into your project: [tests/README.md](tests/README.md)
 ## References
 
 - [Rejection](references/rejection.md) — thresholds, severities, gap register, bounded exceptions
-- [Mobile](references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets
+- [Mobile](references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets, installed web app manifest and update
 - [Animation](references/animation.md) — frequency, durations, origins, toast, interruption
 - [Colour](references/color.md) — small touches, contrast, light and dark
 - [Loading](references/loading.md) — real dominant, capped ramp, honest progress
@@ -152,7 +153,7 @@ Tests you can copy into your project: [tests/README.md](tests/README.md)
 - [Forms and dense dashboards](references/forms-dashboards.md) — labels, repairable errors, natural input confirmed, tables, figures with period and source
 - [Landing and brand](references/landing-brand.md) — brand rules, lab first, hero proof, motion that breathes, no dark patterns
 - [Design context](references/design-context.md) — light product and design context template from your own product, known limits, lessons from corrections
-- [Product archetypes](references/product-archetypes.md) — twelve short archetypes, dominant risks, mandatory states, thresholds to prove
+- [Product archetypes](references/product-archetypes.md) — thirteen short archetypes, dominant risks, mandatory states, thresholds to prove
 
 ## Contributing
 
@@ -160,7 +161,7 @@ Propose a rejection criterion with proof: a real anonymised case, a measure, a t
 
 ## Credits and licence
 
-Built in the open-source spirit: learn from the best, credit them, improve on narrow, lived ground. Inspirations and their licences are listed in [CREDITS.md](CREDITS.md). No code, text, capture or command vocabulary copied. Principles synthesised, examples original and anonymised, thresholds our own.
+Built in the open-source spirit: learn from the best, credit them, improve on narrow, lived ground. Inspirations and their licences are listed in [CREDITS.md](CREDITS.md). No code, text, capture or command vocabulary copied. Principles synthesised, examples original and anonymised. Thresholds are chosen and assumed by this skill; where a public standard sets the number, it is named in CREDITS.md.
 
 MIT licence. See [LICENSE](LICENSE).
 

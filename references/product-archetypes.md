@@ -1,9 +1,9 @@
 # Product archetypes, consulted before generating
 
-Twelve short archetypes, curated and dated. Consult before building,
+Thirteen short archetypes, curated and dated. Consult before building,
 cite the dominant risks retained in the intent gate, then prove against
 the thresholds. An archetype is a risk list, not a style, not a palette,
-not a template to copy. Status: active, reviewed 2026-12-18. An archetype
+not a template to copy. Status: active, reviewed 2026-12-18; AI output and conversation added in 1.4.0. An archetype
 that stops matching lived products is marked deprecated, never silently
 edited into a different one.
 
@@ -21,6 +21,7 @@ edited into a different one.
 | Commerce and checkout | Pay without surprise | Price revealed late, pre-ticked consent, double submission | Payment error repairable, draft kept, success explicit | No dark pattern, totals early, idempotent retry |
 | Team and permissions | Invite, assign, restrict | Role guards only hidden buttons, sensitive fields leaked to roles | Wrong role direct URL, expired invite, empty team | Refusal tested as much as success, direct-URL guards |
 | Internal admin | Operate, correct, audit, dense desktop | Density copied to mobile, bulk action uncounted, no audit trail | Selection counted, empty queue, error with repair | Keyboard journey, counted selection, register updated |
+| AI output and conversation | Ask, read a generated answer, act on it, many times a day | Fake progress while streaming, no stop, no retry, generated figure without source, answer acted on before it is read | Streaming, stopped, failed with retry, empty answer, long answer | Stop and retry reachable in one tap, figures sourced or marked generated (NMU-027), action confirmed before it runs |
 
 ## How to use
 

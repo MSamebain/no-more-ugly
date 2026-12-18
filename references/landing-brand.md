@@ -39,7 +39,9 @@ measured, conversion tricks that deceive.
 
 - Brand motion may breathe where interface motion must be instant: slower,
   once, in service of the story, never agitating, never looping over the
-  call to action, never delaying the useful content.
+  call to action, never delaying the useful content. Anything that moves,
+  blinks or scrolls by itself for more than 5 s has pause, stop or hide
+  (NMU-045, WCAG 2.2.2).
 - Daily-gesture rules still hold for interactive elements: press feedback,
   menus from their trigger, keyboard instant, exits faster than entries.
 - Reduced motion wins, always: static composition carries the same message.
@@ -50,10 +52,11 @@ measured, conversion tricks that deceive.
 
 - Budgets measured on the deployed preview, not localhost: Lighthouse
   mobile performance at least 80 and accessibility at least 90 as this
-  skill's working thresholds, stated as such, or the miss registered with
-  its chosen fix.
-- Largest content painted early, layout shift under 0.1 as a working
-  target, fonts and hero media budgeted, nothing essential behind a
+  skill's working thresholds, stated as such, median of three runs on the
+  default mobile profile, or the miss registered with its chosen fix
+  (NMU-041).
+- Largest contentful paint at most 2.5 s and layout shift under 0.1, the
+  Core Web Vitals "good" bounds, lab or field stated, fonts and hero media budgeted, nothing essential behind a
   script that can fail silently.
 - Semantic structure, heading order, alt text that says something, focus
   visible, zoom 200%, dark or forced-colours checked where the brand

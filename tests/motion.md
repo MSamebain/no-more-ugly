@@ -50,7 +50,7 @@ function durationsOver(limit) {
 test('duration tokens stay under caps', () => {
   assert.ok(tokenMs('--motion-fast') <= 140)
   assert.ok(tokenMs('--motion-base') <= 180)
-  assert.ok(tokenMs('--motion-slow') <= 240)
+  assert.ok(tokenMs('--motion-slow') <= 220) // SKILL.md: daily 120 to 220 ms
 })
 
 test('no hard-coded duration over 300ms outside documented toast exception', () => {
@@ -61,9 +61,12 @@ test('no hard-coded duration over 300ms outside documented toast exception', () 
   }
 })
 
-test('keyboard is instant: no transition on focus-visible or shortcut-opened layers', () => {
+test('keyboard is instant: no transition on focus-visible', () => {
   assert.ok(!/:focus-visible[^{]*\{[^}]*transition/.test(all),
     'keyboard focus must not animate')
+})
+
+test('reduced motion is handled', () => {
   assert.match(all, /prefers-reduced-motion/,
     'reduced motion must crush durations and stop rotation and ramps')
 })

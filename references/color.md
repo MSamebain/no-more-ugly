@@ -15,7 +15,7 @@ Semantic colours survive the accent: missing field, alert, overdue, warning, ove
 ## Contrast, measured
 
 - Text at least 4.5:1, light and dark separately, measured with a ratio function, never estimated by eye.
-- Focus indicator at least 3:1.
+- Focus indicator at least 3:1 against its surroundings (NMU-037).
 - White text on an accent background must be checked per accent choice. A brand pink at 3.28:1 with white is refused for text; darken the toast background shade until white passes 4.5:1, visibly the same colour, ratio reported.
 - Ink check on a pink badge may beat white. Choose by ratio, state the choice.
 
@@ -42,4 +42,4 @@ Offer a short, careful palette with a strong default, plus free hex entry when t
 
 ## Never colour alone
 
-State, priority, error and progress always carry text, icon, position or counter as well. Colour is the touch, not the message.
+State, priority, error and progress always carry text, icon, position or counter as well. Colour is the touch, not the message (NMU-040).

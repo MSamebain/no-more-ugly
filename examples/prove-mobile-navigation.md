@@ -12,11 +12,11 @@ can prove it.
 
 ## Verdict
 
-**Before: REFUSE.** Blocker. The primary navigation could not be tapped
+**Before: REVISE, P0, refused.** The primary navigation could not be tapped
 reliably one-handed, and the first bottom-bar attempt put its buttons in the
 home-indicator zone.
 
-**After: ship with a named human retest.** Blockers fixed in code and counted,
+**After: PASS on code evidence, ESCALATE to the human for the finger retest.** Blockers fixed in code and counted,
 automated tests green, desktop untouched. Final proof still belongs to a real
 finger on the installed app, listed precisely at the end. Not claimed here.
 

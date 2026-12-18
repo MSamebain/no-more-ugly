@@ -4,11 +4,11 @@ One prompt per capability. Point your agent at this skill first, then say the ve
 
 ## No install, try it now
 
-> Read SKILL.md from No More Ugly, then review this screen. Count taps to each main screen, measure targets and contrast in light and dark, classify blocker, major, polish, with measure, threshold and proposed fix. Do not modify anything.
+> Read SKILL.md from No More Ugly, then review this screen. Count taps to each main screen, measure targets and contrast in light and dark. One finding per line: file:line, rule ID, P0 to P3, evidence, correction. Write Not reviewed for what you did not cover. Do not modify anything.
 
 ## review
 
-> Review this screen with No More Ugly. Count the taps to each main screen, measure targets and contrast in light and dark, classify findings blocker, major, polish, with measure, threshold and proposed fix. Do not modify anything.
+> Review this screen with No More Ugly. Count the taps to each main screen, measure targets and contrast in light and dark, classify findings P0 to P3 with rule ID, measure, threshold and proposed fix. Do not modify anything.
 
 ## refuse
 

@@ -23,6 +23,17 @@ Bring data: measurements, user consequence, cases where the current threshold is
 - A rule with no threshold and no observable test.
 - Copied code, text, captures or command vocabulary from other projects. Credit inspirations, synthesise principles, write your own.
 
+## Before a release: self-check gestures
+
+Nothing executes in this repository, so these are gestures the maintainer runs by hand, in a clean folder, before tagging. Each one caught a real failure in 1.3.0.
+
+- **Frontmatter parses.** Read the block between the two `---` lines of `SKILL.md` with any strict YAML parser. A colon followed by a space inside an unquoted description breaks it: keep the description quoted.
+- **The installer finds the skill.** In an empty folder, list the skills of the repository with the documented installer and its list option. One skill, `no-more-ugly`, or the release waits.
+- **Tables render.** Every Markdown table has as many cells in its delimiter row as in its header row; check the rendered page on GitHub.
+- **Links resolve.** Every relative link points to a file that exists.
+- **Specifications fail when they should.** Copy each test specification into a fictional fixture, run it once compliant and once with one value just under its threshold. It must pass, then fail.
+- **Counts match.** Rules, verbs, archetypes, rule IDs and version are the same in SKILL.md, both READMEs, llms.txt and the changelog.
+
 Contributions arrive under MIT, with proof. The maintainer's refusal is motivated, that is the principle of the product.
 
 Maintainers: repository description, topics, release and social preview settings are recorded in [docs/repository-showcase.md](docs/repository-showcase.md).

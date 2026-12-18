@@ -14,20 +14,22 @@ this audit changes nothing, so the baseline only has to be stated.
 ## Findings, ranked and capped
 
 ```text
-src/nav/BottomBar.vue:42 — NMU-001 — P0 — target 38 px high, labels 6 px
-  from the edge inside the home-indicator zone — real safe-area inset,
-  46 px targets, labels fully above the indicator.
-src/nav/BottomBar.vue:17 — NMU-023 — P1 — fixed bar without
-  safe-area-inset-bottom, viewport-fit absent from index.html:6 —
-  viewport-fit=cover, insets on every fixed bar, landscape included.
+src/nav/BottomBar.vue:42 — NMU-002 — P0 — labels 6 px from the screen
+  edge, inside the home-indicator zone, taps stolen — real safe-area
+  inset, labels fully above the indicator.
+src/nav/BottomBar.vue:44 — NMU-001 — P0 — target 38 px high — 46 px
+  targets, full column width.
 src/tasks/validate.js:88 — NMU-008 — P0 — toast emitted after three
   awaited calls, perceived as nothing — emit at the gesture, replace on
   failure, replay every time.
 src/tasks/TaskList.vue:120 — NMU-012 — P0 — empty state, illustration
   only, no action — create-first action, sober figure or none.
-src/settings/AccentPicker.vue:54 — NMU-003 — P1 — accent text measured
+src/settings/AccentPicker.vue:54 — NMU-003 — P0 — accent text measured
   3.1:1 in light theme (fictional figure, example) — darkened derived
   variant at least 4.5:1, adjustment announced.
+src/nav/BottomBar.vue:17 — NMU-023 — P1 — fixed bar without
+  safe-area-inset-bottom, viewport-fit absent from index.html:6 —
+  viewport-fit=cover, insets on every fixed bar, landscape included.
 ```
 
 Each finding carries triple proof: the rule and its ID, the measure

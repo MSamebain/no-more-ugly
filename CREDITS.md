@@ -11,13 +11,27 @@ Built in the open-source spirit: learn from the best, credit them, improve on na
 
 - **Taste Skill** by Leonxlnx, MIT licence. Lessons kept: visual proof in the README, browser-checked finish gate as an idea, multilingual README, one-command installation, evals baseline without the skill against with it, honest scoring. Not kept: page-generation kit, scripts, browser dependency, marketing-site centre, random direction draw, archive images not covered by the licence.
 - **frontend-design** by Anthropic, Apache 2.0 licence for that skill folder. Lessons kept: one sharp instruction file, distinctive direction, defaults are not choices, intent plan before execution, boldness concentrated in one place. Not kept: new-page centre, no measured refusal gate, cliché lists as copied.
-- **web-design-guidelines** by Vercel Labs, rules repository MIT; verified 2026-12-18, no licence file found in the vercel-labs/agent-skills repository, so the lesson only is kept and nothing is reused from it. Lessons kept: terse file and line findings, atomic rules with stable IDs, review separated from fixing, pinned snapshot over floating rules. Not kept: fetched rules that can move between runs, the rule list itself, framework bias at the centre.
+- **web-design-guidelines** by Vercel Labs; verified 2026-12-18, no licence file found in the vercel-labs/agent-skills repository, so no licence is assumed: the lesson only is kept and nothing is reused from it. Lessons kept: terse file and line findings, atomic rules with stable IDs, review separated from fixing, pinned snapshot over floating rules. Not kept: fetched rules that can move between runs, the rule list itself, framework bias at the centre.
 - **unslop** by Damir Sokolovsky, CC BY 4.0 licence. Lessons kept: audit before editing, direction in five lines shown before passes with a validation stop, already good equals do not redesign, before and after as proof. Not kept: content licence for a software skill, redesign centre, helper scripts, commercial offer in the README. CC BY 4.0 credit visible here; no text reused.
 - **anti-ui-slop** by UIZZE in github/awesome-copilot, MIT licence. Lessons kept: product-specific contract, required states, hard finish gate, free core without account, router by intention to one playbook. Not kept: reference catalogue and optional paid MCP as centre, figures without method.
 - **awesome-design-md** by VoltAgent and contributors, MIT licence verified 2026-12-18 in the repository licence file. Lessons kept: one file an agent can drop into a project, fixed design-context format, tokens with roles, known limits written. Not kept: brand imitation catalogue; MIT covers its texts and cedes no third-party brand, and no brand file is shipped here.
 - **jakubkrehel/skills**, MIT licence verified 2026-12-18 in the repository licence file. Lessons kept: design-engineering polish as a discipline, named stress protocols break, state-machine and viewport-audit, capped ranked report with Not reviewed explicit. Not kept: seventeen separate skills, autonomous runs without review.
 - **ibelick/ui-skills** and **ibelick/skills**, MIT licences verified 2026-12-18 in each repository licence file. Lessons kept: short must and never rules, triple proof per finding, router three references maximum, context generated from the user's own product. Not kept: CLI or MCP loading unpinned remote instructions, stack dependencies imposed.
 - **no-slop-ui** by Leo Stehlik, MIT licence. Lessons kept: buried actions and hard-to-scan tables as named failures, review surface for dashboards, same-state before-and-after proof with counted useful density, few verdict words. Not kept: narrow table and dashboard centre, one taste erected as law, ready-made palettes.
+
+## Public standards behind some thresholds
+
+Numbers this skill did not invent, named so a reader can check them. The
+skill may be stricter than the source; where it is, the threshold says so.
+
+- **WCAG 2.2** (W3C): text contrast 4.5:1 (1.4.3), non-text and focus
+  contrast 3:1 (1.4.11), target size 44 px (2.5.5, AAA) and 24 px (2.5.8,
+  AA), use of colour (1.4.1), reflow at 320 px and 200% (1.4.10, 1.4.4),
+  dragging alternative (2.5.7), status messages (4.1.3).
+- **Apple Human Interface Guidelines**: 44 pt minimum hit target.
+- **Core Web Vitals** (Google): layout shift under 0.1 as the "good" bound.
+- Observed platform behaviour, not a standard: iOS Safari zooms on focus
+  into an input whose text is under 16 px.
 
 ## Adoption lessons from component libraries
 

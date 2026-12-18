@@ -21,7 +21,7 @@ Useful screen before everything loads. Honest progress after.
 When real progress stalls, a slow simulated ramp is allowed for perceived quality, dosed honestly:
 
 - Visible start, about 8%.
-- Asymptotic slowdown, time constant about 4 seconds: roughly 26% at 1 s, 41% at 2 s, 60% at 4 s, 79% at 8 s.
+- Asymptotic slowdown, time constant about 4 seconds: roughly 26% at 1 s, 40% at 2 s, 60% at 4 s, 79% at 8 s: 8 + 82 × (1 − e^(−t/4)).
 - Cap at 90% until loading truly ends. Real progress always dominant, if real passes the ramp, follow real, itself capped at 90% before the end.
 - Never backwards. Frank completion at 100% only at real end, about 380 ms, then fade.
 - Failure: immediate disappearance plus visible error. Never a fake 100%, never a frozen line.

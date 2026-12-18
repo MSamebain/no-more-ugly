@@ -1,10 +1,42 @@
 # Changelog
 
-Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
+Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and later; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
+
+## 1.4.0 — 2026-12-18
+
+An audit applying the skill to itself. Packaging fixed, every blocker sourced, seven thresholds that had no ID now have one, two rules added, and one blocker narrowed so it never asks for a lie. Behaviour changes are listed first; the maintainer decisions behind them were taken on the auditor's recommendations and are named as such.
+
+Behaviour changes:
+
+- NMU-008 now reads gesture feedback: first feedback at the gesture, success at once only for a reversible action with undo, pending then confirmed for irreversible or financial actions. Before, it asked for success at the gesture everywhere.
+- New rule IDs, never renumbered: NMU-037 focus indicator under 3:1 (P0), NMU-038 double submission or hidden-button role guard (P0), NMU-039 reduced motion ignored, NMU-040 colour alone, NMU-041 budget missed on preview, NMU-042 desktop pointer target, NMU-043 real names in test data, NMU-044 icon-only control without name, NMU-045 motion over 5 s without pause (P1). Each existed as a threshold without an ID, except NMU-044 and NMU-045, new from WCAG 4.1.2 and 2.2.2.
+- NMU-003 stays at 4.5:1 for large text too, stricter than WCAG AA by choice, now written.
+- A documented exception is a waiver: same fields, same expiry rules. NMU-007 now reads "over 300 ms without a waiver".
+- NMU-024 is a verdict only against a written asset standard or a human refusal; otherwise a hypothesis. NMU-022 cites touch surfaces, NMU-025 pointer surfaces.
+- Budgets: Lighthouse median of three runs on the default mobile profile; largest contentful paint at most 2.5 s added beside layout shift under 0.1.
+
+Additions without new thresholds:
+
+- Rejection reference: source column for every blocker, measuring methods for contrast, targets, durations, taps, Lighthouse and web vitals.
+- Mobile: native units, 44 pt iOS and 48 dp Android; permissions asked at the gesture, never at first launch. States: right-to-left in the break protocol. Archetypes: AI output and conversation, thirteen in all.
+- CONTRIBUTING: release self-check gestures, written as text, nothing executes in the repository.
+- Hero visual: refusal line painted under the text, toast label centred, caption off the card edge.
+
+Fixes:
+
+- SKILL.md frontmatter quoted: up to 1.3.0 the description did not parse as YAML, and the one-command install reported no valid skill. Verified after the fix: PyYAML and js-yaml parse it, and the installer finds and installs the skill from a local copy.
+- SKILL.md no longer sends the agent to an unpinned remote branch when a link does not resolve.
+- Blockers table in the rejection reference rendered as plain text, delimiter row fixed.
+- Located audit example: NMU-003 is a blocker, findings ranked P0 first, NMU-001 and NMU-002 split.
+- Targets specification: false pass on a 14 px input and false failure on any component containing an input fixed, checked on fictional fixtures; limits written.
+- Motion specification aligned with the 220 ms daily cap of SKILL.md; reduced motion in its own test.
+- Ramp figure at 2 s corrected to 40%, formula written.
+- First-use prompts aligned with the located report format; severities P0 to P3 in the review verb.
+- Credits: public standards behind some thresholds named; Vercel entry no longer states a licence it could not find.
 
 ## 1.3.0 — 2026-12-18
 
-The trust mechanics lot: the best of the neighbouring skills, reformulated and credited, none of their content, commands or machinery copied. Proof that can be checked line by line, routed, waived properly and evaluated against baseline.
+The trust mechanics lot: ideas from neighbouring skills, reformulated and credited, none of their content, commands or machinery copied. Proof that can be checked line by line, routed, waived properly and evaluated against baseline.
 
 - SKILL.md: ten non-negotiable rules at the head; router by intention, one verb, at most three references; intent gate before building, direction in five lines with validation stop, already good equals do not redesign; learn from corrections as dated rules.
 - Rejection: stable rule IDs NMU-001 to NMU-036, severity mapping P0 blocker, P1 major, P2 minor, P3 polish; triple proof per finding or hypothesis labelled; same-state before-and-after proof with counted useful density; waivers with reason, scope and expiry, expired or useless waiver equals failure, counted in every report.

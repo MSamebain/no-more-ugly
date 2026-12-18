@@ -8,17 +8,39 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| GitHub repository settings | Description still without UI and UX, topics not confirmed in place, no tag, no release, no social preview | Blocker | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): description, topics, tag and release v1.3.0 with notes, social preview from the hero visual | Open, maintainer action |
-| One-command install | Documented and structure-checked, never executed in a clean environment on two agents | Blocker | Test in a clean environment on two agents, record exact result and paths, fix or withdraw the command before sharing | Open, not verified |
-| Prove report | Human phone retest, six precise gestures, still open; proof final at the finger not verified by the agent | Blocker | Maintainer retest on the installed web app, result dated in the prove report, gaps named if any | Open, human retest |
-| External read-through | No outside reader has installed and run a review unaided | Blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open |
+| One-command install | Up to 1.3.0 the SKILL.md frontmatter did not parse as YAML and the installer reported no valid skill. Frontmatter quoted in 1.4.0; installer run from a local copy of the corrected folder: one skill found, whole folder installed for Claude Code and Codex | P0 blocker | Run the documented command from GitHub in a clean project, then trigger one review in two agents; record exact result and paths | Open: fix verified locally; GitHub run and agent triggering not verified |
+| External read-through | No outside reader has installed and run a review unaided | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open |
 
-## Majors, registered and bounded
+## Majors and minors, registered and bounded
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| Proof breadth | Before-and-after cases and the prove report come from one product and one day; desktop, forms, dashboards and landing references ship without a worked prove case yet | Major | State it in the announcement; second-domain prove case, form or dashboard, anonymised, after sharing | Bounded, announced |
-| Hero visual | True light vector since 1.2.0, promise UI and UX, small-text contrast at least 4.5:1 measured from its colours; not yet checked rendered at social-preview small size | Major | Maintainer checks small-size legibility when setting the social preview | Bounded |
+| Prove report | Human phone retest, six precise gestures, still open; the report says so in its own text | P1 major, waived | Maintainer retest on the installed web app, result dated in the prove report, gaps named if any | Waiver W1, see below |
+| Proof breadth | Before-and-after cases and the prove report come from one product and one day; desktop, forms, dashboards and landing references ship without a worked prove case yet | P1 major, waived | State it in the announcement; second-domain prove case, form or dashboard, anonymised | Waiver W2, see below |
+| Hero visual | Lowest text contrast 7.05:1, measured from its colours. Rendered headless at 400 × 210: title and promise legible, panel labels not, as expected at that size. GitHub social preview needs a PNG, JPG or GIF, not this SVG | P1 major | Export a 1280 × 640 PNG for the social preview, see [repository-showcase.md](repository-showcase.md); check it once in a real link card | Bounded, partly verified |
+| GitHub repository settings | Description still without UI and UX, topics not confirmed in place, no tag, no release, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): description, topics, tag and release v1.4.0 with notes, social preview PNG | Open, maintainer action |
+| Evals | Six briefs written, no run scored | P2 minor | Run one brief without and with the skill, same model and state, publish both scores, losses included | Open |
+
+## Waivers, with expiry
+
+| ID | Rule masked | Reason | Scope | Alternative proof | Owner | Expiry |
+|---|---|---|---|---|---|---|
+| W1 | Prove report human retest | The report states plainly that the finger proof is not done; nothing is claimed | examples/prove-mobile-navigation.md only | 72 of 72 app tests and build green, recorded in the report | Maintainer | 2027-01-31 |
+| W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | Rules, retests and checklists written per surface | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
+
+An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 1.4.0
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| SKILL.md frontmatter not valid YAML, installer found no skill | 1.4.0 audit lot | PyYAML and js-yaml parse it; installer lists and installs the skill from a local copy |
+| Blockers table rendered as plain text, 4 header cells over 3 delimiter cells | 1.4.0 audit lot | Cell counts equal in every table of the repository |
+| Located audit example marked a blocker P1 and was not ranked | 1.4.0 audit lot | NMU-003 P0, findings ranked P0 first |
+| Targets specification passed a 14 px input and failed any component containing an input | 1.4.0 audit lot | Fictional fixtures: compliant passes, 14 px and 15 px inputs fail |
+| Thresholds without source or method, seven thresholds without rule ID | 1.4.0 audit lot | Source column, measuring methods, NMU-037 to NMU-045 |
+| Success toast required before network even on irreversible actions | 1.4.0 audit lot | NMU-008 narrowed: pending then confirmed for irreversible or financial actions |
+| SKILL.md sent the agent to an unpinned remote branch | 1.4.0 audit lot | Agent asks the human for the whole folder at the reviewed commit |
 
 ## History, fixed in 1.3.0
 

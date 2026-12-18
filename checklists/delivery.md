@@ -12,11 +12,12 @@ Before delivering interface work. Every box is observable or measurable. A box t
 ## Blockers
 
 - [ ] Every touch target at least 44 px, none inside the home-indicator gesture zone.
-- [ ] Text contrast measured at least 4.5:1 in light and dark separately. Focus at least 3:1 and visible.
+- [ ] Text contrast measured at least 4.5:1 in light and dark separately. Focus at least 3:1 and visible (NMU-037).
+- [ ] Icon-only controls have an accessible name (NMU-044). Nothing moves by itself for more than 5 s without pause (NMU-045).
 - [ ] Touch inputs at least 16 px on iOS.
 - [ ] No animation on keyboard actions or shortcuts. Search typing instant.
 - [ ] Daily-gesture durations at most 300 ms, or documented exception with cap and test.
-- [ ] Toast starts at the gesture, perceptible, replays every time, never steals focus. Errors sober.
+- [ ] Feedback starts at the gesture: success at once only when reversible with undo, otherwise pending then confirmed. Toast perceptible, replays every time, never steals focus. Errors sober.
 - [ ] Loading indicator visible from the start, real progress dominant, ramp capped at 90%, no fake 100%, no frozen indicator.
 - [ ] Empty states have a clear action. Errors say what failed, what was kept, what to do.
 - [ ] No silent loss of a user gesture. Transient failure replayed where idempotent, never for creation.
@@ -52,7 +53,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Useful screen before secondary data. Comments and details on demand.
 - [ ] Request count before and after reported. Background indicator honest.
 - [ ] Empty, loading, error, success, offline, extremes checked: long names, huge counters, 200% zoom.
-- [ ] Drafts preserved, double submissions guarded, role guards on direct URL.
+- [ ] Drafts preserved, double submissions guarded, role guards on direct URL (NMU-038). Test data fictional, no real names (NMU-043).
 
 ## Desktop, forms, dashboards, landing
 

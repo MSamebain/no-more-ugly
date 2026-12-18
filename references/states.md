@@ -29,15 +29,15 @@ Perceptible, immediate at the gesture, once. See the toast rules in [animation.m
 
 ## Test data: fictional, worst realistic, never real names
 
-- Test, seed, screenshot and example data are fictional, always. No real client, project, person or place names in code, fixtures, placeholders, tips or examples. A real name in a placeholder is a leak with good typography.
+- Test, seed, screenshot and example data are fictional, always (NMU-043). No real client, project, person or place names in code, fixtures, placeholders, tips or examples. A real name in a placeholder is a leak with good typography.
 - Fictional does not mean easy: use the worst realistic data. Very long names, accents, ligatures, apostrophes, empty fields, huge counters, one item, thousands of items, dates at boundaries.
 - Anonymised real cases are welcome as before-and-after proof, with names, figures and screens changed so nobody can be recognised.
 
 ## Robustness
 
-- Double submissions guarded, comment, duplicate, validate, new note.
+- Double submissions guarded, comment, duplicate, validate, new note (NMU-038).
 - Validation circuit idempotent, retry does not duplicate status or comment.
-- Role guards on direct URL, not only hidden buttons.
+- Role guards on direct URL, not only hidden buttons (NMU-038).
 - Draft reset when context changes, a form must never save onto the wrong project.
 - Simultaneous saves detected, remote modification surfaced.
 - Logout and session expiry purge state completely.
@@ -46,7 +46,7 @@ Perceptible, immediate at the gesture, once. See the toast rules in [animation.m
 
 Three protocols, run in Markdown and captures, no tooling required. Each ends with findings by rule ID or an explicit Not reviewed.
 
-- **Break.** Worst realistic data on purpose: longest names with accents and ligatures, empty fields, one item, thousands of items, huge counters, zero and negative amounts, dates at boundaries, content in a second language with longer words. The screen survives readable, or the finding is written with the exact data that broke it.
+- **Break.** Worst realistic data on purpose: longest names with accents and ligatures, empty fields, one item, thousands of items, huge counters, zero and negative amounts, dates at boundaries, content in a second language with longer words, and a right-to-left language where the product ships one: mirrored layout, icons that point the right way, numbers kept readable. The screen survives readable, or the finding is written with the exact data that broke it.
 - **State-machine.** Every state on one throwaway page or route: empty, one item, full, loading, error, offline, success, disabled, read-only, wrong role, expired session. States that cannot be reached are listed as unreachable, which is itself a finding when users can reach them.
 - **Viewport-audit.** Widths from 320 px to desktop in stated steps, portrait and landscape, 200% zoom, dark separately. At each width: targets, safe areas, overlap, horizontal scroll, title and back visible. Captures annotated with width and measure.
 

@@ -36,7 +36,7 @@ Mobile adaptation is fenced by its breakpoint: desktop stays identical, pixel fo
 
 Local numbers flatter. Budgets are measured on the deployed preview, real network, real shell:
 
-- Lighthouse mobile performance at least 80, accessibility at least 90, on the preview URL, not localhost.
+- Lighthouse mobile performance at least 80, accessibility at least 90, on the preview URL, not localhost: median of three runs, default mobile profile (NMU-041). Layout shift under 0.1, largest contentful paint at most 2.5 s.
 - Installed web app shell loads usefully before secondary data; request count before the useful screen reported.
 - A budget missed on preview is a major, recorded in the gap register with its chosen fix, never rounded up in the report.
 
@@ -44,7 +44,7 @@ Local numbers flatter. Budgets are measured on the deployed preview, real networ
 
 - **No side menu by default on mobile.** Bottom bar for main screens, a More page for secondary screens, clients, projects, settings, account.
 - Count taps per screen before and after. Report both. Main screens in one tap, creation in one tap, search in one tap.
-- Creation in the thumb zone, central or bottom, labelled or unmistakable, at least 44 px.
+- Creation in the thumb zone, central or bottom, at least 44 px, with a visible label or, when icon-only, an accessible name (NMU-044).
 - Visible back on secondary screens. Permanent screen title, truncated cleanly, never hidden to save space.
 - Active state readable without opening anything. Small accent touch, label kept.
 - Badges for waiting work, review queue, open tasks, legible at a glance, at least 11 px text.
@@ -60,7 +60,7 @@ Local numbers flatter. Budgets are measured on the deployed preview, real networ
 
 ## Touch
 
-- Targets at least 44 px, full column width where possible, 46 to 52 px for primary navigation rows.
+- Targets at least 44 px, full column width where possible, 46 to 52 px for primary navigation rows. Native apps: 44 pt on iOS, 48 dp on Android, as their platform guidance asks.
 - Inputs at least 16 px on touch iOS, anti-zoom.
 - No hover-only action. No sticky hover states on touch.
 - No HTML5 drag and drop on touch. It captures the finger and kills the tap. Fine pointers only.
@@ -92,6 +92,9 @@ The centre is the installed web app, so the install itself is gated:
   and dark where the platform allows it.
 - Shell: the installed app opens usefully before secondary data, offline
   state says what works and what does not, never a blank shell.
+- Permissions: notifications, location or camera are asked at the gesture
+  that needs them, with the reason in words, never at first launch. A
+  refusal leaves the rest of the app usable and says how to change it.
 - Update: a new version reaches the installed app by a stated path, prompt
   or silent refresh on next launch, never a stale shell serving old
   viewports forever. Closing and reopening the installed app is part of

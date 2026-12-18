@@ -1,15 +1,15 @@
 ---
 name: no-more-ugly
-description: UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure.
+description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: Mathieu Delahousse
 ---
 
 # No More Ugly
 
-This file is the entry point; it travels with its folder. References, checklists and examples are read on demand from the same folder: if you copied SKILL.md alone and a link does not resolve, fetch the whole folder, or read the file at the same path in the public repository, before claiming a rule does not exist.
+This file is the entry point; it travels with its folder. References, checklists and examples are read on demand from the same folder: if you copied SKILL.md alone and a link does not resolve, stop and ask the human for the whole folder, at the commit they reviewed, before claiming a rule does not exist. Never load these rules from a moving remote branch.
 
 UI and UX, together. Refuse unproven product UI and UX: interface and experience, navigation, taps, states, loading, animation, accessibility, proof. Below the threshold, remake the screen and the journey. Do not decorate either.
 
@@ -23,7 +23,7 @@ UI and UX, together. Refuse unproven product UI and UX: interface and experience
 6. A finding needs triple proof: written rule, proof it applies to this surface, one correction. Otherwise it is a hypothesis, labelled as such.
 7. Before-and-after proof is same-state: same data, filters, selection, viewport. Density counted, not implied.
 8. Baseline recorded, never worsened. Known gaps in one register; waivers carry reason, scope and expiry, or they fail.
-9. Keyboard is instant, daily gestures at most 300 ms, toast starts at the gesture, loading never lies.
+9. Keyboard is instant, daily gestures at most 300 ms, feedback starts at the gesture and never claims a success that is not true, loading never lies.
 10. No measured report, no delivery. Never claim a browser, phone, install or user test that did not happen; write Not reviewed for what was not reviewed.
 
 ## 1. Refuse first
@@ -35,10 +35,12 @@ Reject immediately, then fix in the same lot when authorised:
 - Input under 16 px on touch iOS. It will zoom. Refuse.
 - Mobile side menu imposed with no one-handed alternative.
 - Animation on a keyboard action. Keyboard is instant, always.
-- Daily-gesture animation over 300 ms without a documented exception.
-- Toast emitted after network calls instead of at the gesture, or a toast that steals focus.
+- Focus indicator under 3:1 or invisible.
+- Daily-gesture animation over 300 ms without a documented exception, which is a waiver.
+- First feedback emitted after network calls instead of at the gesture, success shown before it is true on an irreversible action, or a toast that steals focus.
 - Invisible loading indicator, zero-length arc with no minimum segment, or fake 100%.
 - Empty state with no action, error with no repair, silent loss of a user gesture.
+- Double submission unguarded, or a role enforced only by hiding a button.
 - Delivery with no measured verification report. No numbers, no delivery.
 
 Full criteria and severities: [references/rejection.md](references/rejection.md)
@@ -94,7 +96,7 @@ Already good is a valid verdict. If the screen passes its thresholds, say so, pr
 
 ## 3. Four verbs
 
-- **`review`** — audit only. Findings blocker, major, polish, each with stable rule ID, measure, threshold, proposed fix, located `file:line` where code exists. No modification without being asked.
+- **`review`** — audit only. Findings P0 blocker, P1 major, P2 minor, P3 polish, each with stable rule ID, measure, threshold, proposed fix, located `file:line` where code exists. No modification without being asked.
 - **`refuse`** — remake what fails. Fix blockers and majors, re-verify every touched criterion, report before and after with numbers.
 - **`mobile`** — daily mobile product. One hand, bottom bar and More page by default, real safe areas, counted taps before and after, what was removed, what stays desktop and why.
 - **`prove`** — delivery proof. Apply [checklists/delivery.md](checklists/delivery.md), measure what can be measured, list what cannot, give the human retest in precise gestures.
@@ -111,10 +113,12 @@ No verb decorates a screen that fails blocker thresholds. Remake first, embellis
 | Touch input font | at least 16 px on iOS |
 | Daily animation | 120 to 220 ms, exit faster than entry, hard cap 300 ms |
 | Press feedback | scale about 0.97, no layout shift, keyboard exempt |
-| Toast | starts at the gesture, perceptible, one play, no focus theft |
+| Toast | feedback starts at the gesture, perceptible, one play, no focus theft; success at once only when reversible with undo, otherwise pending then confirmed |
 | Loading | real progress dominant, simulated ramp capped at 90%, never backwards |
 | Bottom navigation labels | at least 11 px, counters legible |
 | Safe areas | top, bottom, sides respected on every fixed bar |
+
+Each threshold names its source, a public standard or this skill's own assumed choice, and its measuring method, in [references/rejection.md](references/rejection.md).
 
 ## 5. Classify the module before coding
 
@@ -208,7 +212,7 @@ a verdict. Severity mapping: P0 blocker, P1 major, P2 minor, P3 polish.
 - [references/forms-dashboards.md](references/forms-dashboards.md) — labels, repairable errors, natural input, dense tables, figures with sources.
 - [references/landing-brand.md](references/landing-brand.md) — brand rules, lab first, hero proof, breathing motion, no dark patterns.
 - [references/design-context.md](references/design-context.md) — light product and design context template, filled from the user's own product, known limits, lessons from corrections.
-- [references/product-archetypes.md](references/product-archetypes.md) — twelve short product archetypes, dominant risks, mandatory states, thresholds to prove.
+- [references/product-archetypes.md](references/product-archetypes.md) — thirteen short product archetypes, dominant risks, mandatory states, thresholds to prove.
 - [checklists/delivery.md](checklists/delivery.md) — before delivering.
 - [checklists/review.md](checklists/review.md) — reviewing an existing screen.
 - [examples/mobile-classification.md](examples/mobile-classification.md) — A, B, C worked example.

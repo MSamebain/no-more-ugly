@@ -32,7 +32,7 @@ Transitions, not keyframes, for anything the user can interrupt. Open then close
 
 ## Toast, the satisfaction moment
 
-- Emitted immediately at the gesture, synchronous with the click or tap. Network failure replaces it with a sober error toast.
+- Emitted immediately at the gesture, synchronous with the click or tap. For a reversible action with undo, success shows at once and a network failure replaces it with a sober error toast. For an irreversible or financial action, a pending state shows at once and success only on confirmation (NMU-008).
 - Perceptible: entry with short slide, fade and slight scale, a badge whose ring and check draw, one play, never a loop.
 - Rhythm tuned by eye with the human. Too discreet reads as nothing special. Too slow taxes a daily gesture. Document the cap in a test.
 - Every validation replays, even with an identical message.
@@ -54,4 +54,4 @@ Two different animals, two different rules:
 
 ## Reduced motion
 
-Priority over polish, always. Durations crushed, rotation stopped, toast and progress shown directly, information carried by text and counters. Accessibility and performance win every conflict with polish.
+Priority over polish, always (NMU-039). Durations crushed, rotation stopped, toast and progress shown directly, information carried by text and counters. Accessibility and performance win every conflict with polish.

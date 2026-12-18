@@ -31,18 +31,31 @@ function readSources(dir) {
   return out
 }
 const sources = readSources(SRC)
-const all = sources.map(s => s.text).join('\n')
+const all = sources.map(s => s.text).join('\n') // markup and styles, for touch traps
 
-function cssBlock(selector) {
-  const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const m = all.match(new RegExp(esc + '[^{]*\\{([^}]*)\\}'))
-  assert.ok(m, `selector ${selector} not found`)
-  return m[1]
+// Styles only: .css files and <style> blocks of .vue and .svelte files.
+// CSS-in-JS is not read: check it by hand or adapt, and say so in the report.
+const css = sources.map(({ path, text }) => path.endsWith('.css')
+  ? text
+  : [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n'))
+  .join('\n').replace(/\/\*[\s\S]*?\*\//g, '')
+
+function cssBlocks(selector) {
+  // Every rule whose selector list contains exactly this selector,
+  // inside media queries included. input[type=checkbox] is not input.
+  const blocks = []
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (m[1].split(',').map(s => s.trim()).includes(selector)) blocks.push(m[2])
+  }
+  assert.ok(blocks.length, `selector ${selector} not found in CSS sources`)
+  return blocks
 }
-function px(block, property) {
-  const m = block.match(new RegExp(property + '\\s*:\\s*([0-9.]+)px'))
-  assert.ok(m, `${property} in px not found in block: ${block.slice(0, 80)}`)
-  return Number(m[1])
+function pxValues(selector, property) {
+  // Every px value declared for this property: the smallest one decides.
+  const re = new RegExp('(?:^|[;\\s])' + property + '\\s*:\\s*([0-9.]+)px', 'g')
+  const values = cssBlocks(selector).flatMap(b => [...b.matchAll(re)].map(m => Number(m[1])))
+  assert.ok(values.length, `${property} in px not found for ${selector}; rem or variables: adapt`)
+  return values
 }
 
 test('viewport allows real safe areas', () => {
@@ -51,15 +64,15 @@ test('viewport allows real safe areas', () => {
 
 test('fixed bars respect safe areas', () => {
   for (const bar of ['.bottom-nav', '.top-bar', '.toast']) { // adapt selectors
-    assert.match(cssBlock(bar), /safe-area-inset-(top|bottom|left|right)/,
+    assert.ok(cssBlocks(bar).some(b => /safe-area-inset-(top|bottom|left|right)/.test(b)),
       `${bar} must pad with a real safe-area inset`)
   }
 })
 
 test('navigation targets, labels, touch inputs', () => {
-  assert.ok(px(cssBlock('.bottom-nav button'), 'min-height') >= 44)
-  assert.ok(px(cssBlock('.bottom-nav .label'), 'font-size') >= 11)
-  assert.ok(px(cssBlock('input'), 'font-size') >= 16,
+  assert.ok(Math.min(...pxValues('.bottom-nav button', 'min-height')) >= 44)
+  assert.ok(Math.min(...pxValues('.bottom-nav .label', 'font-size')) >= 11)
+  assert.ok(Math.min(...pxValues('input', 'font-size')) >= 16,
     'touch inputs at least 16px on iOS, anti-zoom')
 })
 
@@ -72,4 +85,6 @@ test('no touch traps', () => {
 ```
 
 Report the result with numbers, and state plainly what static checks
-cannot prove: the real inset on a real phone, first-tap success, landscape.
+cannot prove: the real inset on a real phone, first-tap success, landscape,
+styles written in CSS-in-JS, sizes in rem or variables, selectors this
+specification was not told about.

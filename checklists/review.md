@@ -26,7 +26,7 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 
 ## 4. Contrast and colour
 
-- [ ] Text contrast measured light and dark, at least 4.5:1. Focus at least 3:1, visible.
+- [ ] Text contrast measured light and dark, at least 4.5:1. Focus at least 3:1, visible. Icon-only controls named.
 - [ ] Accent in small touches. Semantic colours preserved. Colour never alone.
 
 ## 5. Animation
@@ -34,7 +34,7 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 - [ ] Durations by frequency, daily at most 300 ms, keyboard instant.
 - [ ] Origins: menus from trigger, panel from edge, picker from field.
 - [ ] Press feedback without shift. Interruptible transitions. Reduced motion respected.
-- [ ] Toast at the gesture, perceptible, no focus theft. Errors sober.
+- [ ] Feedback at the gesture, no early success on an irreversible action, perceptible, no focus theft. Errors sober.
 - [ ] What animation should be removed first?
 
 ## 6. Loading

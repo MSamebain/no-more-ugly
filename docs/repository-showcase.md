@@ -31,15 +31,15 @@ cursor
 
 ## Release
 
-- Tag: `v1.3.0`
-- Title: `No More Ugly v1.3.0 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v1.3.0.md](releases/v1.3.0.md)
+- Tag: `v1.4.0`
+- Title: `No More Ugly v1.4.0 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v1.4.0.md](releases/v1.4.0.md)
 - Set as latest release: yes
 - Pre-release: no
 
 ## Social preview
 
-Use the before-and-after illustration from the README, anonymised, no client name, no real screen. Keep the promise readable at small size: **Refuse unproven product UI and UX.**
+Use the before-and-after illustration from the README, anonymised, no client name, no real screen. GitHub takes a PNG, JPG or GIF under 1 MB, not an SVG: export the illustration as a 1280 × 640 PNG on its own background colour, `#f7f6f3`, and upload it in the repository settings. The PNG is not committed; the repository keeps one illustration. Keep the promise readable at small size: **Refuse unproven product UI and UX.**
 
 ## Trust signals already in the repository
 

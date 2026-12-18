@@ -10,7 +10,7 @@ A 20 px ring in the header next to the search icon. At the start of member loadi
 
 ## After, mobile
 
-The ring is removed on mobile. A fine line, 2.5 px, full width on the bottom contour of the header, discreet track, contrasted accent fill following the user accent. It advances even when blocked: visible start at 8%, asymptotic ramp slowing down, about 26% at 1 s, 41% at 2 s, 60% at 4 s, 79% at 8 s, capped at 90% until loading truly ends. Real progress, task pages and members, always dominant, never backwards. Frank completion at 100% only at real end, then fade. Failure: immediate disappearance, visible error, never a fake 100%.
+The ring is removed on mobile. A fine line, 2.5 px, full width on the bottom contour of the header, discreet track, contrasted accent fill following the user accent. It advances even when blocked: visible start at 8%, asymptotic ramp slowing down, about 26% at 1 s, 40% at 2 s, 60% at 4 s, 79% at 8 s, capped at 90% until loading truly ends. Real progress, task pages and members, always dominant, never backwards. Frank completion at 100% only at real end, then fade. Failure: immediate disappearance, visible error, never a fake 100%.
 
 ## After, desktop
 

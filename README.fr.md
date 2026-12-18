@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-black.svg)](CHANGELOG.md)
+[![Version 1.4.0](https://img.shields.io/badge/version-1.4.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -21,7 +21,7 @@ English: [README.md](README.md)
 
 Mots-clés : UI, UX, product design, UX mobile, webapp installée, produit desktop, formulaires, tableaux de bord, landing pages, surfaces de marque, accessibilité, revue design, agents IA.
 
-> **Essayez tout de suite, sans installation :** pointez votre agent sur [SKILL.md](SKILL.md) et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes, classe bloquant, majeur, polish, et ne modifie rien. »
+> **Essayez tout de suite, sans installation :** pointez votre agent sur [SKILL.md](SKILL.md) et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes. Un constat par ligne : fichier:ligne, ID de règle, P0 à P3, preuve, correction. Écris Not reviewed pour ce que tu n'as pas couvert. Ne modifie rien. »
 
 **Installation en une commande :**
 
@@ -46,7 +46,8 @@ No More Ugly ne promet pas le beau. Il promet le refus : sous le seuil, l'écran
 | Navigation dans la zone de l'indicateur d'accueil | toute cible que le geste système peut voler |
 | Animation sur action clavier | toute |
 | Animation de geste quotidien trop longue | plus de 300 ms, exception non documentée |
-| Toast émis après les appels réseau | le retour commence au geste |
+| Indicateur de focus | sous 3:1 ou invisible |
+| Toast émis après les appels réseau | le retour commence au geste, jamais un succès annoncé avant d'être vrai |
 | Indicateur de chargement invisible | arc nul, pas de segment minimal, faux 100 % |
 | Menu latéral mobile imposé | pas d'alternative une main |
 | Accent sur surfaces entières | petites touches, sémantique préservée |
@@ -59,7 +60,7 @@ Critères complets : [references/rejection.md](references/rejection.md)
 
 Quatre verbes maximum. Chacun est une phrase qu'un humain peut dire et qu'un agent sait exécuter avec la même boucle de preuve.
 
-- **`review`** — relire un écran contre les seuils. Constats bloquant, majeur, polish, chacun avec mesure, seuil et correction proposée. Aucune modification sans demande.
+- **`review`** — relire un écran contre les seuils. Constats P0 bloquant, P1 majeur, P2 mineur, P3 polish, chacun avec ID de règle, mesure, seuil et correction proposée. Aucune modification sans demande.
 - **`refuse`** — refaire ce qui échoue. Corriger bloquants et majeurs dans le périmètre autorisé, jamais les règles métier, puis revérifier.
 - **`mobile`** — passer en produit mobile quotidien. Une main, barre basse et page Plus par défaut, zones de sécurité, touches comptées avant et après.
 - **`prove`** — prouver la livraison. Checklist, chiffres, limites honnêtes, retest humain précis. Jamais prétendre un test non effectué.
@@ -100,7 +101,7 @@ Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zé
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-État honnête : cette installation en une commande est documentée et sa structure vérifiée contre le format skill, nom du frontmatter de [SKILL.md](SKILL.md) aligné sur le dossier, mais elle n'a pas encore été exécutée dans un environnement propre sur deux agents. Cette vérification est un bloquant ouvert dans [docs/known-gaps.md](docs/known-gaps.md). En attendant sa fermeture, la copie manuelle ci-dessous est le chemin prouvé.
+État honnête : jusqu'à 1.3.0, cette commande ne trouvait aucun skill, car le frontmatter de [SKILL.md](SKILL.md) ne se lisait pas en YAML. Le frontmatter est désormais entre guillemets, et l'installation a été lancée depuis une copie locale du dossier corrigé dans un projet propre : un skill trouvé, le dossier entier installé pour Claude Code et Codex. Le lancement depuis GitHub, et le déclenchement réel du skill dans deux agents, restent ouverts dans [docs/known-gaps.md](docs/known-gaps.md). L'installeur est un outil tiers avec ses propres règles ; ce dépôt n'envoie rien.
 
 - **Copie manuelle, le dossier entier voyage, jamais SKILL.md seul** (ses liens pointent vers `references/`, `checklists/` et `examples/` à côté) :
   - Claude Code : `~/.claude/skills/no-more-ugly/` pour tous les projets, ou `.claude/skills/no-more-ugly/` dans un projet.
@@ -110,7 +111,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 1.3.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.3.0](docs/releases/v1.3.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 1.4.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.4.0](docs/releases/v1.4.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -118,7 +119,7 @@ Vérification de confiance : le skill est en Markdown seulement, plus cette illu
 
 - **L'agent ne déclenche pas le skill.** Nommez-le, « avec No More Ugly », et pointez une fois sur le `SKILL.md` copié. Vérifiez que le dossier s'appelle exactement `no-more-ugly` et que le `name` du frontmatter correspond.
 - **Les liens de références ne se résolvent pas.** SKILL.md a été copié seul. Copiez le dossier entier ; références, checklists et exemples voyagent à côté.
-- **La commande unique échoue ou installe ailleurs.** Sa vérification en environnement propre est encore ouverte, voir [docs/known-gaps.md](docs/known-gaps.md). Revenez à la copie manuelle ci-dessus, le chemin prouvé, et rapportez l'erreur exacte en issue.
+- **La commande unique dit « No valid skills found ».** Le frontmatter ne se lit pas : vérifiez que la ligne `description` de `SKILL.md` est entre guillemets. Sinon, revenez à la copie manuelle ci-dessus et rapportez l'erreur exacte en issue.
 - **L'agent charge tout et dilue les seuils.** Il a ignoré le routeur : redites « route d'abord, trois références maximum, énonce la route ».
 - **Constats sans mesures.** Refusez le rapport : triple preuve, ID de règle, preuve, correction, ou hypothèse étiquetée. Pas de chiffres, pas de livraison.
 
@@ -152,7 +153,7 @@ Tests à copier dans votre projet : [tests/README.md](tests/README.md)
 - [Formulaires et tableaux de bord denses](references/forms-dashboards.md) — étiquettes, erreurs réparables, saisie naturelle confirmée, tableaux, chiffres avec période et source
 - [Landing et marque](references/landing-brand.md) — la marque tranche, labo d'abord, preuve du héros, mouvement qui respire, aucun dark pattern
 - [Contexte design](references/design-context.md) — template léger de contexte produit et design depuis votre propre produit, limites connues, leçons des corrections
-- [Archétypes produit](references/product-archetypes.md) — douze archétypes courts, risques dominants, états obligatoires, seuils à prouver
+- [Archétypes produit](references/product-archetypes.md) — treize archétypes courts, risques dominants, états obligatoires, seuils à prouver
 
 ## Contribuer
 
@@ -160,7 +161,7 @@ Proposer un critère de rejet avec preuve : cas réel anonymisé, mesure, seuil,
 
 ## Crédits et licence
 
-Esprit open source : apprendre des meilleurs, les créditer, améliorer sur un terrain étroit et vécu. Inspirations et licences dans [CREDITS.md](CREDITS.md). Aucun code, texte, capture ou vocabulaire de commandes copié.
+Esprit open source : apprendre des meilleurs, les créditer, améliorer sur un terrain étroit et vécu. Inspirations et licences dans [CREDITS.md](CREDITS.md). Aucun code, texte, capture ou vocabulaire de commandes copié. Principes synthétisés, exemples originaux et anonymisés. Les seuils sont choisis et assumés par ce skill ; quand une norme publique fixe le chiffre, elle est nommée dans CREDITS.md.
 
 Licence MIT. Voir [LICENSE](LICENSE).
 
