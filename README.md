@@ -69,7 +69,7 @@ Use the big ones for what they do best. No More Ugly is deliberately narrower.
 | Search styles, palettes and font pairings | UI UX Pro Max |
 | Direction verbs, detector, hook and CI | Impeccable |
 | Animation taste and polish | Emil Kowalski skills |
-| Daily product UI, installed mobile web app, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
+| Daily product UI and UX, installed mobile web app, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
 
 The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. One illustration sits at the top of this README; nothing executes.
 
@@ -90,7 +90,7 @@ Trust check: the skill is Markdown only, plus this README illustration. Audit it
 
 - Not a component library, not a style generator, not a palette machine.
 - Not a detector, hook, CLI or browser extension. Nothing executes.
-- Not a landing-page or brand-surface skill. The centre is daily product UI, mobile and installed web app first.
+- Not a landing-page or brand-surface skill. The centre is daily product UI and UX, mobile and installed web app first.
 - Not a replacement for a designer or a real phone. It requires the human retest and states what was not verified.
 - It never touches the host project's business rules.
 

@@ -18,7 +18,7 @@ Bring data: measurements, user consequence, cases where the current threshold is
 
 ## What will be refused, with reasons
 
-- Outside daily product UI terrain, landing pages, brand surfaces, style generation.
+- Outside daily product UI and UX terrain, landing pages, brand surfaces, style generation.
 - Heavy dependency, detector, hook, CLI, executable binary, telemetry. The skill stays pure Markdown; README illustrations only.
 - A rule with no threshold and no observable test.
 - Copied code, text, captures or command vocabulary from other projects. Credit inspirations, synthesise principles, write your own.

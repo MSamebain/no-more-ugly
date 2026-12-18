@@ -71,7 +71,7 @@ Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zé
 
 - Ni bibliothèque de composants, ni générateur de styles, ni machine à palettes.
 - Ni détecteur, hook, CLI ou extension. Rien ne s'exécute.
-- Ni landing page ni surface de marque. Le centre est l'interface produit quotidienne, mobile et webapp installée.
+- Ni landing page ni surface de marque. Le centre est l'interface et l'expérience produit quotidiennes, UI et UX, mobile et webapp installée.
 - Ni remplaçant d'un designer ou d'un vrai téléphone. Il exige le retest humain et dit ce qui n'a pas été vérifié.
 - Il ne touche jamais aux règles métier du projet hôte.
 
