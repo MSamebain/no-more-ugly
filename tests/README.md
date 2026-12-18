@@ -2,7 +2,7 @@
 
 No More Ugly executes nothing. These are specifications with copyable examples, not a motor to install. Copy the logic into your host project, adapt selectors and tokens, run with your existing runner, Node native test runner or Vitest if you already have it. No dependency is added by this skill.
 
-Each specification states what it refuses, the example logic, and how to document an exception. A failing test means delivery refused until fixed or exception written with reason and cap.
+Each specification is complete and executable once copied into a host project: every helper is defined, only paths, selectors and token names are yours to adapt. Each states what it refuses and how to document an exception. A failing test means delivery refused until fixed or exception written with reason and cap.
 
 - [motion.md](motion.md) — duration tokens under caps, no hard-coded duration over 300 ms outside documented toast exception, keyboard instant, popover origins, press feedback, reduced motion.
 - [contrast.md](contrast.md) — ratio function, text at least 4.5:1 light and dark, focus at least 3:1, derived user accent.

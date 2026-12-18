@@ -2,7 +2,7 @@
 
 One prompt per capability. Point your agent at this skill first, then say the verb.
 
-## No install, 30 seconds
+## No install, try it now
 
 > Read SKILL.md from No More Ugly, then review this screen. Count taps to each main screen, measure targets and contrast in light and dark, classify blocker, major, polish, with measure, threshold and proposed fix. Do not modify anything.
 
@@ -39,3 +39,15 @@ Worked example, full report on a real screen: [prove-mobile-navigation.md](prove
 ## Loading
 
 > While tasks load in the background, show where it stands. On mobile, a fine line on the bottom contour of the header, real progress dominant, slow capped ramp when blocked, frank completion only at real end, never a fake 100%.
+
+## Desktop
+
+> Review this desktop screen with No More Ugly. Keyboard-only daily journey, focus visible and returned, hover never the only path, selection counted before bulk actions, drag and drop with a non-drag alternative, density sized for the desk, mobile class promise untouched. Classify blocker, major, polish, with measure and threshold. Do not modify anything yet.
+
+## Forms and dense dashboard
+
+> Refuse what fails in this form and dashboard with No More Ugly. Labels visible and associated, errors repairable next to fields, validation on submit then per field, natural input confirmed editable before it acts, table sort, filter count and total stated, numbers aligned, every figure with period and source. Report before and after with numbers.
+
+## Landing and brand
+
+> Review this landing page with No More Ugly. The brand rules, you advise: direction shown in a lab before the page, hero and primary action readable in one glance, no superlative or figure without proof, motion that breathes, performance and accessibility measured on the deployed preview, conversion without dark patterns. Classify blocker, major, polish. Do not invent a claim.

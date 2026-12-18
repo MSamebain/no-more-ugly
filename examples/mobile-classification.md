@@ -20,7 +20,7 @@ Anonymised worked example. A small team product: tasks, calendar, client sheets,
 
 ## What the delivery report states
 
-> Classification: tasks A, calendar A, client sheets B, invoicing C, settings B. Taps to creation 2 to 1, to search 3 to 1. Desktop unchanged, fenced by the 900 px breakpoint, verified by tests and build. Lighthouse mobile on the deployed preview: performance 86, accessibility 94. Not verified: real phone, human retest below.
+> Classification: tasks A, calendar A, client sheets B, invoicing C, settings B. Taps to creation 2 to 1, to search 3 to 1. Desktop unchanged, fenced by the 900 px breakpoint, verified by tests and build. Lighthouse mobile on the deployed preview: performance 86, accessibility 94 (fictional figures, worked example). Not verified: real phone, human retest below.
 
 ## Prompt to try
 

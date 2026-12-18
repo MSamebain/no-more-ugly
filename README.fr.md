@@ -3,13 +3,13 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-black.svg)](CHANGELOG.md)
+[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
 ![Avant et après : menu latéral mobile imposé, anneau de chargement fantôme et toast invisible à gauche ; barre de navigation basse, ligne de chargement sous le header et toast immédiat à droite](assets/no-more-ugly-before-after.svg)
 
-No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou modifient des interfaces produit. Il leur apprend à refuser les interfaces et expériences qui ne peuvent pas se prouver : seuils mesurés, touches comptées, navigation, états, chargement honnête, animation, accessibilité, rapport de livraison chiffré.
+No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou modifient des interfaces produit. Il leur apprend à refuser les interfaces et expériences qui ne peuvent pas se prouver : seuils mesurés, touches comptées, navigation, états, chargement honnête, animation, accessibilité, rapport de livraison chiffré. Terrain : produit mobile quotidien et webapp installée d'abord, produit desktop, formulaires et tableaux de bord denses, landing et surfaces de marque sous la direction de la marque.
 
 Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
 
@@ -19,9 +19,9 @@ Par Mathieu Delahousse, directeur créatif à Bordeaux.
 
 English: [README.md](README.md)
 
-Mots-clés : UI, UX, product design, UX mobile, webapp installée, accessibilité, revue design, agents IA.
+Mots-clés : UI, UX, product design, UX mobile, webapp installée, produit desktop, formulaires, tableaux de bord, landing pages, surfaces de marque, accessibilité, revue design, agents IA.
 
-> **Essayez en 30 secondes, sans installation :** pointez votre agent sur [SKILL.md](SKILL.md) et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes, classe bloquant, majeur, polish, et ne modifie rien. »
+> **Essayez tout de suite, sans installation :** pointez votre agent sur [SKILL.md](SKILL.md) et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes, classe bloquant, majeur, polish, et ne modifie rien. »
 
 **Installation en une commande :**
 
@@ -70,42 +70,60 @@ Prompts à essayer : [examples/prompts.md](examples/prompts.md)
 
 Trois cas réels anonymisés, même écran, même brief, chiffres avant et après :
 
-1. [Le toast invisible](examples/before-after/01-toast.md)
-2. [Le menu mobile incliquable](examples/before-after/02-mobile-nav.md)
-3. [L'anneau fantôme](examples/before-after/03-loading-line.md)
+1. [Le toast invisible](examples/before-after/01-toast.md) — retour émis après les appels réseau, perçu comme rien, puis immédiat, perceptible, réglé à l'œil.
+2. [Le menu mobile incliquable](examples/before-after/02-mobile-nav.md) — menu latéral, voile interceptant, boutons dans la zone de l'indicateur d'accueil, puis barre basse, touches comptées, vraies zones de sécurité.
+3. [L'anneau fantôme](examples/before-after/03-loading-line.md) — anneau pâle de 20 px à 0 %, contraste 1,34:1, puis ligne sous le header, rampe plafonnée, réel dominant.
 4. [Classer les modules A, B, C](examples/mobile-classification.md) — pleinement mobile, consultation dégradée, ou desktop assumé, décidé par écrit avant de coder.
 5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
 6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
 
 ## Pourquoi pas un skill design plus grand ?
 
-Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairement plus étroit : produit quotidien, UI et UX, mobile et webapp installée, touches comptées, zones de sécurité, toast au geste, chargement honnête, rapport de livraison chiffré. La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour.
+Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairement plus étroit.
+
+| Besoin | Mieux adapté |
+|---|---|
+| Inventer une direction marketing distinctive à partir de rien | Anthropic frontend-design, Taste Skill, Impeccable |
+| Chercher styles, palettes et paires de polices | UI UX Pro Max |
+| Verbes de direction, détecteur, hook et CI | Impeccable |
+| Goût et polish d'animation | Skills d'Emil Kowalski |
+| UI et UX produit quotidien, webapp mobile installée, produit desktop, formulaires et tableaux de bord denses, landing sous la direction de la marque, touches comptées, zones de sécurité, toast au geste, chargement honnête, rapport de livraison chiffré | **No More Ugly** |
+
+La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Une seule illustration en tête de ce README ; rien ne s'exécute.
 
 ## Installation
 
-Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zéro réseau ; une seule illustration dans le README, rien ne s'exécute. Une copie lisible en dix minutes.
+Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zéro réseau ; une seule illustration dans le README, rien ne s'exécute. Le point d'entrée se lit en quelques minutes ; les références se lisent à la demande.
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-- **Copie manuelle, Claude Code, Codex, Cursor, Copilot, Gemini et équivalents :** copier ce dossier dans le répertoire skills de l'agent, ou copier [SKILL.md](SKILL.md) là où l'agent lit ses instructions projet, avec `references/` et `checklists/` à côté.
-- **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface.
+État honnête : cette installation en une commande est documentée et sa structure vérifiée contre le format skill, nom du frontmatter de [SKILL.md](SKILL.md) aligné sur le dossier, mais elle n'a pas encore été exécutée dans un environnement propre sur deux agents. Cette vérification est un bloquant ouvert dans [docs/known-gaps.md](docs/known-gaps.md). En attendant sa fermeture, la copie manuelle ci-dessous est le chemin prouvé.
+
+- **Copie manuelle, le dossier entier voyage, jamais SKILL.md seul** (ses liens pointent vers `references/`, `checklists/` et `examples/` à côté) :
+  - Claude Code : `~/.claude/skills/no-more-ugly/` pour tous les projets, ou `.claude/skills/no-more-ugly/` dans un projet.
+  - Codex : `~/.codex/skills/no-more-ugly/`, ou `.codex/skills/no-more-ugly/` dans un projet.
+  - Cursor : `.cursor/skills/no-more-ugly/` dans le projet, ou une règle projet pointant sur le `SKILL.md` du dossier copié.
+  - Copilot, Gemini et équivalents : copier le dossier dans le répertoire skills ou instructions de l'agent ; si un seul fichier d'instructions est lu, le pointer sur le `SKILL.md` copié en gardant le dossier à côté pour que les références se résolvent.
+- **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.0.0](docs/releases/v1.0.0.md). Version actuelle : 1.1.1.
+Version actuelle : 1.2.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.2.0](docs/releases/v1.2.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+
+Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
 ## Ce que No More Ugly n'est pas
 
 - Ni bibliothèque de composants, ni générateur de styles, ni machine à palettes.
 - Ni détecteur, hook, CLI ou extension. Rien ne s'exécute.
-- Ni landing page ni surface de marque. Le centre est l'interface et l'expérience produit quotidiennes, UI et UX, mobile et webapp installée.
+- Ni générateur d'identité de marque. Landing et surfaces de marque sont couvertes sous la direction de la marque, labo d'abord, affirmations prouvées ; inventer un territoire à partir de rien relève des skills de direction.
 - Ni remplaçant d'un designer ou d'un vrai téléphone. Il exige le retest humain et dit ce qui n'a pas été vérifié.
 - Il ne touche jamais aux règles métier du projet hôte.
 
 ## La boucle de preuve
 
-Chaque livraison rapporte : règles appliquées avec chiffres, écarts trouvés et corrigés, exceptions assumées avec raison, limites honnêtes, retest humain en gestes précis. Une case non vérifiable est marquée non vérifiée, jamais cochée par optimisme.
+Chaque livraison rapporte : classification par écran, baseline avant et après, règles appliquées avec chiffres, écarts trouvés et corrigés, état du registre avec exceptions bornées, limites honnêtes, retest humain en gestes précis. Une case non vérifiable est marquée non vérifiée, jamais cochée par optimisme.
 
 La boucle est forcée, pas suggérée : modules classés A, B ou C avant de coder, baseline enregistrée et jamais aggravée, typecheck, tests et lint comparés à cette baseline, refus testé autant que le succès, budgets mesurés sur la preview déployée, écarts connus dans un registre vivant unique. Une décision manquante est un STOP plus une question, jamais une invention. Une direction ouverte se montre en propositions à comparer avant toute correction.
 
@@ -115,12 +133,15 @@ Tests à copier dans votre projet : [tests/README.md](tests/README.md)
 
 ## Références
 
-- [Rejet](references/rejection.md)
-- [Mobile](references/mobile.md)
-- [Animation](references/animation.md)
-- [Couleur](references/color.md)
-- [Chargement](references/loading.md)
-- [États](references/states.md)
+- [Rejet](references/rejection.md) — seuils, sévérités, registre des écarts, exceptions bornées
+- [Mobile](references/mobile.md) — classification A, B, C, primitives canoniques, navigation, zones de sécurité, touches comptées, budgets mesurés, manifeste et mise à jour de la webapp installée
+- [Animation](references/animation.md) — fréquence, durées, origines, toast, interruption
+- [Couleur](references/color.md) — petites touches, contraste, clair et sombre
+- [Chargement](references/loading.md) — réel dominant, rampe plafonnée, progression honnête
+- [États](references/states.md) — vide, erreur, extrêmes, robustesse
+- [Desktop](references/desktop.md) — densité, clavier d'abord, panneaux, sélection, alternatives au glisser-déposer, zéro régression mobile
+- [Formulaires et tableaux de bord denses](references/forms-dashboards.md) — étiquettes, erreurs réparables, saisie naturelle confirmée, tableaux, chiffres avec période et source
+- [Landing et marque](references/landing-brand.md) — la marque tranche, labo d'abord, preuve du héros, mouvement qui respire, aucun dark pattern
 
 ## Contribuer
 

@@ -49,6 +49,14 @@ Reviewing an existing screen. No modification without being asked. Output: motiv
 - [ ] Extremes: long names, empty lists, huge counters, 200% zoom, dark separately.
 - [ ] Drafts, double submissions, direct-URL role guards.
 
+## 8. Desktop, forms, dashboards, landing
+
+- [ ] Desktop: keyboard-only journey possible, focus visible and returned, hover never gates, selection counted, drag has an alternative, density sized for the desk?
+- [ ] Forms: labels visible and associated, errors repairable next to fields, validation timing sane, natural input confirmed before it acts, ambiguity shown?
+- [ ] Tables and dashboards: sort, filter count, total stated, numbers aligned, figures with period and source, empty-by-filter distinguished?
+- [ ] Landing and brand: hero and primary action in one glance, claims proven, motion breathes, budgets measured on preview, no dark pattern, voice and tokens coherent?
+- [ ] Installed web app: manifest, maskable icons, theme, iOS metadata, shell, update path, verified or not verified stated?
+
 ## Report
 
 Blockers first, then majors, then polish. Measure, threshold, user consequence, fix. End with what was not verified and the precise human retest that would settle it.

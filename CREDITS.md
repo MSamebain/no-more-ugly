@@ -11,11 +11,11 @@ Built in the open-source spirit: learn from the best, credit them, improve on na
 
 - **Taste Skill** by Leonxlnx, MIT licence. Lessons kept: visual proof in the README, browser-checked finish gate as an idea, multilingual README, one-command installation. Not kept: page-generation kit, scripts, browser dependency, marketing-site centre.
 - **frontend-design** by Anthropic, Apache 2.0 licence for that skill folder. Lessons kept: one sharp instruction file, distinctive direction, defaults are not choices. Not kept: new-page centre, no measured refusal gate.
-- **web-design-guidelines** by Vercel Labs, rules repository MIT, skill repository licence to check before reuse. Lessons kept: terse file and line findings, one-line rules, review separated from fixing. Not kept: fetched rules that can move between runs.
+- **web-design-guidelines** by Vercel Labs, rules repository MIT; verified 2026-12-18, no licence file found in the vercel-labs/agent-skills repository, so the lesson only is kept and nothing is reused from it. Lessons kept: terse file and line findings, one-line rules, review separated from fixing. Not kept: fetched rules that can move between runs.
 - **unslop** by Damir Sokolovsky, CC BY 4.0 licence. Lessons kept: audit before editing, direction shown before passes, before and after as proof. Not kept: content licence for a software skill, redesign centre, helper scripts.
 - **anti-ui-slop** by UIZZE in github/awesome-copilot, MIT licence. Lessons kept: product-specific contract, required states, hard finish gate, free core without account. Not kept: reference catalogue and optional paid MCP as centre.
-- **awesome-design-md** by VoltAgent and contributors, licence to check per file. Lessons kept: one file an agent can drop into a project, design context in Markdown. Not kept: brand imitation catalogue.
-- **jakubkrehel/skills** and **ibelick/ui-skills**, licences to check per repository. Lessons kept: design-engineering polish as a discipline, short must and never rules. Not kept: framework-bound examples without transposition.
+- **awesome-design-md** by VoltAgent and contributors, MIT licence verified 2026-12-18 in the repository licence file. Lessons kept: one file an agent can drop into a project, design context in Markdown. Not kept: brand imitation catalogue.
+- **jakubkrehel/skills** and **ibelick/ui-skills**, MIT licences verified 2026-12-18 in each repository licence file. Lessons kept: design-engineering polish as a discipline, short must and never rules. Not kept: framework-bound examples without transposition.
 - **no-slop-ui** by Leo Stehlik, MIT licence. Lessons kept: buried actions and hard-to-scan tables as named failures, review surface for dashboards. Not kept: narrow table and dashboard centre.
 
 ## Adoption lessons from component libraries

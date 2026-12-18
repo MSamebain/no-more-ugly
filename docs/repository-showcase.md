@@ -16,6 +16,10 @@ ux
 product-design
 mobile-ux
 web-app
+desktop
+forms
+dashboard
+landing-page
 accessibility
 design-review
 ai-agents
@@ -27,9 +31,9 @@ cursor
 
 ## Release
 
-- Tag: `v1.0.0`
-- Title: `No More Ugly v1.0.0 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v1.0.0.md](releases/v1.0.0.md)
+- Tag: `v1.2.0`
+- Title: `No More Ugly v1.2.0 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v1.2.0.md](releases/v1.2.0.md)
 - Set as latest release: yes
 - Pre-release: no
 

@@ -23,8 +23,8 @@ Anonymised worked example. Known gaps in one place, each with severity and a cho
 
 | Gap | Fixed by | Proof |
 |---|---|---|
-| Side menu veil intercepting taps | recorded commit hash in the real register | Veil physically limited outside the panel, targets 46 px, retest one-handed |
-| Accent on whole surfaces | recorded commit hash in the real register | Small touches only, semantic colours preserved, contrast measured light and dark |
+| Side menu veil intercepting taps | commit `a1b2c3d` (fictional hash, example) | Veil physically limited outside the panel, targets 46 px, retest one-handed |
+| Accent on whole surfaces | commit `d4e5f6a` (fictional hash, example) | Small touches only, semantic colours preserved, contrast measured light and dark |
 
 ## Prompt to try
 

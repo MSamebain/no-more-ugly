@@ -54,6 +54,14 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Empty, loading, error, success, offline, extremes checked: long names, huge counters, 200% zoom.
 - [ ] Drafts preserved, double submissions guarded, role guards on direct URL.
 
+## Desktop, forms, dashboards, landing
+
+- [ ] Desktop: keyboard-only daily journey completed, focus visible and returned, shortcuts documented and never animated, hover never the only path, panels from their edge, selection counted, drag and drop with a non-drag alternative, mobile class promise re-checked or marked not verified.
+- [ ] Forms: visible associated labels, placeholder never the label, errors next to fields and repairable, values kept, validation on submit then per field, natural input confirmed editable before it acts, ambiguity shown, double submission guarded.
+- [ ] Tables and dashboards: sort direction visible, filters counted and clearable, total stated, numbers aligned with tabular figures, every figure with period, source and freshness, empty-by-filter distinguished from empty, loading frame reserved.
+- [ ] Landing and brand: direction shown in a lab and chosen, hero and primary action readable in one glance, no superlative or figure without proof, brand motion breathes and reduced motion carries the message, budgets measured on the deployed preview, no dark pattern, voice and token deviations registered.
+- [ ] Installed web app: manifest valid, maskable icons, theme colours from tokens, iOS metadata, shell useful offline, update path stated and verified or marked not verified.
+
 ## Verification, not vibes
 
 - [ ] Typecheck clean, or baseline count stated and not worsened.
@@ -65,7 +73,9 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 ## Report
 
+- [ ] Classification stated per screen, A, B or C, or desktop, form, dashboard, landing surface named.
+- [ ] Baseline before and after with numbers: typecheck, tests, lint, known gaps, taps or measures. Nothing worsened, or the new gap named as a failure of the lot.
 - [ ] Rules applied with numbers. Gaps found and fixed, before and after.
-- [ ] Exceptions assumed with written reasons and caps.
-- [ ] Limits stated plainly. No browser, phone or user test claimed that did not happen.
+- [ ] Register updated: gaps remaining, severity, chosen fix; exceptions assumed with written reasons, caps and tests, bounded.
+- [ ] Limits stated plainly. No browser, phone, install or user test claimed that did not happen.
 - [ ] Human retest in precise gestures, one hand where relevant.

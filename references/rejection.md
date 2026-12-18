@@ -39,6 +39,11 @@ Below the threshold, the screen is remade, not decorated. Every criterion has a 
 - Hover-only action, HTML5 drag and drop active on touch.
 - Fixed bar without safe-area insets, content hidden behind a bottom bar.
 - Illustration below the finish level of the product. A mediocre figure is worse than none.
+- Desktop: hover-only action, keyboard journey impossible, focus lost after a dialog, drag and drop with no alternative, selection uncounted before a destructive bulk action.
+- Forms: placeholder as label, error by colour alone or toast only, value lost on error, validation punishing typing, natural input acting before confirmation, ambiguity silently chosen.
+- Tables and dashboards: silent truncation, total unstated, numbers unaligned, figure without period or source, empty-by-filter shown as empty.
+- Landing and brand: superlative or figure without proof, primary action invisible or unlabelled, motion agitating or looping over the action, dark pattern, claim the current version cannot honour.
+- Installed web app: manifest or maskable icon missing, theme colour outside the token source, stale shell with no stated update path.
 
 ## Polish, last
 

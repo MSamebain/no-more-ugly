@@ -2,25 +2,30 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Centre: daily product UI and UX, mobile and installed web apps, navigation, counted taps, states, safe areas, toast at the gesture, honest loading, animation, accessibility, measured delivery report. Other skills help design; No More Ugly refuses to deliver until proven: A, B, C module classification before coding, STOP on missing decisions, baseline never worsened, living gap register, refusal tested as much as success. Paid lessons become rules.
+The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand surfaces under the brand's direction. Navigation, counted taps, states, safe areas, toast at the gesture, honest loading, animation, accessibility, measured delivery report. Other skills help design; No More Ugly refuses to deliver until proven: A, B, C module classification before coding, STOP on missing decisions, baseline never worsened, living gap register, refusal tested as much as success. Paid lessons become rules.
 
 ## Start here
-- [SKILL.md](SKILL.md): imperative entry point, thresholds, four verbs review, refuse, mobile, prove.
+- [SKILL.md](SKILL.md): imperative entry point, thresholds, four verbs review, refuse, mobile, prove. It travels with its folder; references resolve next to it.
 - [README.md](README.md): positioning, refusals, install, non-promises.
-- [README.fr.md](README.fr.md): French version.
+- [README.fr.md](README.fr.md): French version, same sections.
 
 ## References
 - [Rejection](references/rejection.md)
 - [Mobile](references/mobile.md)
+- [Desktop](references/desktop.md)
+- [Forms and dense dashboards](references/forms-dashboards.md)
+- [Landing and brand](references/landing-brand.md)
 - [Animation](references/animation.md)
 - [Colour](references/color.md)
 - [Loading](references/loading.md)
 - [States](references/states.md)
 
 ## Proof
+- [Prove report: mobile navigation](examples/prove-mobile-navigation.md): complete prove run on a real anonymised screen, classification, baseline, refusal gate, counted after, gap register, human retest still open and named.
 - [Delivery checklist](checklists/delivery.md)
 - [Review checklist](checklists/review.md)
-- [Before and after examples](examples/prompts.md)
+- [Prompts to try](examples/prompts.md)
 - [Mobile classification example](examples/mobile-classification.md)
 - [Gap register example](examples/gap-register.md)
-- [Copyable test specifications](tests/README.md)
+- [Complete copyable test specifications](tests/README.md)
+- [Known gaps before sharing](docs/known-gaps.md): open blockers, nothing claimed that did not happen.

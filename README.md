@@ -3,13 +3,13 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-black.svg)](CHANGELOG.md)
+[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
 ![Before and after: an imposed mobile side menu, a ghost loading ring and an invisible toast on the left; a bottom navigation bar, a loading line under the header and an immediate toast on the right](assets/no-more-ugly-before-after.svg)
 
-No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers.
+No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers. Terrain: daily mobile product and installed web apps first, desktop product, forms and dense dashboards, and landing and brand surfaces under the brand's direction. Terrain: daily mobile product and installed web apps first, desktop product, forms and dense dashboards, and landing and brand surfaces under the brand's direction.
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
 
@@ -19,9 +19,9 @@ By Mathieu Delahousse, creative director in Bordeaux.
 
 Français : [README.fr.md](README.fr.md)
 
-Keywords: UI, UX, product design, mobile UX, installed web app, accessibility, design review, AI agents.
+Keywords: UI, UX, product design, mobile UX, installed web app, desktop product, forms, dashboards, landing pages, brand surfaces, accessibility, design review, AI agents.
 
-> **Try it in 30 seconds, no install:** point your agent at [SKILL.md](SKILL.md) and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast, classify blocker, major, polish, and do not modify anything.”
+> **Try it now, no install:** point your agent at [SKILL.md](SKILL.md) and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast, classify blocker, major, polish, and do not modify anything.”
 
 **Install in one command:**
 
@@ -83,41 +83,47 @@ Use the big ones for what they do best. No More Ugly is deliberately narrower.
 
 | Need | Better fit |
 |---|---|
-| Generate a distinctive marketing page | Anthropic frontend-design, Taste Skill, Impeccable |
+| Invent a distinctive marketing direction from nothing | Anthropic frontend-design, Taste Skill, Impeccable |
 | Search styles, palettes and font pairings | UI UX Pro Max |
 | Direction verbs, detector, hook and CI | Impeccable |
 | Animation taste and polish | Emil Kowalski skills |
-| Daily product UI and UX, installed mobile web app, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
+| Daily product UI and UX, installed mobile web app, desktop product, forms and dense dashboards, landing under the brand's direction, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
 
 The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. One illustration sits at the top of this README; nothing executes.
 
 ## Install
 
-The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Installation is a copy you can read in ten minutes.
+The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. The entry point reads in a few minutes; references are read on demand.
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-- **Manual copy, Claude Code, Codex, Cursor, Copilot, Gemini and equivalents:** copy this folder into your agent's skills directory, or copy [SKILL.md](SKILL.md) where your agent reads project instructions, keeping `references/` and `checklists/` next to it.
+Honest state: this one-command install is documented and its structure checked against the skill format, name in [SKILL.md](SKILL.md) frontmatter matching the folder, but it has not yet been executed in a clean environment on two agents. That verification is an open blocker in [docs/known-gaps.md](docs/known-gaps.md). Until it closes, the manual copy below is the proven path.
+
+- **Manual copy, the whole folder travels, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
+  - Claude Code: `~/.claude/skills/no-more-ugly/` for every project, or `.claude/skills/no-more-ugly/` inside one project.
+  - Codex: `~/.codex/skills/no-more-ugly/`, or `.codex/skills/no-more-ugly/` inside one project.
+  - Cursor: `.cursor/skills/no-more-ugly/` inside the project, or point a project rule at `SKILL.md` in the copied folder.
+  - Copilot, Gemini and equivalents: copy the folder into the agent's skills or instructions directory; where only a single instruction file is read, point it at the copied `SKILL.md` and keep the folder beside it so references resolve.
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 release notes](docs/releases/v1.0.0.md). Current version: 1.1.1.
+Current version: 1.2.0, see [CHANGELOG.md](CHANGELOG.md) and the [v1.2.0 release notes](docs/releases/v1.2.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
-Trust check: the skill is Markdown only, plus this README illustration. Audit it in ten minutes. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
+Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
 ## What No More Ugly is not
 
 - Not a component library, not a style generator, not a palette machine.
 - Not a detector, hook, CLI or browser extension. Nothing executes.
-- Not a landing-page or brand-surface skill. The centre is daily product UI and UX, mobile and installed web app first.
+- Not a brand-identity generator. Landing and brand surfaces are covered under the brand's direction, lab first, claims proven; inventing a territory from nothing belongs to direction skills.
 - Not a replacement for a designer or a real phone. It requires the human retest and states what was not verified.
 - It never touches the host project's business rules.
 
 ## The proof loop
 
-Every delivery reports: rules applied with numbers, gaps found and fixed, assumed exceptions with reasons, honest limits, and a precise human retest in gestures. A case that cannot be verified is marked not verified, never ticked by optimism.
+Every delivery reports: classification per screen, baseline before and after, rules applied with numbers, gaps found and fixed, register state with bounded exceptions, honest limits, and a precise human retest in gestures. A case that cannot be verified is marked not verified, never ticked by optimism.
 
 The loop is forced, not suggested: modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals before anything is corrected.
 
@@ -133,6 +139,9 @@ Tests you can copy into your project: [tests/README.md](tests/README.md)
 - [Colour](references/color.md) — small touches, contrast, light and dark
 - [Loading](references/loading.md) — real dominant, capped ramp, honest progress
 - [States](references/states.md) — empty, error, extremes, robustness
+- [Desktop](references/desktop.md) — density, keyboard first, panels, selection, drag alternatives, zero mobile regression
+- [Forms and dense dashboards](references/forms-dashboards.md) — labels, repairable errors, natural input confirmed, tables, figures with period and source
+- [Landing and brand](references/landing-brand.md) — brand rules, lab first, hero proof, motion that breathes, no dark patterns
 
 ## Contributing
 

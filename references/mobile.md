@@ -78,6 +78,26 @@ Mobile density is its own scale. Titles, cards and rows sized for a phone held i
 - Long names truncate cleanly, never overlap neighbours. Fixed columns inside narrow containers are a classic overlap trap, use a compact two-level row.
 - Horizontal scroll only where it is the gesture, never as an accident of fixed widths.
 
+## Installed web app: manifest, icons, shell, update
+
+The centre is the installed web app, so the install itself is gated:
+
+- Manifest present and valid: name and short name in the product language,
+  `display: standalone` or the stated equivalent, theme and background
+  colours from the token source, start URL opening the useful screen.
+- Icons: maskable icon with safe padding, sizes the platforms ask for,
+  finish at product level. A stretched favicon is refused.
+- iOS metadata present: web-app capable, status-bar style chosen on purpose,
+  touch icon, `viewport-fit=cover` as above. Theme colour follows light
+  and dark where the platform allows it.
+- Shell: the installed app opens usefully before secondary data, offline
+  state says what works and what does not, never a blank shell.
+- Update: a new version reaches the installed app by a stated path, prompt
+  or silent refresh on next launch, never a stale shell serving old
+  viewports forever. Closing and reopening the installed app is part of
+  every retest, and the report states whether the update path was verified
+  or not verified.
+
 ## Retest, one hand
 
 Give the human precise gestures: bottom bar everywhere, main screens in one tap, central creation, badges, More page search and projects, back visible, toast above the bar, nothing hidden at the bottom of lists, portrait and landscape, installed app closed and reopened.

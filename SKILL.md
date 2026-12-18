@@ -1,13 +1,15 @@
 ---
 name: no-more-ugly
-description: UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience, especially mobile and installed web apps, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs, infrastructure, brand identity and landing pages.
+description: UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure.
 license: MIT
 metadata:
-  version: 1.1.1
+  version: 1.2.0
   author: Mathieu Delahousse
 ---
 
 # No More Ugly
+
+This file is the entry point; it travels with its folder. References, checklists and examples are read on demand from the same folder: if you copied SKILL.md alone and a link does not resolve, fetch the whole folder, or read the file at the same path in the public repository, before claiming a rule does not exist.
 
 UI and UX, together. Refuse unproven product UI and UX: interface and experience, navigation, taps, states, loading, animation, accessibility, proof. Below the threshold, remake the screen and the journey. Do not decorate either.
 
@@ -104,17 +106,47 @@ Frequency first. Daily gesture: fast and sober. Satisfaction moment: perceptible
 
 Empty with a clear action. Loading that says where it stands. Error that can be repaired. Success that can be felt. Offline, very long names, empty lists, huge counters, 200% zoom, extreme data. Drafts preserved, double submissions guarded, idempotent retry on transient failure, never a silently lost gesture. Detail: [references/states.md](references/states.md)
 
-## 11. Report format
+## 11. Desktop, forms, dashboards, landing
 
-Every delivery ends with this report, in the user's language:
+The gate does not stop at mobile. Desktop product: density sized for the
+desk, keyboard first and instant, hover informs and never gates, panels
+from their edge, multi-selection counted, drag and drop always with a
+non-drag alternative, zero regression on mobile. Detail:
+[references/desktop.md](references/desktop.md)
 
-1. **Applied** — rules and thresholds, with numbers.
-2. **Found and fixed** — gaps, before and after.
-3. **Exceptions** — assumed, with the reason written. An exception without a reason is a failure.
-4. **Limits** — what was not verified, plainly.
-5. **Human retest** — precise gestures, screens, one hand where relevant.
+Forms and dense dashboards: visible associated labels, placeholder never
+the label, errors next to the field and repairable, validation on submit
+then per field, natural input confirmed editable before it acts, tables
+that sort, filter and paginate with the total stated, numbers aligned,
+every figure with period and source. Detail:
+[references/forms-dashboards.md](references/forms-dashboards.md)
 
-## 12. References, read on demand
+Landing and brand: the brand rules, skills advise. Direction proven in a
+lab before the page, hero and primary action readable in one glance, no
+superlative or figure without proof, brand motion that breathes and never
+agitates, performance and accessibility measured on the deployed preview,
+conversion without dark patterns. Detail:
+[references/landing-brand.md](references/landing-brand.md)
+
+## 12. Report format
+
+Every delivery ends with this report, in the user's language, aligned with
+[checklists/delivery.md](checklists/delivery.md). One source, no divergence:
+
+1. **Classification** — module class A, B or C per screen touched, or the
+   desktop, form, dashboard or landing surface stated plainly.
+2. **Baseline** — before: typecheck, tests, lint count, known gaps, taps or
+   measures. After: the same numbers, proving nothing worsened.
+3. **Applied** — rules and thresholds, with numbers.
+4. **Found and fixed** — gaps, before and after.
+5. **Register** — gaps remaining, severity, chosen fix; exceptions assumed
+   with reason, cap and test, bounded, never silently extended. An
+   exception without a reason is a failure.
+6. **Limits** — what was not verified, plainly. No browser, phone, install
+   or user test claimed that did not happen.
+7. **Human retest** — precise gestures, screens, one hand where relevant.
+
+## 13. References, read on demand
 
 - [references/rejection.md](references/rejection.md) — before any review or refusal.
 - [references/mobile.md](references/mobile.md) — navigation, safe areas, installed web app.
@@ -122,11 +154,14 @@ Every delivery ends with this report, in the user's language:
 - [references/color.md](references/color.md) — accent, contrast, light and dark.
 - [references/loading.md](references/loading.md) — real progress, capped ramp, header line.
 - [references/states.md](references/states.md) — empty, error, extremes, robustness.
+- [references/desktop.md](references/desktop.md) — density, keyboard, panels, tables, selection, drag alternatives.
+- [references/forms-dashboards.md](references/forms-dashboards.md) — labels, repairable errors, natural input, dense tables, figures with sources.
+- [references/landing-brand.md](references/landing-brand.md) — brand rules, lab first, hero proof, breathing motion, no dark patterns.
 - [checklists/delivery.md](checklists/delivery.md) — before delivering.
 - [checklists/review.md](checklists/review.md) — reviewing an existing screen.
 - [examples/mobile-classification.md](examples/mobile-classification.md) — A, B, C worked example.
 - [examples/gap-register.md](examples/gap-register.md) — living register worked example.
 
-## 13. Never claim
+## 14. Never claim
 
 Never claim a real-browser, real-phone or user test that did not happen. Code audit, tests and build are not a phone. Say which one you did. The human retest is part of the method, not an admission of weakness.
