@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.4.0](https://img.shields.io/badge/version-1.4.0-black.svg)](CHANGELOG.md)
+[![Version 1.4.1](https://img.shields.io/badge/version-1.4.1-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -111,7 +111,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 1.4.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.4.0](docs/releases/v1.4.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 1.4.1, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.4.1](docs/releases/v1.4.1.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 

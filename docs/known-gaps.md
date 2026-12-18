@@ -20,7 +20,7 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | Hero visual | Lowest text contrast 7.05:1, measured from its colours. Rendered headless at 400 × 210: title and promise legible, panel labels not, as expected at that size. GitHub social preview needs a PNG, JPG or GIF, not this SVG | P1 major | Export a 1280 × 640 PNG for the social preview, see [repository-showcase.md](repository-showcase.md); check it once in a real link card | Bounded, partly verified |
 | GitHub repository settings | Description in place with UI and UX, checked 2026-12-18. Topics empty, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): topics, social preview PNG | Open, maintainer action |
 | Evals | Six briefs written, no run scored against baseline | P2 minor | Run one brief without and with the skill, same model and state, publish both scores, losses included | Open |
-| Triple proof in agent output | In the one triggering run, a suspected NMU-002 raised a P1 finding to P0, and NMU-003 was reported P0 on a token no visible text used yet: both should have been hypotheses | P1 major | Rule cards with an applicability test per rule, and a worked hypothesis line in the located audit example | Open, next version |
+| Applicability rule, over-downgrade risk | In the 1.4.1 rerun, code never called from the reviewed screen (a validation handler with NMU-008, NMU-014 and NMU-038 failures) was reported as debt, not blockers. Correct for that fictional fixture, where nothing calls it; risky on a partial code excerpt. One run | P2 minor | Watch in evals and the second-agent test; if a wired handler is downgraded, the rule requires searching callers before any downgrade | Open, watch |
 
 ## Waivers, with expiry
 
@@ -30,6 +30,12 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | Rules, retests and checklists written per surface | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 1.4.1
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Triple proof slips in agent output: a suspected NMU-002 raised a P1 to P0; NMU-003 reported P0 on a token no visible text used | 1.4.1 rule: a suspicion never raises severity; applicability is what the user meets | Same headless review, same fictional fixture, rerun with 1.4.1: NMU-002 written as a hypothesis with NMU-023 kept P1, NMU-003 written as hypothesis and registered debt. One run, one agent |
 
 ## History, fixed in 1.4.0
 

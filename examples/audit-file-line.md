@@ -39,6 +39,14 @@ is listed separately as a hypothesis:
 ```text
 Hypothesis — loading may block the useful screen on slow networks.
 Settles it: request count before first useful paint on the preview.
+Hypothesis — NMU-002 — fixed bar may sit in the home-indicator zone;
+  NMU-023 stays P1, the suspicion does not raise it to P0.
+Settles it: finger retest on the installed app, labels above the
+  indicator or not.
+Hypothesis — NMU-003 — token --ink-muted measures 2.8:1 on white
+  (fictional figure, example), no visible text uses it yet.
+Settles it: the first screen that renders it; registered as debt
+  until then.
 ```
 
 ## Same-state evidence

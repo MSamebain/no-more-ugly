@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: 1.4.0
+  version: 1.4.1
   author: Mathieu Delahousse
 ---
 
@@ -20,7 +20,7 @@ UI and UX, together. Refuse unproven product UI and UX: interface and experience
 3. Classify the module A, B or C before coding. Unsettled class: STOP and ask.
 4. Missing decision: STOP plus question. Never invent product, brand, data or measures.
 5. Load at most three references per task, routed by intention (section 2). Depth on demand, never everything at once.
-6. A finding needs triple proof: written rule, proof it applies to this surface, one correction. Otherwise it is a hypothesis, labelled as such.
+6. A finding needs triple proof: written rule, proof it applies to this surface, one correction. Otherwise it is a hypothesis, labelled as such. A suspicion never raises severity.
 7. Before-and-after proof is same-state: same data, filters, selection, viewport. Density counted, not implied.
 8. Baseline recorded, never worsened. Known gaps in one register; waivers carry reason, scope and expiry, or they fail.
 9. Keyboard is instant, daily gestures at most 300 ms, feedback starts at the gesture and never claims a success that is not true, loading never lies.

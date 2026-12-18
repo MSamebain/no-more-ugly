@@ -2,6 +2,14 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and later; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 1.4.1 — 2026-12-18
+
+Two slips seen in the first real triggering run, now written as rules. No threshold changed.
+
+- Rejection reference, triple proof: a suspicion never raises severity; a failing value not rendered on the reviewed surface is a hypothesis or registered debt, not a verdict.
+- SKILL.md rule 6 and llms.txt carry the first point in one line.
+- Located audit example: both cases shown as hypothesis lines, with what settles them.
+
 ## 1.4.0 — 2026-12-18
 
 An audit applying the skill to itself. Packaging fixed, every blocker sourced, seven thresholds that had no ID now have one, two rules added, and one blocker narrowed so it never asks for a lie. Behaviour changes are listed first; the maintainer decisions behind them were taken on the auditor's recommendations and are named as such.

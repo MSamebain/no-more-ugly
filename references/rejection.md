@@ -110,6 +110,11 @@ A finding is a verdict only with all three:
 
 Missing any leg, report it as a hypothesis with what would settle it. Hypotheses never block delivery; verdicts do. This is what separates a refusal gate from a taste list.
 
+Two slips seen in a real review, refused from now on:
+
+- **A suspicion never raises severity.** A finding takes the severity of the rule it proves. A rule only suspected on the same element, "may sit in the home-indicator zone", is a separate hypothesis line; it never turns a proven P1 into a P0.
+- **Applicability is what the user meets.** A value that fails its threshold but is not rendered on the reviewed surface, a token no visible text uses yet, a style for a state that cannot be reached, is a hypothesis or registered debt, not a verdict. It becomes a verdict the day a screen renders it.
+
 ## Same-state proof, density counted
 
 Any before-and-after claim, screenshot, capture or number, is same-state or it is marketing:
