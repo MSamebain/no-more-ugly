@@ -2,19 +2,32 @@
 
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
+[![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-black.svg)](CHANGELOG.md)
+[![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
+[![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
+
 ![Before and after: an imposed mobile side menu, a ghost loading ring and an invisible toast on the left; a bottom navigation bar, a loading line under the header and an immediate toast on the right](assets/no-more-ugly-before-after.svg)
 
 No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers.
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
 
-By Mathieu Delahousse, creative director in Bordeaux. Credit: Ergot Studio.
+By Mathieu Delahousse, creative director in Bordeaux.
 
 Français : [README.fr.md](README.fr.md)
 
 Keywords: UI, UX, product design, mobile UX, installed web app, accessibility, design review, AI agents.
 
 > **Try it in 30 seconds, no install:** point your agent at [SKILL.md](SKILL.md) and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast, classify blocker, major, polish, and do not modify anything.”
+
+**Install in one command:**
+
+```bash
+npx skills add MSamebain/no-more-ugly --skill no-more-ugly
+```
+
+Prefer to read before you install? Copy the folder manually, or start from [SKILL.md](SKILL.md). Full options are in [Install](#install).
 
 ## The enemy
 
@@ -77,12 +90,15 @@ The difference is not more rules. It is a refusal gate for product screens peopl
 
 The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Installation is a copy you can read in ten minutes.
 
-- **Claude Code, Codex, Cursor, Copilot, Gemini and equivalents:** copy this folder into your agent's skills directory, or copy [SKILL.md](SKILL.md) where your agent reads project instructions, keeping `references/` and `checklists/` next to it.
+```bash
+npx skills add MSamebain/no-more-ugly --skill no-more-ugly
+```
+
+- **Manual copy, Claude Code, Codex, Cursor, Copilot, Gemini and equivalents:** copy this folder into your agent's skills directory, or copy [SKILL.md](SKILL.md) where your agent reads project instructions, keeping `references/` and `checklists/` next to it.
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
-- **Skills CLI, once the public repository is live:** `npx skills add MSamebain/no-more-ugly --skill no-more-ugly`.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md).
+Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 release notes](docs/releases/v1.0.0.md).
 
 Trust check: the skill is Markdown only, plus this README illustration. Audit it in ten minutes. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -120,3 +136,5 @@ Propose a rejection criterion with proof: a real anonymised case, a measure, a t
 Built in the open-source spirit: learn from the best, credit them, improve on narrow, lived ground. Inspirations and their licences are listed in [CREDITS.md](CREDITS.md). No code, text, capture or command vocabulary copied. Principles synthesised, examples original and anonymised, thresholds our own.
 
 MIT licence. See [LICENSE](LICENSE).
+
+<small>Credit: Ergot Studio.</small>

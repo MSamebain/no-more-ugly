@@ -24,3 +24,5 @@ Bring data: measurements, user consequence, cases where the current threshold is
 - Copied code, text, captures or command vocabulary from other projects. Credit inspirations, synthesise principles, write your own.
 
 Contributions arrive under MIT, with proof. The maintainer's refusal is motivated, that is the principle of the product.
+
+Maintainers: repository description, topics, release and social preview settings are recorded in [docs/repository-showcase.md](docs/repository-showcase.md).

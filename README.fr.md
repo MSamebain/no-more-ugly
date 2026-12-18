@@ -2,17 +2,32 @@
 
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-black.svg)](CHANGELOG.md)
+[![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
+[![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
+
 ![Avant et après : menu latéral mobile imposé, anneau de chargement fantôme et toast invisible à gauche ; barre de navigation basse, ligne de chargement sous le header et toast immédiat à droite](assets/no-more-ugly-before-after.svg)
 
 No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou modifient des interfaces produit. Il leur apprend à refuser les interfaces et expériences qui ne peuvent pas se prouver : seuils mesurés, touches comptées, navigation, états, chargement honnête, animation, accessibilité, rapport de livraison chiffré.
 
 Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
 
-Par Mathieu Delahousse, directeur créatif à Bordeaux. Crédit : Ergot Studio.
+Par Mathieu Delahousse, directeur créatif à Bordeaux.
 
 English: [README.md](README.md)
 
 Mots-clés : UI, UX, product design, UX mobile, webapp installée, accessibilité, revue design, agents IA.
+
+> **Essayez en 30 secondes, sans installation :** pointez votre agent sur [SKILL.md](SKILL.md) et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes, classe bloquant, majeur, polish, et ne modifie rien. »
+
+**Installation en une commande :**
+
+```bash
+npx skills add MSamebain/no-more-ugly --skill no-more-ugly
+```
+
+Vous préférez lire avant d'installer ? Copiez le dossier manuellement, ou partez de [SKILL.md](SKILL.md). Options complètes dans [Installation](#installation).
 
 ## L'ennemi
 
@@ -57,15 +72,23 @@ Trois cas réels anonymisés, même écran, même brief, chiffres avant et aprè
 2. [Le menu mobile incliquable](examples/before-after/02-mobile-nav.md)
 3. [L'anneau fantôme](examples/before-after/03-loading-line.md)
 
+## Pourquoi pas un skill design plus grand ?
+
+Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairement plus étroit : produit quotidien, UI et UX, mobile et webapp installée, touches comptées, zones de sécurité, toast au geste, chargement honnête, rapport de livraison chiffré. La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour.
+
 ## Installation
 
 Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zéro réseau ; une seule illustration dans le README, rien ne s'exécute. Une copie lisible en dix minutes.
 
-- **Claude Code, Codex, Cursor, Copilot, Gemini et équivalents :** copier ce dossier dans le répertoire skills de l'agent, ou copier [SKILL.md](SKILL.md) là où l'agent lit ses instructions projet, avec `references/` et `checklists/` à côté.
+```bash
+npx skills add MSamebain/no-more-ugly --skill no-more-ugly
+```
+
+- **Copie manuelle, Claude Code, Codex, Cursor, Copilot, Gemini et équivalents :** copier ce dossier dans le répertoire skills de l'agent, ou copier [SKILL.md](SKILL.md) là où l'agent lit ses instructions projet, avec `references/` et `checklists/` à côté.
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md).
+Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.0.0](docs/releases/v1.0.0.md).
 
 ## Ce que No More Ugly n'est pas
 
@@ -101,3 +124,5 @@ Proposer un critère de rejet avec preuve : cas réel anonymisé, mesure, seuil,
 Esprit open source : apprendre des meilleurs, les créditer, améliorer sur un terrain étroit et vécu. Inspirations et licences dans [CREDITS.md](CREDITS.md). Aucun code, texte, capture ou vocabulaire de commandes copié.
 
 Licence MIT. Voir [LICENSE](LICENSE).
+
+<small>Crédit : Ergot Studio.</small>
