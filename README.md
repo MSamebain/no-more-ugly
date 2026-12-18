@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.4.1](https://img.shields.io/badge/version-1.4.1-black.svg)](CHANGELOG.md)
+[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -41,12 +41,12 @@ No More Ugly does not promise beauty. It promises refusal: below the threshold, 
 
 | Refusal | Threshold |
 |---|---|
-| Touch target too small | under 44 px |
-| Text contrast too low | under 4.5:1, light or dark, measured |
+| Touch target too small | below NMU-001 |
+| Text contrast too low | below NMU-003, light or dark, measured |
 | Navigation in the home-indicator zone | any target the system gesture can steal |
 | Animation on a keyboard action | any |
-| Daily-gesture animation too long | over 300 ms, undocumented exception |
-| Focus indicator | under 3:1 or invisible |
+| Daily-gesture animation too long | over NMU-007, undocumented exception |
+| Focus indicator | below NMU-037 or invisible |
 | Toast emitted after network calls | feedback must start at the gesture, success never claimed before it is true |
 | Invisible loading indicator | zero-length arc, no minimum segment, fake 100% |
 | Mobile side menu imposed | no one-handed alternative |
@@ -78,6 +78,7 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
 6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
 7. [Located audit, rule IDs](examples/audit-file-line.md) — findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
+8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 0 false positives, traps kept as hypotheses, bias stated.
 
 ## Why not just use a bigger design skill?
 
@@ -111,7 +112,7 @@ Honest state: up to 1.3.0 this command found no skill, because the [SKILL.md](SK
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 1.4.1, see [CHANGELOG.md](CHANGELOG.md) and the [v1.4.1 release notes](docs/releases/v1.4.1.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 2.0.0, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.0 release notes](docs/releases/v2.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -166,3 +167,4 @@ Built in the open-source spirit: learn from the best, credit them, improve on na
 MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.0.

@@ -20,18 +20,18 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 
 ## 3. Targets and density
 
-- [ ] Every target measured, at least 44 px. Navigation rows 46 to 52 px.
-- [ ] Inputs at least 16 px on touch. Labels at least 11 px. Badges legible.
+- [ ] Every target measured, meeting NMU-001. Navigation rows 46 to 52 px.
+- [ ] Inputs meeting NMU-004 on touch. Labels meeting NMU-021. Badges legible.
 - [ ] Density sized for the device, not desktop compressed. Long names truncate without overlap.
 
 ## 4. Contrast and colour
 
-- [ ] Text contrast measured light and dark, at least 4.5:1. Focus at least 3:1, visible. Icon-only controls named.
+- [ ] Text contrast measured light and dark, meeting NMU-003. Focus meeting NMU-037, visible. Icon-only controls named.
 - [ ] Accent in small touches. Semantic colours preserved. Colour never alone.
 
 ## 5. Animation
 
-- [ ] Durations by frequency, daily at most 300 ms, keyboard instant.
+- [ ] Durations by frequency, daily within NMU-007, keyboard instant.
 - [ ] Origins: menus from trigger, panel from edge, picker from field.
 - [ ] Press feedback without shift. Interruptible transitions. Reduced motion respected.
 - [ ] Feedback at the gesture, no early success on an irreversible action, perceptible, no focus theft. Errors sober.
@@ -68,3 +68,7 @@ Blockers first, then majors, then polish. Measure, threshold, user consequence, 
 - [ ] Viewport-audit: 320 px to desktop, portrait and landscape, 200% zoom, dark separately, captures annotated with width and measure.
 - [ ] Same-state evidence: before and after same data, filters, selection, viewport, theme; useful density counted.
 - [ ] Waivers read before judging: expired or useless waiver reported as failure, P0 waived still shown P0 with its expiry.
+
+## Report v2
+
+Use the fixed fields from SKILL.md, in order: Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Review changes nothing, so Baseline after repeats Baseline before.

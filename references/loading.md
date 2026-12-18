@@ -29,7 +29,7 @@ When real progress stalls, a slow simulated ramp is allowed for perceived qualit
 
 ## Line under the header on mobile
 
-On mobile, prefer a fine line, about 2.5 px, full width on the bottom contour of the header, discreet track, contrasted accent fill, no layout shift, over a small ring that gets lost. On desktop a ring in the header is acceptable only if legible: minimum segment about 15% from the start, contrasted accent arc at least 4.5:1, visible track, stroke about 3 px at 20 px diameter, reserved slot so nothing moves. An invisible indicator is refused, see [rejection.md](rejection.md).
+On mobile, prefer a fine line, about 2.5 px, full width on the bottom contour of the header, discreet track, contrasted accent fill, no layout shift, over a small ring that gets lost. On desktop a ring in the header is acceptable only if legible: minimum segment about 15% from the start, contrasted accent arc meeting NMU-003, visible track, stroke about 3 px at 20 px diameter, reserved slot so nothing moves. An invisible indicator is refused, see [rejection.md](rejection.md).
 
 ## Transient failure
 

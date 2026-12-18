@@ -1,0 +1,18 @@
+# Prove report template — second domain, awaiting real material
+
+STOP: this template is empty on purpose. A form or dashboard prove
+report needs a real lived case, anonymised, supplied by the maintainer:
+numbers, human words, before and after same-state. Do not invent it.
+Waiver W2 in [known gaps](../docs/known-gaps.md) expires 2027-01-31.
+
+Route: prove; references: rejection, forms-dashboards, states
+Classification: not verified
+Baseline before: not verified
+Baseline after: not verified
+Findings:
+- not verified
+Hypotheses:
+- not verified
+Waivers: 1; W2 proof breadth, expiry 2027-01-31
+Not reviewed: second-domain prove case, awaiting maintainer material
+Human retest: not verified

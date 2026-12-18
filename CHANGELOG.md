@@ -2,6 +2,22 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and later; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.0.0 — 2026-12-18
+
+Behaviour changes first:
+
+- Report format v2 is fixed and comparable line by line: Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Migration from 1.x: rename Applied/Found/Register/Limits into Findings, Hypotheses, Waivers and Not reviewed; split Baseline into before and after with identical fields; add Route.
+- Rule cards in references/rejection.md are canonical: one card per NMU-001 to NMU-045, threshold values live there only, applicability and non-applicability written per rule. Suspicion never raises severity; unused failing token is hypothesis or debt.
+- SKILL.md is a short entry point; detail lives in cards and references.
+
+Additions:
+
+- Browser test specifications and fictional fixtures in Markdown blocks, measuring rendered page; static specifications keep written limits.
+- Eval fixtures and frozen answer grids committed before runs; empty results stay empty.
+- Second-domain prove template, empty, awaiting real maintainer material; waiver W2 expiry 2027-01-31.
+- Maintainer finger retest of the mobile prove report closed 2026-12-18, global OK, waiver W1 retired to history.
+- Fictional-app review test published: grid sealed before review, 11 of 11 planted defects found, 0 false positives, 3 of 3 traps kept as hypotheses, bias stated.
+
 ## 1.4.1 — 2026-12-18
 
 Two slips seen in the first real triggering run, now written as rules. No threshold changed.
