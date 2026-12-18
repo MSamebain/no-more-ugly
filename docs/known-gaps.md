@@ -8,7 +8,7 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| One-command install | Up to 1.3.0 the SKILL.md frontmatter did not parse as YAML and the installer reported no valid skill. Frontmatter quoted in 1.4.0; installer run from a local copy of the corrected folder: one skill found, whole folder installed for Claude Code and Codex | P0 blocker | Merge to the default branch, run the documented command in a clean project, then trigger one review in two agents; record exact result and paths | Open. Verified 2026-12-18: a fresh clone of the pushed branch installs one skill, whole folder, for Claude Code and Codex. The documented command reads the default branch, which still fails until the merge. Agent triggering not verified |
+| Skill triggering in two agents | Claude Code verified 2026-12-18: documented command run from the default branch in a clean project, then a headless review asking only "with No More Ugly" loaded the skill by itself and returned located findings with rule IDs, P0 to P3, a STOP on the A, B, C class and Not reviewed. One run, fictional fixture written by the auditor. Codex not available in the test environment | P0 blocker | Trigger one review in a second agent, Codex or Cursor; record agent, version, prompt and result | Open: one agent of two verified |
 | External read-through | No outside reader has installed and run a review unaided | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open |
 
 ## Majors and minors, registered and bounded
@@ -18,8 +18,9 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | Prove report | Human phone retest, six precise gestures, still open; the report says so in its own text | P1 major, waived | Maintainer retest on the installed web app, result dated in the prove report, gaps named if any | Waiver W1, see below |
 | Proof breadth | Before-and-after cases and the prove report come from one product and one day; desktop, forms, dashboards and landing references ship without a worked prove case yet | P1 major, waived | State it in the announcement; second-domain prove case, form or dashboard, anonymised | Waiver W2, see below |
 | Hero visual | Lowest text contrast 7.05:1, measured from its colours. Rendered headless at 400 × 210: title and promise legible, panel labels not, as expected at that size. GitHub social preview needs a PNG, JPG or GIF, not this SVG | P1 major | Export a 1280 × 640 PNG for the social preview, see [repository-showcase.md](repository-showcase.md); check it once in a real link card | Bounded, partly verified |
-| GitHub repository settings | Description still without UI and UX, topics not confirmed in place, no tag, no release, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): description, topics, tag and release v1.4.0 with notes, social preview PNG | Open, maintainer action |
-| Evals | Six briefs written, no run scored | P2 minor | Run one brief without and with the skill, same model and state, publish both scores, losses included | Open |
+| GitHub repository settings | Description in place with UI and UX, checked 2026-12-18. Topics empty, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): topics, social preview PNG | Open, maintainer action |
+| Evals | Six briefs written, no run scored against baseline | P2 minor | Run one brief without and with the skill, same model and state, publish both scores, losses included | Open |
+| Triple proof in agent output | In the one triggering run, a suspected NMU-002 raised a P1 finding to P0, and NMU-003 was reported P0 on a token no visible text used yet: both should have been hypotheses | P1 major | Rule cards with an applicability test per rule, and a worked hypothesis line in the located audit example | Open, next version |
 
 ## Waivers, with expiry
 
@@ -34,6 +35,7 @@ An expired waiver equals failure: at expiry it is renewed with a new reason or t
 
 | Gap | Fixed by | Proof |
 |---|---|---|
+| One-command install from the default branch | Merge of the 1.4.0 lot | Documented command run in a clean project: one skill, whole folder, Claude Code and Codex layouts, version 1.4.0 |
 | SKILL.md frontmatter not valid YAML, installer found no skill | 1.4.0 audit lot | PyYAML and js-yaml parse it; installer lists and installs the skill from a local copy |
 | Blockers table rendered as plain text, 4 header cells over 3 delimiter cells | 1.4.0 audit lot | Cell counts equal in every table; GitHub file page renders the table on the pushed branch, none on the default branch before merge |
 | Located audit example marked a blocker P1 and was not ranked | 1.4.0 audit lot | NMU-003 P0, findings ranked P0 first |
