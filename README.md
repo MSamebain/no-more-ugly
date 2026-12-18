@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-black.svg)](CHANGELOG.md)
+[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -75,6 +75,7 @@ Three real cases, anonymised, same screen, same brief, numbers before and after:
 3. [The ghost ring](examples/before-after/03-loading-line.md) — 20 px pale ring at 0% with 1.34:1 contrast, then a line under the header with a capped ramp and real progress dominant.
 4. [Classifying modules A, B, C](examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
 5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
+6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
 
 ## Why not just use a bigger design skill?
 
@@ -102,7 +103,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 release notes](docs/releases/v1.0.0.md). Current version: 1.1.0.
+Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 release notes](docs/releases/v1.0.0.md). Current version: 1.1.1.
 
 Trust check: the skill is Markdown only, plus this README illustration. Audit it in ten minutes. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 

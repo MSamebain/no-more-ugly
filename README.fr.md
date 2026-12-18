@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-black.svg)](CHANGELOG.md)
+[![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -75,6 +75,7 @@ Trois cas réels anonymisés, même écran, même brief, chiffres avant et aprè
 3. [L'anneau fantôme](examples/before-after/03-loading-line.md)
 4. [Classer les modules A, B, C](examples/mobile-classification.md) — pleinement mobile, consultation dégradée, ou desktop assumé, décidé par écrit avant de coder.
 5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
+6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
 
 ## Pourquoi pas un skill design plus grand ?
 
@@ -92,7 +93,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.0.0](docs/releases/v1.0.0.md). Version actuelle : 1.1.0.
+Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.0.0](docs/releases/v1.0.0.md). Version actuelle : 1.1.1.
 
 ## Ce que No More Ugly n'est pas
 

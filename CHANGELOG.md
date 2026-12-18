@@ -2,6 +2,12 @@
 
 Versions are pinned. A threshold change is a behaviour change, announced and motivated.
 
+## 1.1.1 — 2026-12-18
+
+Proof shown, not just promised.
+
+- Examples: complete `prove` report on a real mobile navigation screen, anonymised, classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest, limits named. Linked from both READMEs and the prompts.
+
 ## 1.1.0 — 2026-12-18
 
 Proof forced at delivery, not advice. Design skills advise; the human still redoes the work behind the agent. This version makes the loop blocking.

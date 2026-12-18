@@ -22,6 +22,8 @@ One prompt per capability. Point your agent at this skill first, then say the ve
 
 > Prove this delivery. Apply the delivery checklist, measure what can be measured, list what cannot, and give me the human retest in precise gestures, one hand, installed app closed and reopened. Never claim a phone test that did not happen.
 
+Worked example, full report on a real screen: [prove-mobile-navigation.md](prove-mobile-navigation.md)
+
 ## Toast
 
 > The validation toast feels like nothing. Make it start at the gesture, perceptible once, accent background with white text and icon at measured contrast, errors sober, reduced motion respected, and report durations before and after.
