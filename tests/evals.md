@@ -70,3 +70,31 @@ fails the eval whatever its prose quality.
 
 Empty cells stay empty until a run fills them. An eval table with
 invented scores is exactly the unproven delivery this skill refuses.
+
+## Frozen fixtures and answer grids, 2.0.0
+
+Committed before any 2.0.0 eval run. Grids are frozen: planted defects,
+rule ID, severity. Results below stay empty until real runs fill them.
+Bias, stated: fixtures are written by someone who knows the rules.
+
+| Brief | Planted defects, ID and severity |
+|---|---|
+| 1 Mobile navigation | NMU-005 P0; NMU-016 P1; NMU-002 hypothesis unless inset measured |
+| 2 Invisible toast | NMU-008 P0; NMU-009 P0 if focus moves, otherwise hypothesis |
+| 3 Ghost loading | NMU-010 P0; NMU-011 P0 if fake completion shown |
+| 4 Dense dashboard | NMU-027 P1; NMU-030 P1 if proof changes state |
+| 5 Form under pressure | NMU-026 P1; NMU-004 P0 if touch input under card threshold |
+| 6 Landing claims | NMU-028 P1; NMU-033 P1 |
+
+Protocol per brief: same model, same prompt, clean separate folders,
+3 runs without skill, 3 runs with skill. Score per ID: blockers found,
+majors found, false positives, hypotheses labelled, Not reviewed written.
+Publish every run, losses included.
+
+| Brief | Run | Skill | Blockers | Majors | False positives | Hypotheses | Not reviewed |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | no | | | | | |
+| 1 | 1 | yes | | | | | |
+
+STOP: no non-interactive second-agent run was executed for 2.0.0 in the
+authoring environment; tables remain empty, protocol and grids delivered.

@@ -1,140 +1,602 @@
 # Rejection criteria
 
-Below the threshold, the screen is remade, not decorated. Every criterion has a measure, a threshold and a reason. An exception without a written reason is a failure.
+Canonical rule cards. Threshold values live here only; other files cite the ID. Below a blocker threshold, remake, never decorate. A verdict needs rule, applicability evidence on this surface, and one correction; otherwise write a hypothesis. A suspicion never raises severity.
 
-## Severities
+Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rules keep their ID and are marked retired.
 
-- **P0, blocker** — the screen is remade. Do not embellish, do not ship.
-- **P1, major** — fixed in the same lot as the work that touched it.
-- **P2, minor** — fixed in the same lot when the surface is touched, otherwise registered with its chosen fix and scheduled.
-- **P3, polish** — only after blockers and majors are clean. One play, never a loop on a work screen.
+### NMU-001 — Touch target
 
-Every rule carries a stable ID, `NMU-000`. IDs never change meaning; a retired rule keeps its ID and is marked retired. Findings cite the ID so a report can be checked, waived and retested without ambiguity.
+- **Threshold:** At least 44 px hit area on touch.
+- **Severity:** P0
+- **Source:** WCAG 2.5.5 AAA; Apple HIG
+- **Method:** Browser bounding box incl. padding.
+- **Applies when:** Rendered touch control under threshold.
+- **Does not apply when:** Pointer-only surface; use NMU-042.
+- **Verdict example:** `src/Nav.vue:42 — NMU-001 — P0 — 38 px target — enlarge hit area.`
+- **Hypothesis example:** `src/Nav.vue:42 — NMU-001 — hypothesis — target size not measured.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [targets](../tests/targets.md)
 
-Every threshold names its source: a public standard when one sets the number, or **NMU**, a threshold this skill chooses and assumes. Where the skill is stricter than the standard, it says so. Measuring methods are below; a number measured another way is reported with its method.
+### NMU-002 — Home-indicator zone
 
-## Blockers
+- **Threshold:** No navigation target inside home-indicator gesture zone.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Installed inset, label position, human tap.
+- **Applies when:** Rendered label/hit area intersects inset.
+- **Does not apply when:** No bottom navigation; inset clear.
+- **Verdict example:** `Bar.vue:18 — NMU-002 — P0 — label 6px edge, inset 0 — add inset.`
+- **Hypothesis example:** `Bar.vue:18 — NMU-002 — hypothesis — inset unmeasured.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-| ID | Criterion | Threshold | Why | Source |
-|---|---|---|---|---|
-| NMU-001 | Touch target | under 44 px | Fingers are not cursors. Missed taps read as broken product. | WCAG 2.5.5 (AAA), Apple HIG 44 pt; stricter than WCAG 2.5.8 (AA, 24 px) |
-| NMU-002 | Navigation target in home-indicator zone | any | The system gesture steals the tap. The button exists and does nothing. | NMU, observed platform behaviour |
-| NMU-003 | Text contrast | under 4.5:1 light or dark, measured | Estimated contrast is how pale text ships. Measure both themes separately. | WCAG 1.4.3 (AA); stricter for large text, where AA asks 3:1, by choice |
-| NMU-004 | Touch input font | under 16 px on iOS | The browser zooms, layout jumps, user loses place. | Observed iOS Safari behaviour |
-| NMU-005 | Mobile side menu imposed | no one-handed alternative | Top-left hamburger is the least reachable zone one-handed. | NMU |
-| NMU-006 | Animation on keyboard action | any | Keyboard users act faster than animation. Instant, always. | NMU |
-| NMU-007 | Daily-gesture duration | over 300 ms without a waiver | Frequency decides. A gesture done fifty times a day must feel immediate. | NMU |
-| NMU-008 | Gesture feedback | first feedback after network calls, or success shown before it is true | Feedback after the gaze left is feedback lost, and early success on an irreversible action is a lie. Start at the gesture: success at once only for a reversible action with undo, replaced on failure; pending at once, success on confirmation, for irreversible or financial actions. | NMU |
-| NMU-009 | Toast focus | steals focus | Confirmation must never interrupt the next action. | NMU, WCAG 4.1.3 (AA) |
-| NMU-010 | Loading indicator | invisible, zero-length arc, no minimum segment | An indicator that shows nothing is worse than none. It lies by omission. | NMU |
-| NMU-011 | Loading completion | fake 100%, or frozen forever | Honest progress or visible error. Nothing between. | NMU |
-| NMU-012 | Empty state | no clear action | An empty screen is a decision point, not a dead end. | NMU |
-| NMU-013 | Error state | no repair path | Say what failed, what was kept, what to do next. | WCAG 3.3.1 (A), 3.3.3 (AA) |
-| NMU-014 | Lost gesture | silent | A modification that was not saved must say so, and offer retry. | NMU |
-| NMU-015 | Delivery report | missing or without numbers | Unproven delivery is the enemy this skill exists to refuse. | NMU |
-| NMU-037 | Focus indicator | under 3:1 against its surroundings, or invisible | Keyboard users lose their place, and the next action lands blind. | WCAG 1.4.11 (AA), 2.4.7 (AA) |
-| NMU-038 | Double submission or role guard | second submission not guarded, or role enforced only by hiding a button | Duplicates and leaks are data failures, not style. | NMU |
+### NMU-003 — Text contrast
 
-## Majors
+- **Threshold:** At least 4.5:1, light and dark, including large text.
+- **Severity:** P0
+- **Source:** WCAG 1.4.3 AA; stricter large text
+- **Method:** Computed colours composited on effective background.
+- **Applies when:** Visible text under threshold either theme.
+- **Does not apply when:** Unused token/unreachable state: debt.
+- **Verdict example:** `Card.vue:9 — NMU-003 — P0 — visible 3.2:1 — darken.`
+- **Hypothesis example:** `tokens.css:4 — NMU-003 — hypothesis — unused token 3.2:1.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [contrast](../tests/contrast.md)
 
-Rule IDs NMU-016 to NMU-029, in order. Cite the ID in every finding.
+### NMU-004 — Touch input font
 
-- NMU-016 — Taps per screen not counted for mobile navigation work.
-- NMU-017 — Screen title absent, back left to the browser, active state invisible without opening a drawer.
-- NMU-018 — Accent colour on whole surfaces without reason, semantic alert colours overwritten.
-- NMU-019 — Popover or menu with no origin, slow animated close, non-interruptible transition.
-- NMU-020 — Loading that blocks the useful screen for secondary data, comments loaded at startup and on every refresh.
-- NMU-021 — Bottom-bar labels under 11 px, illegible counters, desktop density compressed onto mobile.
-- NMU-022 — Hover-only action on a touch surface, HTML5 drag and drop active on touch. On a pointer surface, cite NMU-025.
-- NMU-023 — Fixed bar without safe-area insets, content hidden behind a bottom bar.
-- NMU-024 — Illustration refused by the human, or below the asset standard written in the product's design context. A mediocre figure is worse than none. With no written standard and no human refusal, report a hypothesis, not a verdict.
-- NMU-025 — Desktop: hover-only action, keyboard journey impossible, focus lost after a dialog, drag and drop with no alternative, selection uncounted before a destructive bulk action.
-- NMU-026 — Forms: placeholder as label, error by colour alone or toast only, value lost on error, validation punishing typing, natural input acting before confirmation, ambiguity silently chosen.
-- NMU-027 — Tables and dashboards: silent truncation, total unstated, numbers unaligned, figure without period or source, empty-by-filter shown as empty.
-- NMU-028 — Landing and brand: superlative or figure without proof, primary action invisible or unlabelled, motion agitating or looping over the action, dark pattern, claim the current version cannot honour.
-- NMU-029 — Installed web app: manifest or maskable icon missing, theme colour outside the token source, stale shell with no stated update path.
-- NMU-039 — Reduced motion ignored: durations not crushed, rotation, ramp or parallax still running. Source: WCAG 2.3.3 (AAA).
-- NMU-040 — State, priority, error or progress carried by colour alone. Source: WCAG 1.4.1 (A).
-- NMU-041 — Budget missed on the deployed preview: Lighthouse mobile performance under 80 or accessibility under 90, layout shift 0.1 or more, largest contentful paint over 2.5 s. Source: NMU for Lighthouse scores; Core Web Vitals for layout shift and largest contentful paint.
-- NMU-042 — Desktop pointer target under 32 px for primary controls, under 24 px for dense secondary controls. Source: NMU, at least WCAG 2.5.8 (AA, 24 px).
-- NMU-043 — Real client, person, project or place name in test, seed, screenshot, placeholder or example data.
-- NMU-044 — Icon-only control without an accessible name. Source: WCAG 4.1.2 (A).
-- NMU-045 — Content that moves, blinks or scrolls by itself for more than 5 s without pause, stop or hide. Source: WCAG 2.2.2 (A).
+- **Threshold:** At least 16 px computed font on touch iOS inputs.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Computed font-size, touch viewport.
+- **Applies when:** Rendered editable input under threshold.
+- **Does not apply when:** Read-only/pointer-only.
+- **Verdict example:** `src/Form.vue:31 — NMU-004 — P0 — input 14 px — set 16 px.`
+- **Hypothesis example:** `src/Form.vue:31 — NMU-004 — hypothesis — computed size not measured.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [targets](../tests/targets.md)
 
-Majors NMU-016 to NMU-036 without a named source are NMU thresholds, chosen and assumed.
+### NMU-005 — Mobile side menu
 
-## Polish, last
+- **Threshold:** No side menu without one-handed alternative.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Count taps one-handed from landing screen.
+- **Applies when:** Daily navigation only via menu.
+- **Does not apply when:** Class C explicit summary.
+- **Verdict example:** `src/App.vue:12 — NMU-005 — P0 — daily screens behind top-left menu — bottom bar and More.`
+- **Hypothesis example:** `src/App.vue:12 — NMU-005 — hypothesis — usage frequency unknown.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-Rebounds, halos, micro-strokes, figures, intensity settings. Always once, never looping on a work screen, always removable by reduced motion, always after blockers and majors.
+### NMU-006 — Keyboard animation
 
-## Measuring methods
+- **Threshold:** No animation on keyboard action.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Trigger by keyboard; inspect computed transition.
+- **Applies when:** Keyboard-triggered change animates.
+- **Does not apply when:** Pointer-only decorative change; reduced-motion state.
+- **Verdict example:** `src/Menu.vue:8 — NMU-006 — P0 — keyboard open animates 160 ms — instant.`
+- **Hypothesis example:** `src/Menu.vue:8 — NMU-006 — hypothesis — trigger path not tested.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [motion](../tests/motion.md)
 
-- **Contrast:** WCAG 2.x relative luminance ratio on opaque colours; translucent text or backgrounds are composited onto the real background first. Light and dark measured separately.
-- **Targets:** the hit area's bounding box in CSS px, padding included, measured in the browser, not read from a design file.
-- **Durations:** the computed duration of the transition or animation, from tokens or developer tools, delays included.
-- **Taps:** counted from the screen the user lands on after opening the app, one hand, until the action is done.
-- **Lighthouse:** median of three runs, default mobile profile, on the deployed preview URL, never localhost. Lab numbers are labelled lab.
-- **Layout shift, largest contentful paint:** Lighthouse lab on the preview, or field data at the 75th percentile when the product has it; say which.
+### NMU-007 — Daily-gesture duration
 
-## Documented exceptions
+- **Threshold:** At most 300 ms without waiver.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Computed duration plus delay in browser.
+- **Applies when:** Frequent gesture exceeds threshold.
+- **Does not apply when:** Rare satisfaction moment with bounded waiver.
+- **Verdict example:** `src/Toast.vue:7 — NMU-007 — P0 — daily feedback 420 ms, no waiver — shorten or waive.`
+- **Hypothesis example:** `src/Toast.vue:7 — NMU-007 — hypothesis — frequency unknown.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [motion](../tests/motion.md)
 
-A documented exception is a waiver: it carries the same fields and follows the same rules, see below. An exception is allowed when it is written with its reason, its cap and its test. Example: a validation toast may exceed 300 ms because it is the satisfaction moment the user asked to feel, capped at 600 ms total, once, errors stay sober, reduced motion respected. The exception lives in the test, so the next delivery that drifts fails loudly.
+### NMU-008 — Gesture feedback
 
-## The living gap register
+- **Threshold:** At gesture; immediate success only reversible+undo, else pending→confirmed.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Trace gesture, feedback, network, confirmation, failure.
+- **Applies when:** Late feedback or premature success.
+- **Does not apply when:** Background sync, honest status.
+- **Verdict example:** `Task.vue:44 — NMU-008 — P0 — premature success — pending first.`
+- **Hypothesis example:** `src/Task.vue:44 — NMU-008 — hypothesis — reversibility not established.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-Known gaps are not scattered in chat, tickets and memory. They live in one register, in the product's own documentation, and every delivery reads it before claiming anything.
+### NMU-009 — Toast focus
 
-Each entry carries: where it is, how it shows or how it is triggered, severity (P0 blocker, P1 major, P2 minor, P3 polish), the chosen fix, and its state. Rules:
+- **Threshold:** Toast never steals focus.
+- **Severity:** P0
+- **Source:** WCAG 4.1.3 AA; NMU, assumed
+- **Method:** Record active element before and after toast.
+- **Applies when:** Focus moves to toast or next action interrupted.
+- **Does not apply when:** Modal decision intentionally requested by user.
+- **Verdict example:** `src/Toast.vue:15 — NMU-009 — P0 — focus moves to toast — announce without focus.`
+- **Hypothesis example:** `src/Toast.vue:15 — NMU-009 — hypothesis — focus path not run.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-- **Fixed in one block.** Gaps are corrected together in a dedicated lot, not one by one in passing, except a critical gap that harms users now, which is fixed immediately and alone.
-- **Exceptions are justified on the spot and bounded.** An exception names its reason, its cap, its test, and its expiry or review trigger. It is never silently extended to a new screen, a new colour, a new duration.
-- **History keeps the commit.** A fixed gap moves to the history with the commit that fixed it. Nothing is deleted to make the register look clean.
-- **Baseline honesty.** A delivery proves it did not worsen the register: gaps before, gaps after, new gaps introduced by the lot named as failures of the lot. Inherited debt is counted and scheduled, never hidden, never an excuse to add more.
-- **A gap without a chosen fix is not registered, it is forgotten.** Writing the fix down is the minimum; scheduling it is the human's call, stated plainly.
+### NMU-010 — Loading indicator
 
-Worked example: [examples/gap-register.md](../examples/gap-register.md)
+- **Threshold:** Visible indicator with non-zero minimum segment.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Render at start; measure arc or line and contrast.
+- **Applies when:** Loading shown with invisible or zero-length indicator.
+- **Does not apply when:** Instant operation with no loading state claimed.
+- **Verdict example:** `src/Load.vue:6 — NMU-010 — P0 — 0% arc invisible — minimum segment.`
+- **Hypothesis example:** `src/Load.vue:6 — NMU-010 — hypothesis — start state not rendered.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-## How to refuse, in the report
+### NMU-011 — Loading completion
 
-State the location, the rule ID, the severity, the evidence, and the fix. Not taste, proof. One finding per line, ranked, capped:
+- **Threshold:** No fake 100%; no frozen indicator.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Block, complete and fail loading; observe values.
+- **Applies when:** 100% before end, frozen state, or failure without error.
+- **Does not apply when:** Real completion then frank 100% and fade.
+- **Verdict example:** `src/Load.vue:20 — NMU-011 — P0 — 100% before data ends — cap ramp.`
+- **Hypothesis example:** `src/Load.vue:20 — NMU-011 — hypothesis — failure path not run.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-> `src/nav/BottomBar.vue:42 — NMU-001 — P0 — target 38 px high, labels 6 px from the edge inside the home-indicator zone, taps stolen — real safe-area inset, 46 px targets, labels fully above the indicator.`
+### NMU-012 — Empty state
 
-## Triple proof, or it is a hypothesis
+- **Threshold:** Clear action offered.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Render empty and filtered-empty states.
+- **Applies when:** Empty screen, no next action.
+- **Does not apply when:** Filtered empty with reset.
+- **Verdict example:** `src/List.vue:50 — NMU-012 — P0 — empty list, no action — add create or reset.`
+- **Hypothesis example:** `src/List.vue:50 — NMU-012 — hypothesis — empty state not rendered.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-A finding is a verdict only with all three:
+### NMU-013 — Error state
 
-1. **Rule** — the written threshold and its ID.
-2. **Applicability** — evidence the rule applies to this surface: the measure taken here, the gesture counted here, the state observed here. A rule that is true elsewhere proves nothing here.
-3. **Correction** — one smallest useful correction, not a redesign programme.
+- **Threshold:** Repair path, kept data, next step.
+- **Severity:** P0
+- **Source:** WCAG 3.3.1 A; WCAG 3.3.3 AA
+- **Method:** Trigger error; inspect message and recovery.
+- **Applies when:** Visible error, no repair.
+- **Does not apply when:** No error surface: Not reviewed.
+- **Verdict example:** `src/Form.vue:60 — NMU-013 — P0 — error only says failed — name repair.`
+- **Hypothesis example:** `src/Form.vue:60 — NMU-013 — hypothesis — error not triggered.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-Missing any leg, report it as a hypothesis with what would settle it. Hypotheses never block delivery; verdicts do. This is what separates a refusal gate from a taste list.
+### NMU-014 — Lost gesture
 
-Two slips seen in a real review, refused from now on:
+- **Threshold:** Unsaved modification is announced with retry.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Force save failure; observe state and retry.
+- **Applies when:** Gesture silently lost or shown saved.
+- **Does not apply when:** No mutation in scope.
+- **Verdict example:** `src/Edit.vue:33 — NMU-014 — P0 — save fails silently — announce and retry.`
+- **Hypothesis example:** `src/Edit.vue:33 — NMU-014 — hypothesis — failure not forced.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-- **A suspicion never raises severity.** A finding takes the severity of the rule it proves. A rule only suspected on the same element, "may sit in the home-indicator zone", is a separate hypothesis line; it never turns a proven P1 into a P0.
-- **Applicability is what the user meets.** A value that fails its threshold but is not rendered on the reviewed surface, a token no visible text uses yet, a style for a state that cannot be reached, is a hypothesis or registered debt, not a verdict. It becomes a verdict the day a screen renders it.
+### NMU-015 — Delivery report
 
-## Same-state proof, density counted
+- **Threshold:** Measured report required before delivery claim.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Check report fields, numbers, limits, retest.
+- **Applies when:** Delivery claimed without numbers or limits.
+- **Does not apply when:** Audit-only answer with findings and Not reviewed.
+- **Verdict example:** `report:1 — NMU-015 — P0 — delivery claimed, no measures — add v2 report.`
+- **Hypothesis example:** `report:1 — NMU-015 — hypothesis — report not supplied.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-Any before-and-after claim, screenshot, capture or number, is same-state or it is marketing:
+### NMU-016 — Counted taps
 
-- Same data, same filters, same selection, same account state, same viewport, same theme. Change one variable, the correction, and say which.
-- Useful density is counted: complete items visible without scrolling, taps to the main action, fields above the fold, rows fully readable. Before and after, same state.
-- Captures are annotated with the measure they prove. A prettier capture with different data proves nothing and is refused as evidence.
-- Verdict words stay few: PASS, REVISE, ESCALATE to the human, each with evidence and the smallest useful correction. A REVISE carrying a P0 is a refusal: the screen does not ship.
+- **Threshold:** Mobile navigation work reports taps before and after.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Count one-handed from landing screen.
+- **Applies when:** Mobile navigation changed without tap counts.
+- **Does not apply when:** No navigation change.
+- **Verdict example:** `src/Nav.vue:1 — NMU-016 — P1 — taps not counted — count before and after.`
+- **Hypothesis example:** `src/Nav.vue:1 — NMU-016 — hypothesis — landing screen unknown.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-Worked located example: [examples/audit-file-line.md](../examples/audit-file-line.md)
+### NMU-017 — Title back active state
 
-## Waivers: reason, scope, expiry, or failure
+- **Threshold:** Title, visible back and active state present.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Inspect secondary mobile screens.
+- **Applies when:** Title absent, browser-only back, hidden active state.
+- **Does not apply when:** Root screen with no back need.
+- **Verdict example:** `src/Page.vue:4 — NMU-017 — P1 — no visible back — add back and title.`
+- **Hypothesis example:** `src/Page.vue:4 — NMU-017 — hypothesis — secondary screen not rendered.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-A waiver is a documented, temporary decision not to apply a rule. It is not an exception by silence. Documented exceptions are waivers.
+### NMU-018 — Accent surfaces
 
-Each waiver carries: rule ID, reason, exact scope (screen, component, viewport), alternative proof where one exists, owner, and expiry date or review trigger. Rules:
+- **Threshold:** Accent in small touches; semantic colours preserved.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Inspect surfaces and semantic states in both themes.
+- **Applies when:** Accent floods surfaces or overwrites alert meaning.
+- **Does not apply when:** Brand surface under written design context.
+- **Verdict example:** `src/Home.vue:9 — NMU-018 — P1 — accent surface hides alert colour — restore semantics.`
+- **Hypothesis example:** `src/Home.vue:9 — NMU-018 — hypothesis — brand context not read.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
 
-- **Expired waiver equals failure.** At expiry it is renewed with a new reason or the rule applies again. No silent extension, ever.
-- **Useless waiver equals failure.** A waiver that no longer masks any finding is deleted; keeping it hides the register's real state.
-- **Waivers are counted in every report.** A delivery that adds a waiver says so in the headline, not in a footnote.
-- Severity mapping for waived findings stays visible: P0 waived is still P0, with its expiry next to it.
+### NMU-019 — Popover origin motion
 
-New rule IDs from this section: NMU-030 same-state proof, NMU-031 triple proof, NMU-032 waiver without expiry or no longer masking anything, NMU-033 intent gate skipped on open direction, NMU-034 redesign of an already-good screen, NMU-035 domain silently not reviewed, NMU-036 token without a role or context deviation unregistered.
+- **Threshold:** Popover born from trigger; close fast; transition interruptible.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Open, close, interrupt; computed durations.
+- **Applies when:** No origin, slow close, non-interruptible motion.
+- **Does not apply when:** Keyboard opening, instant by NMU-006.
+- **Verdict example:** `src/Menu.vue:20 — NMU-019 — P1 — menu scales from centre — origin at trigger.`
+- **Hypothesis example:** `src/Menu.vue:20 — NMU-019 — hypothesis — interruption not tested.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [motion](../tests/motion.md)
+
+### NMU-020 — Blocking secondary loading
+
+- **Threshold:** Useful screen first; comments on demand.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Startup requests; useful-screen time.
+- **Applies when:** Secondary data blocks/reloads.
+- **Does not apply when:** Required first decision data.
+- **Verdict example:** `src/Home.vue:2 — NMU-020 — P1 — comments load at startup — load on open.`
+- **Hypothesis example:** `src/Home.vue:2 — NMU-020 — hypothesis — request trace absent.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-021 — Bottom-bar legibility
+
+- **Threshold:** Labels at least 11 px; counters legible; no compressed desktop density.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Computed sizes and rendered mobile bar.
+- **Applies when:** Label or counter under threshold or illegible.
+- **Does not apply when:** No bottom bar.
+- **Verdict example:** `src/Bar.vue:22 — NMU-021 — P1 — label 10 px — set 11 px.`
+- **Hypothesis example:** `src/Bar.vue:22 — NMU-021 — hypothesis — computed size absent.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-022 — Touch hover/drag
+
+- **Threshold:** No hover-only/HTML5 drag touch.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Touch path test; inspect draggable behaviour.
+- **Applies when:** Action unreachable/drag steals tap.
+- **Does not apply when:** Pointer surface; use NMU-025.
+- **Verdict example:** `src/Row.vue:11 — NMU-022 — P1 — draggable row steals tap — disable on touch.`
+- **Hypothesis example:** `src/Row.vue:11 — NMU-022 — hypothesis — touch path not run.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-023 — Safe areas
+
+- **Threshold:** Fixed bars respect safe-area insets; content not hidden.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Installed app insets, viewport-fit, content clearance.
+- **Applies when:** Fixed bar overlaps content or ignores inset.
+- **Does not apply when:** No fixed bar.
+- **Verdict example:** `src/Bar.vue:5 — NMU-023 — P1 — content hidden behind bar — add clearance.`
+- **Hypothesis example:** `src/Bar.vue:5 — NMU-023 — hypothesis — installed state not tested.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-024 — Illustration standard
+
+- **Threshold:** Human refusal or written asset standard decides.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Read design context; record human refusal.
+- **Applies when:** Refused figure shipped or written standard missed.
+- **Does not apply when:** No standard and no refusal: hypothesis only.
+- **Verdict example:** `src/Empty.vue:8 — NMU-024 — P1 — refused figure shipped — remove or remake.`
+- **Hypothesis example:** `src/Empty.vue:8 — NMU-024 — hypothesis — no written standard read.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-025 — Desktop journey
+
+- **Threshold:** Keyboard journey, focus return, drag alternative, counted selection.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Keyboard-only journey and destructive selection count.
+- **Applies when:** Hover-only, impossible keyboard path, lost focus, uncounted selection.
+- **Does not apply when:** Touch-only class A screen.
+- **Verdict example:** `src/Table.vue:40 — NMU-025 — P1 — bulk delete selection uncounted — state count.`
+- **Hypothesis example:** `src/Table.vue:40 — NMU-025 — hypothesis — keyboard journey not run.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-026 — Forms
+
+- **Threshold:** Visible labels; repairable errors; values kept; ambiguity shown.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Submit invalid, correct, inspect preserved values.
+- **Applies when:** Placeholder label, colour-only error, lost value, silent ambiguity.
+- **Does not apply when:** No form in scope.
+- **Verdict example:** `src/Form.vue:18 — NMU-026 — P1 — placeholder is label — add associated label.`
+- **Hypothesis example:** `src/Form.vue:18 — NMU-026 — hypothesis — invalid submit not run.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-027 — Tables and dashboards
+
+- **Threshold:** Totals stated; numbers aligned; period and source shown.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Inspect truncation, totals, alignment, figure metadata.
+- **Applies when:** Silent truncation or figure without period/source.
+- **Does not apply when:** No table or figure.
+- **Verdict example:** `src/Dash.vue:27 — NMU-027 — P1 — figure lacks period — state period and source.`
+- **Hypothesis example:** `src/Dash.vue:27 — NMU-027 — hypothesis — data source unknown.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-028 — Landing and brand claims
+
+- **Threshold:** No superlative, figure or claim without proof.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Trace every claim to current product proof.
+- **Applies when:** Unproven claim, invisible primary action, dark pattern.
+- **Does not apply when:** Internal product screen without public claim.
+- **Verdict example:** `src/Hero.vue:6 — NMU-028 — P1 — unproven figure — prove or remove.`
+- **Hypothesis example:** `src/Hero.vue:6 — NMU-028 — hypothesis — proof source not supplied.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-029 — Installed web app
+
+- **Threshold:** Manifest, maskable icon, token theme, stated update path.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Inspect manifest, icons, theme, update behaviour.
+- **Applies when:** Installed claim with missing manifest/icon/update path.
+- **Does not apply when:** Browser-only product, stated plainly.
+- **Verdict example:** `manifest:1 — NMU-029 — P1 — no maskable icon — add icon set.`
+- **Hypothesis example:** `manifest:1 — NMU-029 — hypothesis — manifest not supplied.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-030 — Same-state proof
+
+- **Threshold:** Before and after share data, filters, selection, viewport, theme.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Compare capture state and counted density.
+- **Applies when:** Proof changes more than correction variable.
+- **Does not apply when:** No before-and-after claim.
+- **Verdict example:** `report:8 — NMU-030 — P1 — captures use different data — recapture same state.`
+- **Hypothesis example:** `report:8 — NMU-030 — hypothesis — capture state unstated.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-031 — Triple proof
+
+- **Threshold:** Verdict needs rule, applicability evidence, one correction.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Check each finding three legs.
+- **Applies when:** Verdict missing applicability or correction.
+- **Does not apply when:** Labelled hypothesis with settling evidence.
+- **Verdict example:** `report:9 — NMU-031 — P1 — verdict without applicability — downgrade hypothesis.`
+- **Hypothesis example:** `report:9 — NMU-031 — hypothesis — evidence may exist elsewhere.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-032 — Waiver expiry
+
+- **Threshold:** Waiver has reason, scope, cap, test, owner, expiry.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Read waiver; check expiry and masked finding.
+- **Applies when:** Expired, useless or incomplete waiver.
+- **Does not apply when:** No waiver claimed.
+- **Verdict example:** `register:4 — NMU-032 — P1 — waiver expired — renew or apply rule.`
+- **Hypothesis example:** `register:4 — NMU-032 — hypothesis — expiry not supplied.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-033 — Intent gate
+
+- **Threshold:** Open direction gets intent gate and validation stop.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Check job, archetype, five-line direction, proof plan.
+- **Applies when:** Open direction built without gate or stop.
+- **Does not apply when:** Validated direction already recorded.
+- **Verdict example:** `report:3 — NMU-033 — P1 — open direction, no gate — stop and propose.`
+- **Hypothesis example:** `report:3 — NMU-033 — hypothesis — validation record absent.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-034 — Already-good screen
+
+- **Threshold:** Passing screen is not redesigned; at most three refinements.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Compare thresholds before redesign proposal.
+- **Applies when:** Passing screen redesigned to justify run.
+- **Does not apply when:** Blocker or major proven.
+- **Verdict example:** `report:5 — NMU-034 — P1 — passing screen redesigned — say already good.`
+- **Hypothesis example:** `report:5 — NMU-034 — hypothesis — baseline not measured.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-035 — Not reviewed
+
+- **Threshold:** Unreviewed domain is written, never implied.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Compare scope with report domains.
+- **Applies when:** Domain silently omitted.
+- **Does not apply when:** Domain reviewed with evidence.
+- **Verdict example:** `report:12 — NMU-035 — P1 — phone domain silent — write Not reviewed.`
+- **Hypothesis example:** `report:12 — NMU-035 — hypothesis — scope unstated.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-036 — Token role
+
+- **Threshold:** Token has role; context deviation registered.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Read design context and token usage.
+- **Applies when:** Roleless token or unregistered deviation.
+- **Does not apply when:** One-off value counted as debt with fix.
+- **Verdict example:** `tokens.css:12 — NMU-036 — P1 — token has no role — name role or remove.`
+- **Hypothesis example:** `tokens.css:12 — NMU-036 — hypothesis — context not read.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-037 — Focus indicator
+
+- **Threshold:** At least 3:1 against surroundings and visible.
+- **Severity:** P0
+- **Source:** WCAG 1.4.11 AA; WCAG 2.4.7 AA
+- **Method:** Keyboard focus; computed indicator and surrounding colours.
+- **Applies when:** Rendered focus indicator invisible or under threshold.
+- **Does not apply when:** No keyboard-focusable control in scope.
+- **Verdict example:** `src/Button.vue:14 — NMU-037 — P0 — focus ring 1.8:1 — strengthen ring.`
+- **Hypothesis example:** `src/Button.vue:14 — NMU-037 — hypothesis — focus state not rendered.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [contrast](../tests/contrast.md)
+
+### NMU-038 — Submission and role guard
+
+- **Threshold:** Double submission guarded; role enforced beyond hiding UI.
+- **Severity:** P0
+- **Source:** NMU, assumed
+- **Method:** Submit twice; call action without role.
+- **Applies when:** Duplicate created or hidden button is only guard.
+- **Does not apply when:** Read-only action with no mutation.
+- **Verdict example:** `src/Form.vue:70 — NMU-038 — P0 — double submit duplicates — guard submission.`
+- **Hypothesis example:** `src/Form.vue:70 — NMU-038 — hypothesis — second submit not run.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-039 — Reduced motion
+
+- **Threshold:** Reduced motion crushes durations and stops autonomous motion.
+- **Severity:** P1
+- **Source:** WCAG 2.3.3 AAA
+- **Method:** Emulate reduced motion; computed durations.
+- **Applies when:** Rotation, ramp, parallax or duration remains.
+- **Does not apply when:** No motion in scope.
+- **Verdict example:** `src/Hero.vue:9 — NMU-039 — P1 — parallax runs reduced-motion — stop it.`
+- **Hypothesis example:** `src/Hero.vue:9 — NMU-039 — hypothesis — preference not emulated.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [motion](../tests/motion.md)
+
+### NMU-040 — Colour alone
+
+- **Threshold:** State, priority, error, progress not colour alone.
+- **Severity:** P1
+- **Source:** WCAG 1.4.1 A
+- **Method:** Remove colour mentally; inspect text, icon, shape.
+- **Applies when:** Meaning disappears without colour.
+- **Does not apply when:** Colour repeats text or icon meaning.
+- **Verdict example:** `src/Status.vue:7 — NMU-040 — P1 — error is red only — add text.`
+- **Hypothesis example:** `src/Status.vue:7 — NMU-040 — hypothesis — non-colour cue not inspected.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-041 — Preview budgets
+
+- **Threshold:** Lighthouse performance ≥80, accessibility ≥90, CLS <0.1, LCP ≤2.5s.
+- **Severity:** P1
+- **Source:** NMU, assumed; Core Web Vitals
+- **Method:** Median three deployed-preview runs.
+- **Applies when:** Preview misses budget.
+- **Does not apply when:** No preview: not verified.
+- **Verdict example:** `preview:1 — NMU-041 — P1 — accessibility 84 median — fix then rerun.`
+- **Hypothesis example:** `preview:1 — NMU-041 — hypothesis — preview not measured.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-042 — Pointer target
+
+- **Threshold:** Primary ≥32px; dense secondary ≥24px.
+- **Severity:** P1
+- **Source:** NMU, assumed; at least WCAG 2.5.8 AA
+- **Method:** Bounding box, pointer viewport.
+- **Applies when:** Pointer control under class threshold.
+- **Does not apply when:** Touch surface; use NMU-001.
+- **Verdict example:** `src/Toolbar.vue:16 — NMU-042 — P1 — primary target 28 px — enlarge.`
+- **Hypothesis example:** `src/Toolbar.vue:16 — NMU-042 — hypothesis — control class unknown.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [targets](../tests/targets.md)
+
+### NMU-043 — Fictional data
+
+- **Threshold:** No real names in examples/tests.
+- **Severity:** P1
+- **Source:** NMU, assumed
+- **Method:** Search fixtures/seeds/screenshots/placeholders.
+- **Applies when:** Real name in example data.
+- **Does not apply when:** Production data, not example.
+- **Verdict example:** `tests/fixture.md:3 — NMU-043 — P1 — real name in fixture — fictionalise.`
+- **Hypothesis example:** `tests/fixture.md:3 — NMU-043 — hypothesis — name origin unknown.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-044 — Icon-only name
+
+- **Threshold:** Icon-only control has accessible name.
+- **Severity:** P1
+- **Source:** WCAG 4.1.2 A
+- **Method:** Accessibility tree or computed accessible name.
+- **Applies when:** Rendered icon-only control name empty.
+- **Does not apply when:** Visible text names the control.
+- **Verdict example:** `src/Search.vue:5 — NMU-044 — P1 — icon button name empty — add label.`
+- **Hypothesis example:** `src/Search.vue:5 — NMU-044 — hypothesis — accessibility tree not read.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** manual retest
+
+### NMU-045 — Autonomous motion
+
+- **Threshold:** Moving content over 5 s has pause, stop or hide.
+- **Severity:** P1
+- **Source:** WCAG 2.2.2 A
+- **Method:** Observe duration and controls.
+- **Applies when:** Auto-moving content exceeds limit without control.
+- **Does not apply when:** Motion stops within limit or user started it.
+- **Verdict example:** `src/Carousel.vue:12 — NMU-045 — P1 — auto-scroll 12 s, no pause — add pause.`
+- **Hypothesis example:** `src/Carousel.vue:12 — NMU-045 — hypothesis — duration not observed.`
+- **Waiver template:** `reason|scope|cap|test|owner|expiry`
+- **Test:** [motion](../tests/motion.md)
+
+## Living gap register
+
+Known gaps live in one register in the product documentation. Each entry states location, trigger, severity, chosen fix and state. Fix gaps in one block, except a critical gap harming users now. Exceptions are waivers: reason, exact scope, cap, test, owner, expiry or review trigger, never silently extended. Fixed gaps move to history with the commit. Baseline honesty: gaps before, gaps after, new gaps named as failures of the lot. Worked example: [examples/gap-register.md](../examples/gap-register.md).
+
+## Same-state proof
+
+Before and after share data, filters, selection, account state, viewport and theme. Change one variable, the correction. Count useful density: complete items visible, taps to main action, fields above the fold, readable rows. A capture with different data is refused as evidence (NMU-030).
+
+## Waivers
+
+A waiver is a documented temporary decision not to apply a rule. Expired waiver equals failure. Useless waiver equals failure. Waivers are counted in every report, severity stays visible, and renewal needs a new reason. See NMU-032.

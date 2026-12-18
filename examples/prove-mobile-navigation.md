@@ -1,5 +1,20 @@
 # Prove report — Mobile navigation that could not be tapped
 
+Route: prove; references: rejection, mobile, states
+Classification: A home/overview/my tasks/create/review/search; B clients/projects/settings; C folder/team administration
+Baseline before: home 2 taps; review 3; search 3; project 2 to 4; settings 3; labels about 6 px from edge
+Baseline after: home 1 tap; create 1; review 2; search 1; project 2; settings 2; targets 46 px; labels 11 px
+Findings:
+- mobile navigation — NMU-002 — P0 — labels about 6 px from edge, inset reported 0 — real safe-area inset
+- mobile navigation — NMU-005 — P0 — class A screens behind side menu — bottom bar and More
+- mobile navigation — NMU-022 — P1 — draggable rows captured finger — disable drag on touch
+Hypotheses:
+- installed landscape and keyboard — NMU-023 — hypothesis — not verified on real phone — human retest
+Waivers: 1; W1 human retest, expiry 2027-01-31
+Not reviewed: final finger proof on installed app; landscape; keyboard
+Human retest: six gestures at end of this report
+
+
 A complete `prove` report, run retrospectively with No More Ugly 1.1.0 on a real
 product screen: the mobile navigation of a daily project-management web app,
 used installed on a phone. Anonymised. No client name, no real data, no capture.

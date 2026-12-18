@@ -1,6 +1,6 @@
 # Motion test specification
 
-Refuses: daily animation over 300 ms, animation on keyboard actions,
+Refuses: daily animation over NMU-007, animation on keyboard actions,
 popovers with no origin, press feedback that shifts layout, looping
 work-screen animation, reduced motion ignored.
 

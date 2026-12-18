@@ -14,9 +14,9 @@ Semantic colours survive the accent: missing field, alert, overdue, warning, ove
 
 ## Contrast, measured
 
-- Text at least 4.5:1, light and dark separately, measured with a ratio function, never estimated by eye.
-- Focus indicator at least 3:1 against its surroundings (NMU-037).
-- White text on an accent background must be checked per accent choice. A brand pink at 3.28:1 with white is refused for text; darken the toast background shade until white passes 4.5:1, visibly the same colour, ratio reported.
+- Text meeting NMU-003, light and dark separately, measured with a ratio function, never estimated by eye.
+- Focus indicator meeting NMU-037 against its surroundings (NMU-037).
+- White text on an accent background must be checked per accent choice. A brand pink at 3.28:1 with white is refused for text; darken the toast background shade until white passes NMU-003, visibly the same colour, ratio reported.
 - Ink check on a pink badge may beat white. Choose by ratio, state the choice.
 
 ## User-chosen accent, including free hex
@@ -25,7 +25,7 @@ Offer a short, careful palette with a strong default, plus free hex entry when t
 
 - Text field with hash, 3 or 6 characters, native picker as complement, immediate preview, format error only after entry, one-tap return to presets.
 - Synchronised between devices like the theme, applied before first paint, no flash of wrong colour.
-- Variants derived automatically: accent, darkened accent-ink for small text in light, lightened in dark, darkened toast background for white text, focus accent at least 3:1, on-accent black or white whichever contrasts most.
+- Variants derived automatically: accent, darkened accent-ink for small text in light, lightened in dark, darkened toast background for white text, focus accent meeting NMU-037, on-accent black or white whichever contrasts most.
 - If the chosen colour is too light or too dark, say so on screen with the adjustment applied. Never silently illegible, even for white, black or pure yellow.
 
 ## One token source, counted debt

@@ -11,12 +11,12 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 ## Blockers
 
-- [ ] Every touch target at least 44 px, none inside the home-indicator gesture zone.
-- [ ] Text contrast measured at least 4.5:1 in light and dark separately. Focus at least 3:1 and visible (NMU-037).
-- [ ] Icon-only controls have an accessible name (NMU-044). Nothing moves by itself for more than 5 s without pause (NMU-045).
-- [ ] Touch inputs at least 16 px on iOS.
+- [ ] Every touch target meeting NMU-001, none inside the home-indicator gesture zone.
+- [ ] Text contrast measured meeting NMU-003 in light and dark separately. Focus meeting NMU-037 and visible (NMU-037).
+- [ ] Icon-only controls have an accessible name (NMU-044). Nothing moves by itself for over NMU-045 without pause (NMU-045).
+- [ ] Touch inputs meeting NMU-004 on iOS.
 - [ ] No animation on keyboard actions or shortcuts. Search typing instant.
-- [ ] Daily-gesture durations at most 300 ms, or documented exception with cap and test.
+- [ ] Daily-gesture durations within NMU-007, or documented exception with cap and test.
 - [ ] Feedback starts at the gesture: success at once only when reversible with undo, otherwise pending then confirmed. Toast perceptible, replays every time, never steals focus. Errors sober.
 - [ ] Loading indicator visible from the start, real progress dominant, ramp capped at 90%, no fake 100%, no frozen indicator.
 - [ ] Empty states have a clear action. Errors say what failed, what was kept, what to do.
@@ -25,7 +25,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 ## Mobile and installed web app
 
 - [ ] `viewport-fit=cover` present. Safe areas top, bottom, sides on every fixed bar.
-- [ ] Bottom bar compact, buttons fully above the home indicator, labels at least 11 px, badges legible.
+- [ ] Bottom bar compact, buttons fully above the home indicator, labels meeting NMU-021, badges legible.
 - [ ] Main screens and creation in one tap. Taps counted before and after, reported.
 - [ ] Visible back, permanent screen title, readable active state.
 - [ ] No hover-only action, no HTML5 drag and drop on touch, no veil covering menu items.
@@ -83,3 +83,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Register updated: gaps remaining, severity, chosen fix; exceptions assumed with written reasons, caps and tests, bounded.
 - [ ] Limits stated plainly, Not reviewed per domain. No browser, phone, install or user test claimed that did not happen.
 - [ ] Human retest in precise gestures, one hand where relevant.
+
+## Report v2
+
+Use the fixed fields from SKILL.md, in order: Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Baseline fields identical before and after.

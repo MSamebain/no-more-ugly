@@ -31,6 +31,14 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
 
+## History, fixed in 2.0.0 branch
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Threshold values repeated outside canonical cards | 2.0.0 rule cards NMU-001 to NMU-045 | Cards carry threshold, source, method, applicability |
+| Report format not comparable line by line | 2.0.0 fixed report fields | SKILL.md, checklists, examples aligned |
+| Browser measures absent | 2.0.0 Playwright specification and fictional fixtures | Results recorded only after real run; otherwise not run |
+
 ## History, fixed in 1.4.1
 
 | Gap | Fixed by | Proof |

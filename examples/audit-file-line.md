@@ -4,14 +4,14 @@ Anonymised worked example, fictional paths and figures marked as such.
 A review that a human can check line by line, instead of a taste list
 they must redo behind the agent.
 
-## Route and intent
+Route: review; references: rejection, mobile, states
+Classification: A, fully mobile
+Baseline before: tests and lint counts recorded before review (fictional example)
+Baseline after: unchanged; review only
 
-Verb `review`, no modification. References loaded, three maximum:
-rejection, mobile, states. Module class A, fully mobile, daily gestures
-one-handed. Baseline: tests and lint counts recorded before the review;
-this audit changes nothing, so the baseline only has to be stated.
+## Findings
 
-## Findings, ranked and capped
+Findings, ranked and capped:
 
 ```text
 src/nav/BottomBar.vue:42 — NMU-002 — P0 — labels 6 px from the screen
@@ -49,21 +49,22 @@ Settles it: the first screen that renders it; registered as debt
   until then.
 ```
 
-## Same-state evidence
+Same-state evidence:
 
 Before and after captures, when the fix lot ships, keep the same data,
 filters, selection, viewport and theme. Useful density counted: complete
 task rows visible without scrolling, before and after, same state.
 A capture with different data is refused as evidence (NMU-030).
 
-## Not reviewed
+Not reviewed:
 
 - Desktop layout: Not reviewed, mobile brief only.
 - Dark theme contrast beyond the accent finding: Not reviewed.
 - Installed web app shell and update path: Not reviewed, human retest
   on the installed app would settle it.
 
-## Waiver, written and expiring
+Waivers: 1
+
 
 ```text
 Waiver — NMU-007 — validation toast 600 ms total, satisfaction moment,
@@ -79,3 +80,5 @@ whichever comes first. Counted in every report until then.
 > P0 to P3, evidence, correction. Triple proof or hypothesis. Write
 > Not reviewed for every domain you did not cover. Do not modify
 > anything.
+
+Human retest: installed app, one hand, tap every bottom-bar entry; labels above indicator or finding stands.

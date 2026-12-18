@@ -1,6 +1,6 @@
 # Contrast test specification
 
-Refuses: text under 4.5:1 in light or dark, focus under 3:1, user accent
+Refuses: text below NMU-003 in light or dark, focus below NMU-037, user accent
 variants that become illegible silently.
 
 Complete, copyable and executable with Node's native test runner
