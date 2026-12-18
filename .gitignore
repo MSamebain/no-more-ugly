@@ -1,0 +1,9 @@
+# Agent state and raw captures must never ship
+.impeccable/
+.claude/
+.codex/
+.cursor/
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+examples/before-after/assets/raw/
+.DS_Store

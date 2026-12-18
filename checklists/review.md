@@ -1,0 +1,51 @@
+# Review checklist
+
+Reviewing an existing screen. No modification without being asked. Output: motivated refusals classified blocker, major, polish, each with measure, threshold and proposed fix.
+
+## 1. Usage and taps
+
+- [ ] What is this screen for, how often, one hand or two, phone or desktop?
+- [ ] Taps to each main screen, to creation, to search. Counted, not guessed.
+- [ ] Active state readable without opening anything. Back visible. Title permanent.
+
+## 2. Navigation and safe areas
+
+- [ ] Mobile side menu imposed? Refuse, propose bottom bar and More page.
+- [ ] `viewport-fit=cover` present? Safe-area insets on fixed bars, landscape included?
+- [ ] Any target inside the home-indicator zone, or labels glued to the edge?
+- [ ] Veils or overlays able to intercept taps on menu items? Drag and drop active on touch?
+
+## 3. Targets and density
+
+- [ ] Every target measured, at least 44 px. Navigation rows 46 to 52 px.
+- [ ] Inputs at least 16 px on touch. Labels at least 11 px. Badges legible.
+- [ ] Density sized for the device, not desktop compressed. Long names truncate without overlap.
+
+## 4. Contrast and colour
+
+- [ ] Text contrast measured light and dark, at least 4.5:1. Focus at least 3:1, visible.
+- [ ] Accent in small touches. Semantic colours preserved. Colour never alone.
+
+## 5. Animation
+
+- [ ] Durations by frequency, daily at most 300 ms, keyboard instant.
+- [ ] Origins: menus from trigger, panel from edge, picker from field.
+- [ ] Press feedback without shift. Interruptible transitions. Reduced motion respected.
+- [ ] Toast at the gesture, perceptible, no focus theft. Errors sober.
+- [ ] What animation should be removed first?
+
+## 6. Loading
+
+- [ ] Useful screen before secondary data? Comments on demand?
+- [ ] Indicator visible from the start, real progress, capped ramp, no fake 100%, no frozen state?
+- [ ] Request count and waves known? Transient failure replayed where idempotent?
+
+## 7. States
+
+- [ ] Empty with action, error with repair, success felt, offline handled.
+- [ ] Extremes: long names, empty lists, huge counters, 200% zoom, dark separately.
+- [ ] Drafts, double submissions, direct-URL role guards.
+
+## Report
+
+Blockers first, then majors, then polish. Measure, threshold, user consequence, fix. End with what was not verified and the precise human retest that would settle it.

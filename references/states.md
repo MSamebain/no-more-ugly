@@ -1,0 +1,37 @@
+# States and robustness
+
+Complete states, or the screen is not done.
+
+## Empty
+
+Clear action first, create the first task, import a template, bulk add. A sober figure only if its finish matches the product level, low intensity, pointer reaction only, accessible label in the product language, never looping on a work screen. A mediocre illustration is refused, empty with a good action beats decorated emptiness.
+
+## Loading
+
+Says where it stands, real progress or capped ramp, see [loading.md](loading.md). Reserved space so content does not jump. Slow loading and layout shift checked, cumulative shift under 0.1 as a working target.
+
+## Error
+
+Sober, readable, repairable. What failed, what was kept, what to do next. Error toast shorter and plainer than success. Form errors next to the field, never colour alone. Closing a dialog during sending must not silently cancel or silently continue, state is explicit. Drafts preserved or abandonment confirmed, everywhere.
+
+## Success
+
+Perceptible, immediate at the gesture, once. See the toast rules in [animation.md](animation.md). Success that nobody sees is a defect, not modesty.
+
+## Extremes, break it before users do
+
+- Very long client, project and task names, truncation without overlap.
+- Empty lists, one item, thousands of items, pagination followed, never silent truncation.
+- Huge counters, badges that still fit.
+- 200% zoom, narrow containers, landscape phone, dark mode separately.
+- Dates at boundaries, leap day rolling to the next leap year, month-end recurrence keeping the origin day, past dates refused with explanation.
+- Ambiguous input shown as ambiguous, never silently chosen. Exact name wins over close homonyms. Invalid input refused with a warning, never silently clamped into something else.
+
+## Robustness
+
+- Double submissions guarded, comment, duplicate, validate, new note.
+- Validation circuit idempotent, retry does not duplicate status or comment.
+- Role guards on direct URL, not only hidden buttons.
+- Draft reset when context changes, a form must never save onto the wrong project.
+- Simultaneous saves detected, remote modification surfaced.
+- Logout and session expiry purge state completely.

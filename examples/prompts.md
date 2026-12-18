@@ -1,0 +1,31 @@
+# Prompts to try
+
+One prompt per capability. Point your agent at this skill first, then say the verb.
+
+## No install, 30 seconds
+
+> Read SKILL.md from No More Ugly, then review this screen. Count taps to each main screen, measure targets and contrast in light and dark, classify blocker, major, polish, with measure, threshold and proposed fix. Do not modify anything.
+
+## review
+
+> Review this screen with No More Ugly. Count the taps to each main screen, measure targets and contrast in light and dark, classify findings blocker, major, polish, with measure, threshold and proposed fix. Do not modify anything.
+
+## refuse
+
+> Refuse what fails on this screen. Fix blockers and majors inside the authorised scope, never change business rules, re-verify every touched criterion, and report before and after with numbers, exceptions and limits.
+
+## mobile
+
+> Make this daily mobile product with No More Ugly. No side menu. Bottom bar and More page, real safe areas in installed web app mode, creation in one tap, taps counted before and after, toast above the bar, nothing hidden at the bottom of lists.
+
+## prove
+
+> Prove this delivery. Apply the delivery checklist, measure what can be measured, list what cannot, and give me the human retest in precise gestures, one hand, installed app closed and reopened. Never claim a phone test that did not happen.
+
+## Toast
+
+> The validation toast feels like nothing. Make it start at the gesture, perceptible once, accent background with white text and icon at measured contrast, errors sober, reduced motion respected, and report durations before and after.
+
+## Loading
+
+> While tasks load in the background, show where it stands. On mobile, a fine line on the bottom contour of the header, real progress dominant, slow capped ramp when blocked, frank completion only at real end, never a fake 100%.

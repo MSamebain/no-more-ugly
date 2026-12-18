@@ -1,0 +1,24 @@
+# No More Ugly
+
+> A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
+
+The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Centre: daily product UI and UX, mobile and installed web apps, navigation, counted taps, states, safe areas, toast at the gesture, honest loading, animation, accessibility, measured delivery report.
+
+## Start here
+- [SKILL.md](SKILL.md): imperative entry point, thresholds, four verbs review, refuse, mobile, prove.
+- [README.md](README.md): positioning, refusals, install, non-promises.
+- [README.fr.md](README.fr.md): French version.
+
+## References
+- [Rejection](references/rejection.md)
+- [Mobile](references/mobile.md)
+- [Animation](references/animation.md)
+- [Colour](references/color.md)
+- [Loading](references/loading.md)
+- [States](references/states.md)
+
+## Proof
+- [Delivery checklist](checklists/delivery.md)
+- [Review checklist](checklists/review.md)
+- [Before and after examples](examples/prompts.md)
+- [Copyable test specifications](tests/README.md)
