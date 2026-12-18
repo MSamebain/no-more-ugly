@@ -1,7 +1,7 @@
 # Targets and safe-area test specification
 
-Refuses: navigation targets below NMU-001, fixed bars without safe-area
-insets, touch inputs below NMU-004, missing `viewport-fit=cover`, drag and
+Refuses: navigation targets under the NMU-001 threshold, fixed bars without
+safe-area insets, touch inputs under the NMU-004 threshold, missing `viewport-fit=cover`, drag and
 drop capturing the finger on touch, hover-only actions.
 
 Complete, copyable and executable with Node's native test runner

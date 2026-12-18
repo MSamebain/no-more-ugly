@@ -43,13 +43,28 @@ Human retest: installed phone, thumb only, drawer alternatives, bottom bar above
 |---|---|
 | Planted defects | 11 (6 P0, 5 P1) |
 | Found as verdicts, correct ID and severity | 11 |
-| Missed | 0 |
+| Missed planted defects | 0 |
+| Unplanted defects missed by the 2.0.0 review | 2, both NMU-001 P0, found on recheck |
 | False positives on compliant elements | 0 |
 | Traps kept as hypotheses | 3 of 3 |
 
 Compliant elements measured and not flagged: primary button 48 px high with
 visible label, heading contrast 17.40:1, error banner with repair action and
 kept value, toast announced through a status role without moving focus in code.
+
+Recheck, 2026-12-18, Node v22.23.5, Playwright 1.63.0, Chromium, same
+viewport: the sealed grid only listed planted defects, so two real targets
+under threshold went unmeasured, the search field at 42 px and the
+bottom-bar links at 43 px. The 2.0.1 [browser specification](../tests/browser.md)
+catches both. The report above stays as recorded; the recheck adds:
+
+```text
+- app.html:20 — NMU-001 — P0 — search field measured 42 px high on touch — raise height to threshold
+- app.html:27 — NMU-001 — P0 — bottom-bar links measured 43 px high — raise link padding to threshold
+```
+
+Lesson kept: a grid scores detection of what was planted; only measuring
+every control scores the screen.
 
 What this proves: detection of planted, measurable defects and refusal
 discipline on traps, one run, one agent, fixture written by someone who knows

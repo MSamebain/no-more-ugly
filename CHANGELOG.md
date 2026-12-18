@@ -1,6 +1,16 @@
 # Changelog
 
-Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and later; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
+Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
+
+## 2.0.1 — 2026-12-18
+
+Verification of 2.0.0. No threshold changed, no rule added, report format unchanged.
+
+- Browser specification: every check soft, so one run lists every failure; contrast measured on every visible text, not only controls; durations on every element, with a waiver list; icon-only name must hold a letter or digit, so a glyph alone fails; keyboard focus walked with Tab and measured (NMU-037), which 2.0.0 announced but did not test. Limits written. Replayed on the fixtures: compliant passes, each variant fails on its ID, two new focus variants fail.
+- Review example: the 2.0.0 review missed two touch targets under 44 px on its own fixture, the search field at 42 px and the bottom-bar links at 43 px. Recorded as a dated recheck; the original report stays as recorded.
+- Wording: sentences where an ID had replaced a number ("below NMU-003", "Focus meeting NMU-037 and visible (NMU-037)", "at most NMU-041") rewritten; READMEs and checklists show the value next to its ID; French and English tables at parity.
+- Rule cards: operating rules restored after the 2.0.0 condensation: what each severity obliges, hypotheses never block, applicability is what the user meets, verdict words PASS, REVISE, ESCALATE, waivers announced in the headline, the validation-toast waiver example. Cards link the browser specification where it measures them.
+- Release notes 2.0.0: waiver W1 stated retired, as the register already said.
 
 ## 2.0.0 — 2026-12-18
 

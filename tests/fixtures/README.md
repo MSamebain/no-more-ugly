@@ -30,6 +30,8 @@ input{font-size:16px;min-height:48px}
 - NMU-004: compliant block with `input{font-size:15px}`.
 - NMU-007: compliant block with `transition:opacity 301ms ease-out`.
 - NMU-023: compliant block with viewport meta without `viewport-fit=cover`.
+- NMU-037, outline removed: compliant block with `*:focus{outline:none}`.
+- NMU-037, faint ring: compliant block with `*:focus-visible{outline:2px solid #dddddd}`.
 - NMU-042: pointer viewport, primary button `min-height:31px`.
 - NMU-044: icon button empty, without `aria-label`.
 

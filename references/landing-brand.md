@@ -40,8 +40,8 @@ measured, conversion tricks that deceive.
 - Brand motion may breathe where interface motion must be instant: slower,
   once, in service of the story, never agitating, never looping over the
   call to action, never delaying the useful content. Anything that moves,
-  blinks or scrolls by itself for over NMU-045 has pause, stop or hide
-  (NMU-045, WCAG 2.2.2).
+  blinks or scrolls by itself beyond the NMU-045 duration has pause, stop
+  or hide (WCAG 2.2.2).
 - Daily-gesture rules still hold for interactive elements: press feedback,
   menus from their trigger, keyboard instant, exits faster than entries.
 - Reduced motion wins, always: static composition carries the same message.
@@ -55,7 +55,7 @@ measured, conversion tricks that deceive.
   skill's working thresholds, stated as such, median of three runs on the
   default mobile profile, or the miss registered with its chosen fix
   (NMU-041).
-- Largest contentful paint at most NMU-041 and layout shift under 0.1, the
+- Largest contentful paint and layout shift within NMU-041, the
   Core Web Vitals "good" bounds, lab or field stated, fonts and hero media budgeted, nothing essential behind a
   script that can fail silently.
 - Semantic structure, heading order, alt text that says something, focus

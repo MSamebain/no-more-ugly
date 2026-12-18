@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-black.svg)](CHANGELOG.md)
+[![Version 2.0.1](https://img.shields.io/badge/version-2.0.1-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -41,12 +41,12 @@ No More Ugly ne promet pas le beau. Il promet le refus : sous le seuil, l'écran
 
 | Refus | Seuil |
 |---|---|
-| Cible tactile trop petite | sous NMU-001 |
-| Contraste texte trop faible | sous 4,5:1, clair ou sombre, mesuré |
+| Cible tactile trop petite | sous 44 px au toucher (NMU-001) |
+| Contraste texte trop faible | sous 4,5:1, clair ou sombre, mesuré (NMU-003) |
 | Navigation dans la zone de l'indicateur d'accueil | toute cible que le geste système peut voler |
 | Animation sur action clavier | toute |
-| Animation de geste quotidien trop longue | au-delà de NMU-007, exception non documentée |
-| Indicateur de focus | sous NMU-037 ou invisible |
+| Animation de geste quotidien trop longue | au-delà de 300 ms sans waiver écrit (NMU-007) |
+| Indicateur de focus | sous 3:1 ou invisible (NMU-037) |
 | Toast émis après les appels réseau | le retour commence au geste, jamais un succès annoncé avant d'être vrai |
 | Indicateur de chargement invisible | arc nul, pas de segment minimal, faux 100 % |
 | Menu latéral mobile imposé | pas d'alternative une main |
@@ -78,7 +78,7 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
 6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
 7. [Audit localisé, IDs de règles](examples/audit-file-line.md) — constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
-8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 0 faux positif, pièges gardés en hypothèses, biais écrit.
+8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit.
 
 ## Pourquoi pas un skill design plus grand ?
 
@@ -112,7 +112,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.0.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.0](docs/releases/v2.0.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.0.1, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.1](docs/releases/v2.0.1.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -167,4 +167,4 @@ Esprit open source : apprendre des meilleurs, les créditer, améliorer sur un t
 Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.0.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.1.

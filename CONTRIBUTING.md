@@ -32,6 +32,8 @@ Nothing executes in this repository, so these are gestures the maintainer runs b
 - **Tables render.** Every Markdown table has as many cells in its delimiter row as in its header row; check the rendered page on GitHub.
 - **Links resolve.** Every relative link points to a file that exists.
 - **Specifications fail when they should.** Copy each test specification into a fictional fixture, run it once compliant and once with one value just under its threshold. It must pass, then fail.
+- **Numbers match their card.** Any threshold repeated outside the rule cards, in a README, checklist or reference, sits next to its NMU ID and carries the card's value. A sentence where an ID replaced a number ("below NMU-003") is rewritten so a reader without the cards understands it.
+- **The browser specification measures every control.** Run it on the fictional app of the review example: it must report the targets a planted-defect grid did not list.
 - **Counts match.** Rules, verbs, archetypes, rule IDs and version are the same in SKILL.md, both READMEs, llms.txt and the changelog.
 
 Contributions arrive under MIT, with proof. The maintainer's refusal is motivated, that is the principle of the product.

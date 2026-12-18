@@ -29,11 +29,21 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
 
-## History, fixed in 2.0.0 branch
+## History, fixed in 2.0.1
 
 | Gap | Fixed by | Proof |
 |---|---|---|
-| Threshold values repeated outside canonical cards | 2.0.0 rule cards NMU-001 to NMU-045 | Cards carry threshold, source, method, applicability |
+| Browser specification stopped at the first failure, accepted a glyph as a name, did not test focus although it cited NMU-037 | 2.0.1 tests/browser.md | Fixture run 2026-12-18, Node v22.23.5, Playwright 1.63.0: compliant passes 4 of 4 contexts, nine variants fail on their ID |
+| Review example missed two targets under threshold | 2.0.1 dated recheck in examples/review-fictional-app.md | Search field 42 px, bottom-bar links 43 px, measured in Chromium at 390 × 844 |
+| ID substitution broke sentences in READMEs, checklists, references | 2.0.1 wording pass | "below NMU-003" and similar rewritten, French parity restored |
+| Operating rules lost in the 2.0.0 condensation | 2.0.1 rejection.md operating rules | Severity obligations, verdict words, applicability rule, waiver example back |
+| Release notes 2.0.0 said W1 open while the register retired it | 2.0.1 notes fix | One statement, W1 retired |
+
+## History, fixed in 2.0.0
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Threshold values without a canonical home | 2.0.0 rule cards NMU-001 to NMU-045; 2.0.1 self-check "numbers match their card" | Cards carry threshold, source, method, applicability; values repeated in READMEs and checklists sit next to their ID |
 | Report format not comparable line by line | 2.0.0 fixed report fields | SKILL.md, checklists, examples aligned |
 | Browser measures absent | 2.0.0 Playwright specification and fictional fixtures | Results recorded only after real run; otherwise not run |
 | Prove report human retest, waiver W1 | Maintainer finger retest on installed app, 2026-12-18 | Global result OK reported by maintainer; no gesture-by-gesture detail supplied, landscape and keyboard not separately reported |

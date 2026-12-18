@@ -15,7 +15,7 @@ Semantic colours survive the accent: missing field, alert, overdue, warning, ove
 ## Contrast, measured
 
 - Text meeting NMU-003, light and dark separately, measured with a ratio function, never estimated by eye.
-- Focus indicator meeting NMU-037 against its surroundings (NMU-037).
+- Focus indicator meeting NMU-037 against its surroundings.
 - White text on an accent background must be checked per accent choice. A brand pink at 3.28:1 with white is refused for text; darken the toast background shade until white passes NMU-003, visibly the same colour, ratio reported.
 - Ink check on a pink badge may beat white. Choose by ratio, state the choice.
 

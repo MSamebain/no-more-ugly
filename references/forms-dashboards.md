@@ -12,7 +12,7 @@ reader. Same gate: below the threshold, remake, do not decorate.
   is never the label. Help text states format before the error, not after.
 - Touch inputs meeting NMU-004 on iOS, anti-zoom, on every form, login
   included. Desktop fields keep a readable size and a target height of at
-  least 32 px, NMU-001 where touch is expected.
+  least 32 px (NMU-042), NMU-001 where touch is expected.
 - Correct input type, autocomplete attribute and keyboard per field: email,
   telephone, numeric, date. Autocomplete is a feature, disabling it needs a
   written reason.

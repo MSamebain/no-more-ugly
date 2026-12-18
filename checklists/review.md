@@ -20,18 +20,18 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 
 ## 3. Targets and density
 
-- [ ] Every target measured, meeting NMU-001. Navigation rows 46 to 52 px.
-- [ ] Inputs meeting NMU-004 on touch. Labels meeting NMU-021. Badges legible.
+- [ ] Every target measured: at least 44 px on touch (NMU-001), 32 px primary and 24 px dense secondary on pointer (NMU-042). Navigation rows 46 to 52 px.
+- [ ] Inputs at least 16 px on touch (NMU-004). Bottom-bar labels at least 11 px (NMU-021). Badges legible.
 - [ ] Density sized for the device, not desktop compressed. Long names truncate without overlap.
 
 ## 4. Contrast and colour
 
-- [ ] Text contrast measured light and dark, meeting NMU-003. Focus meeting NMU-037, visible. Icon-only controls named.
+- [ ] Text contrast measured light and dark, at least 4.5:1 (NMU-003). Focus at least 3:1, visible (NMU-037). Icon-only controls named (NMU-044).
 - [ ] Accent in small touches. Semantic colours preserved. Colour never alone.
 
 ## 5. Animation
 
-- [ ] Durations by frequency, daily within NMU-007, keyboard instant.
+- [ ] Durations by frequency, daily at most 300 ms (NMU-007), keyboard instant.
 - [ ] Origins: menus from trigger, panel from edge, picker from field.
 - [ ] Press feedback without shift. Interruptible transitions. Reduced motion respected.
 - [ ] Feedback at the gesture, no early success on an irreversible action, perceptible, no focus theft. Errors sober.

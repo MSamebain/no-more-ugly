@@ -2,7 +2,14 @@
 
 Canonical rule cards. Threshold values live here only; other files cite the ID. Below a blocker threshold, remake, never decorate. A verdict needs rule, applicability evidence on this surface, and one correction; otherwise write a hypothesis. A suspicion never raises severity.
 
-Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rules keep their ID and are marked retired.
+## Operating rules
+
+- **Severities.** P0 blocker: the screen is remade, not embellished, not shipped. P1 major: fixed in the same lot as the work that touched it. P2 minor: fixed when the surface is touched, otherwise registered with its chosen fix. P3 polish: only after blockers and majors are clean; rebounds, halos, micro-strokes play once, never loop on a work screen, and reduced motion removes them.
+- **Triple proof.** Missing a leg, write a hypothesis with what would settle it. Hypotheses never block delivery; verdicts do. A finding takes the severity of the rule it proves; a rule only suspected on the same element is a separate hypothesis line.
+- **Applicability is what the user meets.** A value that fails its threshold but is not rendered on the reviewed surface, a token no visible text uses, a style for a state that cannot be reached, is a hypothesis or registered debt, never a verdict.
+- **Methods.** A number measured another way than the card's method is reported with its method. Lab numbers are labelled lab; field numbers name their percentile.
+- **Verdict words.** PASS, REVISE, ESCALATE to the human, each with evidence and the smallest useful correction. A REVISE carrying a P0 is a refusal: the screen does not ship.
+- **IDs are stable.** A retired rule keeps its ID and is marked retired.
 
 ### NMU-001 — Touch target
 
@@ -15,7 +22,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Nav.vue:42 — NMU-001 — P0 — 38 px target — enlarge hit area.`
 - **Hypothesis example:** `src/Nav.vue:42 — NMU-001 — hypothesis — target size not measured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [targets](../tests/targets.md)
+- **Test:** [targets](../tests/targets.md), [browser](../tests/browser.md)
 
 ### NMU-002 — Home-indicator zone
 
@@ -41,7 +48,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `Card.vue:9 — NMU-003 — P0 — visible 3.2:1 — darken.`
 - **Hypothesis example:** `tokens.css:4 — NMU-003 — hypothesis — unused token 3.2:1.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [contrast](../tests/contrast.md)
+- **Test:** [contrast](../tests/contrast.md), [browser](../tests/browser.md)
 
 ### NMU-004 — Touch input font
 
@@ -54,7 +61,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Form.vue:31 — NMU-004 — P0 — input 14 px — set 16 px.`
 - **Hypothesis example:** `src/Form.vue:31 — NMU-004 — hypothesis — computed size not measured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [targets](../tests/targets.md)
+- **Test:** [targets](../tests/targets.md), [browser](../tests/browser.md)
 
 ### NMU-005 — Mobile side menu
 
@@ -93,7 +100,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Toast.vue:7 — NMU-007 — P0 — daily feedback 420 ms, no waiver — shorten or waive.`
 - **Hypothesis example:** `src/Toast.vue:7 — NMU-007 — hypothesis — frequency unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [motion](../tests/motion.md)
+- **Test:** [motion](../tests/motion.md), [browser](../tests/browser.md)
 
 ### NMU-008 — Gesture feedback
 
@@ -301,7 +308,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Bar.vue:5 — NMU-023 — P1 — content hidden behind bar — add clearance.`
 - **Hypothesis example:** `src/Bar.vue:5 — NMU-023 — hypothesis — installed state not tested.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** manual retest
+- **Test:** [browser](../tests/browser.md) for `viewport-fit=cover`; installed-phone retest for insets
 
 ### NMU-024 — Illustration standard
 
@@ -483,7 +490,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Button.vue:14 — NMU-037 — P0 — focus ring 1.8:1 — strengthen ring.`
 - **Hypothesis example:** `src/Button.vue:14 — NMU-037 — hypothesis — focus state not rendered.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [contrast](../tests/contrast.md)
+- **Test:** [contrast](../tests/contrast.md), [browser](../tests/browser.md)
 
 ### NMU-038 — Submission and role guard
 
@@ -548,7 +555,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Toolbar.vue:16 — NMU-042 — P1 — primary target 28 px — enlarge.`
 - **Hypothesis example:** `src/Toolbar.vue:16 — NMU-042 — hypothesis — control class unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** [targets](../tests/targets.md)
+- **Test:** [targets](../tests/targets.md), [browser](../tests/browser.md)
 
 ### NMU-043 — Fictional data
 
@@ -574,7 +581,7 @@ Severity: P0 blocker, P1 major, P2 minor, P3 polish. IDs are stable; retired rul
 - **Verdict example:** `src/Search.vue:5 — NMU-044 — P1 — icon button name empty — add label.`
 - **Hypothesis example:** `src/Search.vue:5 — NMU-044 — hypothesis — accessibility tree not read.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
-- **Test:** manual retest
+- **Test:** [browser](../tests/browser.md); screen reader retest
 
 ### NMU-045 — Autonomous motion
 
@@ -599,4 +606,4 @@ Before and after share data, filters, selection, account state, viewport and the
 
 ## Waivers
 
-A waiver is a documented temporary decision not to apply a rule. Expired waiver equals failure. Useless waiver equals failure. Waivers are counted in every report, severity stays visible, and renewal needs a new reason. See NMU-032.
+A waiver is a documented temporary decision not to apply a rule. Expired waiver equals failure. Useless waiver equals failure. Waivers are counted in every report and a delivery that adds one says so in its headline. A waived P0 stays P0, its expiry next to it. Renewal needs a new reason. Example: a validation toast may exceed the NMU-007 cap because it is the satisfaction moment the user asked to feel, capped at 600 ms total, once, errors sober, reduced motion respected; the cap lives in the test, so a drift fails loudly. See NMU-032.
