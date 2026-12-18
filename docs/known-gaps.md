@@ -8,7 +8,7 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| One-command install | Up to 1.3.0 the SKILL.md frontmatter did not parse as YAML and the installer reported no valid skill. Frontmatter quoted in 1.4.0; installer run from a local copy of the corrected folder: one skill found, whole folder installed for Claude Code and Codex | P0 blocker | Run the documented command from GitHub in a clean project, then trigger one review in two agents; record exact result and paths | Open: fix verified locally; GitHub run and agent triggering not verified |
+| One-command install | Up to 1.3.0 the SKILL.md frontmatter did not parse as YAML and the installer reported no valid skill. Frontmatter quoted in 1.4.0; installer run from a local copy of the corrected folder: one skill found, whole folder installed for Claude Code and Codex | P0 blocker | Merge to the default branch, run the documented command in a clean project, then trigger one review in two agents; record exact result and paths | Open. Verified 2026-12-18: a fresh clone of the pushed branch installs one skill, whole folder, for Claude Code and Codex. The documented command reads the default branch, which still fails until the merge. Agent triggering not verified |
 | External read-through | No outside reader has installed and run a review unaided | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open |
 
 ## Majors and minors, registered and bounded
@@ -35,7 +35,7 @@ An expired waiver equals failure: at expiry it is renewed with a new reason or t
 | Gap | Fixed by | Proof |
 |---|---|---|
 | SKILL.md frontmatter not valid YAML, installer found no skill | 1.4.0 audit lot | PyYAML and js-yaml parse it; installer lists and installs the skill from a local copy |
-| Blockers table rendered as plain text, 4 header cells over 3 delimiter cells | 1.4.0 audit lot | Cell counts equal in every table of the repository |
+| Blockers table rendered as plain text, 4 header cells over 3 delimiter cells | 1.4.0 audit lot | Cell counts equal in every table; GitHub file page renders the table on the pushed branch, none on the default branch before merge |
 | Located audit example marked a blocker P1 and was not ranked | 1.4.0 audit lot | NMU-003 P0, findings ranked P0 first |
 | Targets specification passed a 14 px input and failed any component containing an input | 1.4.0 audit lot | Fictional fixtures: compliant passes, 14 px and 15 px inputs fail |
 | Thresholds without source or method, seven thresholds without rule ID | 1.4.0 audit lot | Source column, measuring methods, NMU-037 to NMU-045 |
