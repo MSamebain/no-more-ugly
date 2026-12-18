@@ -26,6 +26,14 @@ One prompt per capability. Point your agent at this skill first, then say the ve
 
 > The validation toast feels like nothing. Make it start at the gesture, perceptible once, accent background with white text and icon at measured contrast, errors sober, reduced motion respected, and report durations before and after.
 
+## Classify before coding
+
+> Classify every module of this product A, B or C with No More Ugly before writing interface code: fully mobile, degraded consultation, or desktop assumed. Daily gestures, one hand or two, what must work on the phone, what stays desktop and why. Where usage is unclear, STOP and ask me with a recommendation. Do not code yet.
+
+## Gap register and baseline
+
+> Open the gap register for this product with No More Ugly. Every known UI and UX gap with measure, threshold, severity and chosen fix, exceptions with reason, cap and test, baseline count recorded. Refuse any delivery that worsens the baseline without naming the new gap.
+
 ## Loading
 
 > While tasks load in the background, show where it stands. On mobile, a fine line on the bottom contour of the header, real progress dominant, slow capped ramp when blocked, frank completion only at real end, never a fake 100%.

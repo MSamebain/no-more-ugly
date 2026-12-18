@@ -4,6 +4,9 @@ Reviewing an existing screen. No modification without being asked. Output: motiv
 
 ## 1. Usage and taps
 
+- [ ] Module class A, B or C stated, or proposed with reasoning. Unsettled usage: STOP plus question, never invented.
+- [ ] Baseline known: typecheck, tests, lint count, gap register. Review states gaps before, so delivery can prove it did not worsen them.
+
 - [ ] What is this screen for, how often, one hand or two, phone or desktop?
 - [ ] Taps to each main screen, to creation, to search. Counted, not guessed.
 - [ ] Active state readable without opening anything. Back visible. Title permanent.

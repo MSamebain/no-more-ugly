@@ -43,6 +43,15 @@ Transitions, not keyframes, for anything the user can interrupt. Open then close
 
 Honest progress, see [loading.md](loading.md). No decorative shimmer on a tool seen dozens of times a day. No looping animation on a work screen. Figures react to pointer only, low intensity, empty and login screens only, never on kanban, calendar or review queue in daily use.
 
+## Interface motion versus brand motion
+
+Two different animals, two different rules:
+
+- **Interface motion** serves the gesture: under 300 ms for daily actions, instant for keyboard, exits faster than entries. Frequency decides, proof decides.
+- **Brand motion** serves identity: a signature entrance, a breathing figure, a campaign moment. It may be slower, because it is not a daily gesture, and the brand decides its rhythm. Animation breathes, it does not agitate.
+- Never shorten brand motion on the faith of a skill, and never stretch interface motion on the faith of taste. The brand rules, the skills advise: when a documented brand source exists, it wins over generic advice, and the exception is written with its cap.
+- Brand motion never taxes a daily product screen: login, empty state, campaign surface, yes; kanban, calendar, review queue in daily use, no.
+
 ## Reduced motion
 
 Priority over polish, always. Durations crushed, rotation stopped, toast and progress shown directly, information carried by text and counters. Accessibility and performance win every conflict with polish.

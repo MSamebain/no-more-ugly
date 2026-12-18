@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-black.svg)](CHANGELOG.md)
+[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -12,6 +12,8 @@
 No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou modifient des interfaces produit. Il leur apprend à refuser les interfaces et expériences qui ne peuvent pas se prouver : seuils mesurés, touches comptées, navigation, états, chargement honnête, animation, accessibilité, rapport de livraison chiffré.
 
 Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
+
+Les skills de design conseillent bien. Le conseil n'est pas la livraison : l'humain finit toujours par repasser derrière l'agent. Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
 
 Par Mathieu Delahousse, directeur créatif à Bordeaux.
 
@@ -71,6 +73,8 @@ Trois cas réels anonymisés, même écran, même brief, chiffres avant et aprè
 1. [Le toast invisible](examples/before-after/01-toast.md)
 2. [Le menu mobile incliquable](examples/before-after/02-mobile-nav.md)
 3. [L'anneau fantôme](examples/before-after/03-loading-line.md)
+4. [Classer les modules A, B, C](examples/mobile-classification.md) — pleinement mobile, consultation dégradée, ou desktop assumé, décidé par écrit avant de coder.
+5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
 
 ## Pourquoi pas un skill design plus grand ?
 
@@ -88,7 +92,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.0.0](docs/releases/v1.0.0.md).
+Épinglez une version. Voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.0.0](docs/releases/v1.0.0.md). Version actuelle : 1.1.0.
 
 ## Ce que No More Ugly n'est pas
 
@@ -101,6 +105,8 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ## La boucle de preuve
 
 Chaque livraison rapporte : règles appliquées avec chiffres, écarts trouvés et corrigés, exceptions assumées avec raison, limites honnêtes, retest humain en gestes précis. Une case non vérifiable est marquée non vérifiée, jamais cochée par optimisme.
+
+La boucle est forcée, pas suggérée : modules classés A, B ou C avant de coder, baseline enregistrée et jamais aggravée, typecheck, tests et lint comparés à cette baseline, refus testé autant que le succès, budgets mesurés sur la preview déployée, écarts connus dans un registre vivant unique. Une décision manquante est un STOP plus une question, jamais une invention. Une direction ouverte se montre en propositions à comparer avant toute correction.
 
 Checklists : [livraison](checklists/delivery.md) · [revue](checklists/review.md)
 

@@ -27,6 +27,12 @@ Perceptible, immediate at the gesture, once. See the toast rules in [animation.m
 - Dates at boundaries, leap day rolling to the next leap year, month-end recurrence keeping the origin day, past dates refused with explanation.
 - Ambiguous input shown as ambiguous, never silently chosen. Exact name wins over close homonyms. Invalid input refused with a warning, never silently clamped into something else.
 
+## Test data: fictional, worst realistic, never real names
+
+- Test, seed, screenshot and example data are fictional, always. No real client, project, person or place names in code, fixtures, placeholders, tips or examples. A real name in a placeholder is a leak with good typography.
+- Fictional does not mean easy: use the worst realistic data. Very long names, accents, ligatures, apostrophes, empty fields, huge counters, one item, thousands of items, dates at boundaries.
+- Anonymised real cases are welcome as before-and-after proof, with names, figures and screens changed so nobody can be recognised.
+
 ## Robustness
 
 - Double submissions guarded, comment, duplicate, validate, new note.

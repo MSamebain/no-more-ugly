@@ -2,6 +2,44 @@
 
 When usage is mobile, mobile is the product. Not the compressed desktop.
 
+## Classify first: A, B or C, before coding
+
+Every module gets a written class before interface code. The class decides which gestures must work on the phone, which are forbidden there, and what the screen owes the user.
+
+| Level | Promise | Allowed on mobile | Forbidden on mobile |
+|---|---|---|---|
+| **A, fully mobile** | Daily work, one hand | Create, edit, validate, search, bulk quick actions, all in counted taps | Desktop-only step hidden in the flow, hover-only action, side menu as sole navigation |
+| **B, degraded consultation** | Read well, act lightly | Read, search, filter, light validation, clear path to desktop for heavy editing | Half-broken compressed editor, dense table shrunk to fit, silent loss of desktop features |
+| **C, desktop assumed** | Honest refusal | Explicit screen saying desktop is required and why, read-only summary when one exists | Broken desktop layout on the phone, blank or endless loading, pretending it works |
+
+Rules:
+
+- The class is stated in the delivery report, per module touched. Unsettled class: STOP and ask, with a recommendation.
+- A B or C screen still owes safe areas, legible type, 44 px targets and a visible way back. Degraded never means careless.
+- Promoting B to A is a product decision with its own proof loop, not a responsive accident.
+
+Worked example: [examples/mobile-classification.md](../examples/mobile-classification.md)
+
+## Canonical primitives, one source per responsibility
+
+One place per responsibility, or the copies start lying to each other:
+
+- One top bar, one bottom bar, one More page pattern, one sheet, one touch list row, one empty state, one toast. Named primitives, consumed everywhere, never recreated locally per screen.
+- One source for navigation items and badges, one for safe-area padding, one for target sizes. A screen that hard-codes its own bar height or badge logic is refused until it consumes the primitive.
+- When a primitive is missing, create it once, name it, use it. When two lists say the same thing, delete one in the same lot.
+
+## Zero regression on the other viewport
+
+Mobile adaptation is fenced by its breakpoint: desktop stays identical, pixel for pixel in behaviour, unless the human asked otherwise. And the reverse: a desktop improvement must not break the mobile class promise. Every delivery states which viewport was touched and how the other was checked, tests, build, or honest not-verified.
+
+## Measured budgets, on the deployed preview
+
+Local numbers flatter. Budgets are measured on the deployed preview, real network, real shell:
+
+- Lighthouse mobile performance at least 80, accessibility at least 90, on the preview URL, not localhost.
+- Installed web app shell loads usefully before secondary data; request count before the useful screen reported.
+- A budget missed on preview is a major, recorded in the gap register with its chosen fix, never rounded up in the report.
+
 ## Navigation
 
 - **No side menu by default on mobile.** Bottom bar for main screens, a More page for secondary screens, clients, projects, settings, account.

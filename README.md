@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-black.svg)](CHANGELOG.md)
+[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -12,6 +12,8 @@
 No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers.
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
+
+Design skills advise well. Advice is not delivery: the human still ends up redoing the work behind the agent. Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
 
 By Mathieu Delahousse, creative director in Bordeaux.
 
@@ -71,6 +73,8 @@ Three real cases, anonymised, same screen, same brief, numbers before and after:
 1. [The invisible toast](examples/before-after/01-toast.md) — feedback emitted after network calls, perceived as nothing, then immediate, perceptible, tuned by eye.
 2. [The unclickable mobile menu](examples/before-after/02-mobile-nav.md) — side menu, intercepting veil, buttons in the home-indicator zone, then bottom bar, counted taps, real safe areas.
 3. [The ghost ring](examples/before-after/03-loading-line.md) — 20 px pale ring at 0% with 1.34:1 contrast, then a line under the header with a capped ramp and real progress dominant.
+4. [Classifying modules A, B, C](examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
+5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
 
 ## Why not just use a bigger design skill?
 
@@ -98,7 +102,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 release notes](docs/releases/v1.0.0.md).
+Pin a version. Content does not move under you. See [CHANGELOG.md](CHANGELOG.md) and the [v1.0.0 release notes](docs/releases/v1.0.0.md). Current version: 1.1.0.
 
 Trust check: the skill is Markdown only, plus this README illustration. Audit it in ten minutes. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -114,14 +118,16 @@ Trust check: the skill is Markdown only, plus this README illustration. Audit it
 
 Every delivery reports: rules applied with numbers, gaps found and fixed, assumed exceptions with reasons, honest limits, and a precise human retest in gestures. A case that cannot be verified is marked not verified, never ticked by optimism.
 
+The loop is forced, not suggested: modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals before anything is corrected.
+
 Checklists: [delivery](checklists/delivery.md) · [review](checklists/review.md)
 
 Tests you can copy into your project: [tests/README.md](tests/README.md)
 
 ## References
 
-- [Rejection](references/rejection.md) — thresholds, severities, documented exceptions
-- [Mobile](references/mobile.md) — navigation, safe areas, one hand, counted taps
+- [Rejection](references/rejection.md) — thresholds, severities, gap register, bounded exceptions
+- [Mobile](references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets
 - [Animation](references/animation.md) — frequency, durations, origins, toast, interruption
 - [Colour](references/color.md) — small touches, contrast, light and dark
 - [Loading](references/loading.md) — real dominant, capped ramp, honest progress

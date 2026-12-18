@@ -48,6 +48,20 @@ Rebounds, halos, micro-strokes, figures, intensity settings. Always once, never 
 
 An exception is allowed when it is written with its reason, its cap and its test. Example: a validation toast may exceed 300 ms because it is the satisfaction moment the user asked to feel, capped at 600 ms total, once, errors stay sober, reduced motion respected. The exception lives in the test, so the next delivery that drifts fails loudly.
 
+## The living gap register
+
+Known gaps are not scattered in chat, tickets and memory. They live in one register, in the product's own documentation, and every delivery reads it before claiming anything.
+
+Each entry carries: where it is, how it shows or how it is triggered, severity (blocker, major, polish), the chosen fix, and its state. Rules:
+
+- **Fixed in one block.** Gaps are corrected together in a dedicated lot, not one by one in passing, except a critical gap that harms users now, which is fixed immediately and alone.
+- **Exceptions are justified on the spot and bounded.** An exception names its reason, its cap, its test, and its expiry or review trigger. It is never silently extended to a new screen, a new colour, a new duration.
+- **History keeps the commit.** A fixed gap moves to the history with the commit that fixed it. Nothing is deleted to make the register look clean.
+- **Baseline honesty.** A delivery proves it did not worsen the register: gaps before, gaps after, new gaps introduced by the lot named as failures of the lot. Inherited debt is counted and scheduled, never hidden, never an excuse to add more.
+- **A gap without a chosen fix is not registered, it is forgotten.** Writing the fix down is the minimum; scheduling it is the human's call, stated plainly.
+
+Worked example: [examples/gap-register.md](../examples/gap-register.md)
+
 ## How to refuse, in the report
 
 State the measure, the threshold, the consequence for the user, and the fix. Not taste, proof.

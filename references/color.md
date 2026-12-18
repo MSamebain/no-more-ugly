@@ -28,6 +28,18 @@ Offer a short, careful palette with a strong default, plus free hex entry when t
 - Variants derived automatically: accent, darkened accent-ink for small text in light, lightened in dark, darkened toast background for white text, focus accent at least 3:1, on-accent black or white whichever contrasts most.
 - If the chosen colour is too light or too dark, say so on screen with the adjustment applied. Never silently illegible, even for white, black or pure yellow.
 
+## One token source, counted debt
+
+- Tokens live in one canonical source. Components consume tokens; a new hard-coded colour value in a component is refused until it becomes a token or is justified on the spot.
+- Frozen hard-coded values inherited from the existing product are debt: counted, listed in the gap register, reduced lot by lot. The count before and after is reported; it never silently grows.
+- Two lists defining the same colour will eventually disagree. Delete one in the same lot.
+
+## Words and numbers carry proof too
+
+- No superlative without proof in interface copy, marketing claims inside the product, or delivery reports. Fast, best, seamless: measured or removed.
+- No invented figure. A number in a label, a badge, a report or a README is measured, sourced, or marked as an estimate. Rounded-up numbers are refused like unmeasured contrast.
+- Labels are written from the user's point of view: what they get, what happens next, never internal vocabulary leaked onto the screen.
+
 ## Never colour alone
 
 State, priority, error and progress always carry text, icon, position or counter as well. Colour is the touch, not the message.

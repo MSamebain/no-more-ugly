@@ -2,6 +2,13 @@
 
 Before delivering interface work. Every box is observable or measurable. A box that cannot be verified is marked **not verified** with the reason, never ticked by optimism.
 
+## Before the screen: classification, baseline, STOP
+
+- [ ] Module classified A, B or C in writing before coding. Unsettled: STOP plus question, never invented.
+- [ ] Baseline recorded before touching: typecheck, test suite, lint count, known gaps. Delivery proves it did not worsen it.
+- [ ] Open direction shown as comparable proposals in a lab or preview, reported before correcting. No single silent guess delivered.
+- [ ] Missing decision, data, naming, permission or brand call: STOP plus question with recommendation and options. Nothing invented.
+
 ## Blockers
 
 - [ ] Every touch target at least 44 px, none inside the home-indicator gesture zone.
@@ -46,6 +53,15 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Request count before and after reported. Background indicator honest.
 - [ ] Empty, loading, error, success, offline, extremes checked: long names, huge counters, 200% zoom.
 - [ ] Drafts preserved, double submissions guarded, role guards on direct URL.
+
+## Verification, not vibes
+
+- [ ] Typecheck clean, or baseline count stated and not worsened.
+- [ ] Full relevant test suite run, result with numbers. A failing test is reported, never hidden behind a build that passes.
+- [ ] Lint compared to the pre-existing baseline count. New lint debt from this lot: zero, or registered with its fix.
+- [ ] The refusal is tested as much as the success: invalid input refused, past date refused, unauthorised action refused, ambiguous match shown ambiguous. Tests that only certify the happy path have certified failures before.
+- [ ] Deployed verification when local proves nothing: preview URL checked, Lighthouse mobile performance at least 80 and accessibility at least 90 measured on the deployed preview, installed shell and safe areas stated as verified or not verified.
+- [ ] Gap register updated: gaps before, gaps after, exceptions justified on the spot and bounded, fixed gaps moved to history with their commit.
 
 ## Report
 
