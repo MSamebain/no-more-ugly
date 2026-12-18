@@ -51,3 +51,17 @@ Worked example, full report on a real screen: [prove-mobile-navigation.md](prove
 ## Landing and brand
 
 > Review this landing page with No More Ugly. The brand rules, you advise: direction shown in a lab before the page, hero and primary action readable in one glance, no superlative or figure without proof, motion that breathes, performance and accessibility measured on the deployed preview, conversion without dark patterns. Classify blocker, major, polish. Do not invent a claim.
+
+## Located audit, rule IDs
+
+> Review this screen with No More Ugly. Route first, three references maximum, state the route. Findings one per line: file:line, rule ID, P0 to P3, evidence, correction. Triple proof or hypothesis. Write Not reviewed for every domain you did not cover. Do not modify anything.
+
+Worked example: [audit-file-line.md](audit-file-line.md)
+
+## Intent gate and direction
+
+> Before building, run the No More Ugly intent gate: job, archetype and dominant risks cited, direction in five lines, the one bold place, what will be proven and what stays not verified. Stop for my validation of the direction. If the screen is already good, say so and propose at most three refinements.
+
+## Context from my product
+
+> Fill the No More Ugly product and design context templates from this product only: surfaces and classes, tokens with roles, colour territories, voice, claims with sources, known limits. No third-party brand. Mark every unknown as unknown, do not invent.

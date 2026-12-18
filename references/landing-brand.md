@@ -87,3 +87,15 @@ one glance, primary action tapped first try, form submitted wrong and
 repaired, reduced motion on, slow network, zoom 200%. Report measures and
 what was not verified. The brand chose the direction; the page still has
 to prove it.
+
+## Direction in five lines, then stop
+
+Before passes, the direction fits in five lines, shown and validated:
+
+1. Product: what it is, for whom, in plain words.
+2. Character: three words the brand would defend.
+3. World: the references, materials and places it belongs to, from the brand's own sources.
+4. Colour moments: where colour speaks, and where it stays silent.
+5. Signature detail: the one detail a competitor cannot reuse without looking like a copy.
+
+Then stop for validation. Passes follow in order: structure, type, colour, motion, proof. If the page already passes its thresholds and carries its claims, say already good, propose at most two or three refinements, and do not redesign (NMU-034).

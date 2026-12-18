@@ -1,6 +1,6 @@
 # Review checklist
 
-Reviewing an existing screen. No modification without being asked. Output: motivated refusals classified blocker, major, polish, each with measure, threshold and proposed fix.
+Reviewing an existing screen. No modification without being asked. Route first: intention, verb, at most three references, stated in the report. Output: motivated refusals classified P0 blocker, P1 major, P2 minor, P3 polish, each with rule ID, measure, threshold and proposed fix, located `file:line` where code exists. Triple proof per finding, rule, applicability, correction; otherwise hypothesis, labelled. Report capped and ranked; every domain not covered is written Not reviewed.
 
 ## 1. Usage and taps
 
@@ -60,3 +60,11 @@ Reviewing an existing screen. No modification without being asked. Output: motiv
 ## Report
 
 Blockers first, then majors, then polish. Measure, threshold, user consequence, fix. End with what was not verified and the precise human retest that would settle it.
+
+## Stress protocols
+
+- [ ] Break: worst realistic data, longest names, empty fields, huge counters, second language. Finding written with the exact data that broke it.
+- [ ] State-machine: empty, one, full, loading, error, offline, success, disabled, wrong role on one throwaway route. Unreachable states listed.
+- [ ] Viewport-audit: 320 px to desktop, portrait and landscape, 200% zoom, dark separately, captures annotated with width and measure.
+- [ ] Same-state evidence: before and after same data, filters, selection, viewport, theme; useful density counted.
+- [ ] Waivers read before judging: expired or useless waiver reported as failure, P0 waived still shown P0 with its expiry.

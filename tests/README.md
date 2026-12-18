@@ -7,5 +7,6 @@ Each specification is complete and executable once copied into a host project: e
 - [motion.md](motion.md) — duration tokens under caps, no hard-coded duration over 300 ms outside documented toast exception, keyboard instant, popover origins, press feedback, reduced motion.
 - [contrast.md](contrast.md) — ratio function, text at least 4.5:1 light and dark, focus at least 3:1, derived user accent.
 - [targets.md](targets.md) — targets at least 44 px in navigation styles, safe-area insets on fixed bars, touch inputs 16 px, `viewport-fit=cover` present.
+- [evals.md](evals.md) — baseline without the skill against with the skill, six briefs, routing prompts, honest scoring. No script, scores filled only by real runs.
 
 Run them where your project already runs tests. Report the result in the delivery report, with numbers.

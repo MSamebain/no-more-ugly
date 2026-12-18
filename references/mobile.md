@@ -101,3 +101,7 @@ The centre is the installed web app, so the install itself is gated:
 ## Retest, one hand
 
 Give the human precise gestures: bottom bar everywhere, main screens in one tap, central creation, badges, More page search and projects, back visible, toast above the bar, nothing hidden at the bottom of lists, portrait and landscape, installed app closed and reopened.
+
+## Viewport-audit before delivery
+
+Mobile claims are proven by the viewport-audit protocol in [states.md](states.md): 320 px to desktop, portrait and landscape, installed web app included, captures annotated with width, target sizes and safe-area insets. Widths not checked are written Not reviewed in the report, with the human retest that would settle them.

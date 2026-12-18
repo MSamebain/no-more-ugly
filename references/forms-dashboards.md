@@ -100,3 +100,10 @@ Submit empty, submit wrong, repair field by field, keyboard only, screen
 reader pass where available or marked not verified, bulk entry with one
 ambiguous line, table filtered to empty, sorted, paginated, bulk action
 counted before it runs. Report measures, not impressions.
+
+## Named failures, refused on sight
+
+- **Buried action:** the daily action hidden in a menu, a hover, or below a decorative header. Count taps or clicks to it; density is useful items visible without scrolling, before and after, same state.
+- **Unscannable table:** no sort direction, silent truncation, totals unstated, numbers unaligned. A table that cannot be scanned is a picture of data.
+- **False metric:** figure without period, source or freshness, or a total that changes meaning between screens. Refuse the figure, not just its styling.
+- **Hero in an internal tool:** marketing composition on a daily work screen. Density sized for the work, decoration after proof.

@@ -16,6 +16,7 @@ Anonymised worked example. Known gaps in one place, each with severity and a cho
 
 - **Fixed in one block:** the three blockers and majors above ship in one dedicated lot, re-verified together. Only a critical gap harming users now jumps the queue, alone.
 - **Exceptions justified on the spot and bounded:** the validation toast may run 600 ms total because it is the satisfaction moment, once, errors sober, reduced motion respected, cap written in a test. The exception never extends silently to other animations.
+- **Waiver with expiry (fictional dates, example):** NMU-007 waived for the validation toast only, reason satisfaction moment, scope task validation, alternative proof reduced-motion and error sobriety checked, owner maintainer, expires 2027-01-31 or at the next animation review. Expired or no-longer-masking waiver equals failure; waiver count stated in every report headline.
 - **Baseline honesty:** every delivery reports gaps before and after. A new gap introduced by the lot is named as a failure of the lot. Inherited debt is counted and scheduled, never hidden.
 - **History keeps the commit:** fixed gaps move below with the commit that fixed them. Nothing is deleted to make the register look clean.
 

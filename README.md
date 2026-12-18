@@ -3,13 +3,13 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-black.svg)](CHANGELOG.md)
+[![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
 ![Before and after: an imposed mobile side menu, a ghost loading ring and an invisible toast on the left; a bottom navigation bar, a loading line under the header and an immediate toast on the right](assets/no-more-ugly-before-after.svg)
 
-No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers. Terrain: daily mobile product and installed web apps first, desktop product, forms and dense dashboards, and landing and brand surfaces under the brand's direction. Terrain: daily mobile product and installed web apps first, desktop product, forms and dense dashboards, and landing and brand surfaces under the brand's direction.
+No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers. Terrain: daily mobile product and installed web apps first, desktop product, forms and dense dashboards, and landing and brand surfaces under the brand's direction.
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
 
@@ -68,7 +68,7 @@ Example prompts: [examples/prompts.md](examples/prompts.md)
 
 ## Before and after
 
-Three real cases, anonymised, same screen, same brief, numbers before and after:
+Real cases, anonymised, same screen, same brief, same state, numbers before and after. Before-and-after proof here is same-state: same data, filters, selection and viewport, useful density counted, or it is marketing.
 
 1. [The invisible toast](examples/before-after/01-toast.md) — feedback emitted after network calls, perceived as nothing, then immediate, perceptible, tuned by eye.
 2. [The unclickable mobile menu](examples/before-after/02-mobile-nav.md) — side menu, intercepting veil, buttons in the home-indicator zone, then bottom bar, counted taps, real safe areas.
@@ -76,6 +76,7 @@ Three real cases, anonymised, same screen, same brief, numbers before and after:
 4. [Classifying modules A, B, C](examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
 5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
 6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
+7. [Located audit, rule IDs](examples/audit-file-line.md) — findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
 
 ## Why not just use a bigger design skill?
 
@@ -109,9 +110,17 @@ Honest state: this one-command install is documented and its structure checked a
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 1.2.0, see [CHANGELOG.md](CHANGELOG.md) and the [v1.2.0 release notes](docs/releases/v1.2.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 1.3.0, see [CHANGELOG.md](CHANGELOG.md) and the [v1.3.0 release notes](docs/releases/v1.3.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
+
+### Installation troubleshooting
+
+- **The agent does not trigger the skill.** Name it: "with No More Ugly", and point at the copied `SKILL.md` once. Check the folder name is exactly `no-more-ugly` and the frontmatter `name` matches.
+- **Reference links do not resolve.** SKILL.md was copied alone. Copy the whole folder; references, checklists and examples travel beside it.
+- **The one command fails or installs elsewhere.** Its clean-environment verification is still open, see [docs/known-gaps.md](docs/known-gaps.md). Fall back to the manual copy above, the proven path, and report the exact error in an issue.
+- **The agent loads everything and dilutes the thresholds.** It ignored the router: restate "route first, three references maximum, state the route".
+- **Findings without measures.** Refuse the report: triple proof, rule ID, evidence, correction, or hypothesis labelled. No numbers, no delivery.
 
 ## What No More Ugly is not
 
@@ -125,7 +134,7 @@ Trust check: the skill is Markdown only, plus this README illustration. Read the
 
 Every delivery reports: classification per screen, baseline before and after, rules applied with numbers, gaps found and fixed, register state with bounded exceptions, honest limits, and a precise human retest in gestures. A case that cannot be verified is marked not verified, never ticked by optimism.
 
-The loop is forced, not suggested: modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals before anything is corrected.
+The loop is forced, not suggested: intention routed to one verb and at most three references, intent gate before building, modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register, waivers with reason, scope and expiry. Findings carry stable rule IDs and triple proof, or they are hypotheses. Before-and-after is same-state, density counted. Stress protocols are named: break, state-machine, viewport-audit, with Not reviewed written for every domain not covered. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals, direction in five lines, before anything is corrected. Already good is a valid verdict; no compulsive redesign.
 
 Checklists: [delivery](checklists/delivery.md) · [review](checklists/review.md)
 
@@ -142,6 +151,8 @@ Tests you can copy into your project: [tests/README.md](tests/README.md)
 - [Desktop](references/desktop.md) — density, keyboard first, panels, selection, drag alternatives, zero mobile regression
 - [Forms and dense dashboards](references/forms-dashboards.md) — labels, repairable errors, natural input confirmed, tables, figures with period and source
 - [Landing and brand](references/landing-brand.md) — brand rules, lab first, hero proof, motion that breathes, no dark patterns
+- [Design context](references/design-context.md) — light product and design context template from your own product, known limits, lessons from corrections
+- [Product archetypes](references/product-archetypes.md) — twelve short archetypes, dominant risks, mandatory states, thresholds to prove
 
 ## Contributing
 

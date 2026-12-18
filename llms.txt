@@ -2,30 +2,35 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand surfaces under the brand's direction. Navigation, counted taps, states, safe areas, toast at the gesture, honest loading, animation, accessibility, measured delivery report. Other skills help design; No More Ugly refuses to deliver until proven: A, B, C module classification before coding, STOP on missing decisions, baseline never worsened, living gap register, refusal tested as much as success. Paid lessons become rules.
+Pure Markdown skill, version 1.3.0. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+
+Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures at most 300 ms, toast at the gesture, loading honest; no measured report, no delivery, Not reviewed written.
+
+Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU-000 — P0/P1/P2/P3 — evidence — correction`. Severity mapping: P0 blocker, P1 major, P2 minor, P3 polish.
 
 ## Start here
-- [SKILL.md](SKILL.md): imperative entry point, thresholds, four verbs review, refuse, mobile, prove. It travels with its folder; references resolve next to it.
-- [README.md](README.md): positioning, refusals, install, non-promises.
+- [SKILL.md](SKILL.md): ten rules, router, intent gate, thresholds, report format. Travels with its folder.
+- [README.md](README.md): positioning, refusals, install, troubleshooting, non-promises.
 - [README.fr.md](README.fr.md): French version, same sections.
 
-## References
-- [Rejection](references/rejection.md)
-- [Mobile](references/mobile.md)
-- [Desktop](references/desktop.md)
-- [Forms and dense dashboards](references/forms-dashboards.md)
-- [Landing and brand](references/landing-brand.md)
-- [Animation](references/animation.md)
-- [Colour](references/color.md)
-- [Loading](references/loading.md)
-- [States](references/states.md)
+## References, load at most three per task
+- [Rejection](references/rejection.md): rule IDs NMU-001 to NMU-036, triple proof, same-state proof, waivers, gap register.
+- [Mobile](references/mobile.md): A, B, C, primitives, safe areas, counted taps, budgets, installed web app, viewport-audit.
+- [Desktop](references/desktop.md): density, keyboard, panels, selection, drag alternatives.
+- [Forms and dense dashboards](references/forms-dashboards.md): labels, repairable errors, natural input, tables, named failures.
+- [Landing and brand](references/landing-brand.md): brand rules, direction five lines, hero proof, no dark patterns.
+- [Design context](references/design-context.md): product and design context template from the user's own product, known limits, lessons from corrections.
+- [Product archetypes](references/product-archetypes.md): twelve archetypes, dominant risks, mandatory states.
+- [Animation](references/animation.md), [Colour](references/color.md), [Loading](references/loading.md), [States](references/states.md): durations and origins, small touches and contrast, honest progress, complete states and stress protocols break, state-machine, viewport-audit.
 
 ## Proof
-- [Prove report: mobile navigation](examples/prove-mobile-navigation.md): complete prove run on a real anonymised screen, classification, baseline, refusal gate, counted after, gap register, human retest still open and named.
-- [Delivery checklist](checklists/delivery.md)
-- [Review checklist](checklists/review.md)
-- [Prompts to try](examples/prompts.md)
-- [Mobile classification example](examples/mobile-classification.md)
-- [Gap register example](examples/gap-register.md)
-- [Complete copyable test specifications](tests/README.md)
+- [Prove report: mobile navigation](examples/prove-mobile-navigation.md): complete prove run, human retest still open and named.
+- [Located audit example](examples/audit-file-line.md): rule IDs, triple proof, waiver, Not reviewed.
+- [Delivery checklist](checklists/delivery.md) · [Review checklist](checklists/review.md)
+- [Prompts to try](examples/prompts.md) · [Mobile classification](examples/mobile-classification.md) · [Gap register](examples/gap-register.md)
+- [Copyable test specifications](tests/README.md) · [Evals against baseline](tests/evals.md)
 - [Known gaps before sharing](docs/known-gaps.md): open blockers, nothing claimed that did not happen.
+- [Credits](CREDITS.md): inspirations, licences, ideas retained and not retained, verification dates.
+
+## Limits
+Not a component library, style generator, detector, hook or CLI. Not a brand-identity generator. Proof breadth today: one product, one day, stated plainly; desktop, forms, dashboards and landing references ship without a worked prove case yet. One-command install not yet verified in a clean environment on two agents; manual copy is the proven path.

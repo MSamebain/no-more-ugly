@@ -70,12 +70,15 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] The refusal is tested as much as the success: invalid input refused, past date refused, unauthorised action refused, ambiguous match shown ambiguous. Tests that only certify the happy path have certified failures before.
 - [ ] Deployed verification when local proves nothing: preview URL checked, Lighthouse mobile performance at least 80 and accessibility at least 90 measured on the deployed preview, installed shell and safe areas stated as verified or not verified.
 - [ ] Gap register updated: gaps before, gaps after, exceptions justified on the spot and bounded, fixed gaps moved to history with their commit.
+- [ ] Waivers carry rule ID, reason, scope, alternative proof and expiry; expired or no-longer-masking waivers removed or reported as failures; waiver count stated in the report headline.
+- [ ] Intent gate written before building: job, archetype risks cited, direction five lines validated where open, what will be proven and what stays not verified. Already good stated plainly, no compulsive redesign.
+- [ ] Stress protocols run or Not reviewed written: break, state-machine, viewport-audit, each domain covered or named.
 
 ## Report
 
 - [ ] Classification stated per screen, A, B or C, or desktop, form, dashboard, landing surface named.
 - [ ] Baseline before and after with numbers: typecheck, tests, lint, known gaps, taps or measures. Nothing worsened, or the new gap named as a failure of the lot.
-- [ ] Rules applied with numbers. Gaps found and fixed, before and after.
+- [ ] Rules applied with numbers. Findings one per line, `file:line — NMU-000 — P0/P1/P2/P3 — evidence — correction`, triple proof or hypothesis labelled. Before-and-after same-state, density counted.
 - [ ] Register updated: gaps remaining, severity, chosen fix; exceptions assumed with written reasons, caps and tests, bounded.
-- [ ] Limits stated plainly. No browser, phone, install or user test claimed that did not happen.
+- [ ] Limits stated plainly, Not reviewed per domain. No browser, phone, install or user test claimed that did not happen.
 - [ ] Human retest in precise gestures, one hand where relevant.

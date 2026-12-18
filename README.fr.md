@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-black.svg)](CHANGELOG.md)
+[![Version 1.3.0](https://img.shields.io/badge/version-1.3.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -68,7 +68,7 @@ Prompts à essayer : [examples/prompts.md](examples/prompts.md)
 
 ## Avant et après
 
-Trois cas réels anonymisés, même écran, même brief, chiffres avant et après :
+Cas réels anonymisés, même écran, même brief, même état, chiffres avant et après. La preuve avant et après est ici même-état : mêmes données, filtres, sélection et viewport, densité utile comptée, sinon c'est du marketing.
 
 1. [Le toast invisible](examples/before-after/01-toast.md) — retour émis après les appels réseau, perçu comme rien, puis immédiat, perceptible, réglé à l'œil.
 2. [Le menu mobile incliquable](examples/before-after/02-mobile-nav.md) — menu latéral, voile interceptant, boutons dans la zone de l'indicateur d'accueil, puis barre basse, touches comptées, vraies zones de sécurité.
@@ -76,6 +76,7 @@ Trois cas réels anonymisés, même écran, même brief, chiffres avant et aprè
 4. [Classer les modules A, B, C](examples/mobile-classification.md) — pleinement mobile, consultation dégradée, ou desktop assumé, décidé par écrit avant de coder.
 5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
 6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
+7. [Audit localisé, IDs de règles](examples/audit-file-line.md) — constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
 
 ## Pourquoi pas un skill design plus grand ?
 
@@ -109,9 +110,17 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 1.2.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.2.0](docs/releases/v1.2.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 1.3.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v1.3.0](docs/releases/v1.3.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
+
+### Dépannage d'installation
+
+- **L'agent ne déclenche pas le skill.** Nommez-le, « avec No More Ugly », et pointez une fois sur le `SKILL.md` copié. Vérifiez que le dossier s'appelle exactement `no-more-ugly` et que le `name` du frontmatter correspond.
+- **Les liens de références ne se résolvent pas.** SKILL.md a été copié seul. Copiez le dossier entier ; références, checklists et exemples voyagent à côté.
+- **La commande unique échoue ou installe ailleurs.** Sa vérification en environnement propre est encore ouverte, voir [docs/known-gaps.md](docs/known-gaps.md). Revenez à la copie manuelle ci-dessus, le chemin prouvé, et rapportez l'erreur exacte en issue.
+- **L'agent charge tout et dilue les seuils.** Il a ignoré le routeur : redites « route d'abord, trois références maximum, énonce la route ».
+- **Constats sans mesures.** Refusez le rapport : triple preuve, ID de règle, preuve, correction, ou hypothèse étiquetée. Pas de chiffres, pas de livraison.
 
 ## Ce que No More Ugly n'est pas
 
@@ -125,7 +134,7 @@ Vérification de confiance : le skill est en Markdown seulement, plus cette illu
 
 Chaque livraison rapporte : classification par écran, baseline avant et après, règles appliquées avec chiffres, écarts trouvés et corrigés, état du registre avec exceptions bornées, limites honnêtes, retest humain en gestes précis. Une case non vérifiable est marquée non vérifiée, jamais cochée par optimisme.
 
-La boucle est forcée, pas suggérée : modules classés A, B ou C avant de coder, baseline enregistrée et jamais aggravée, typecheck, tests et lint comparés à cette baseline, refus testé autant que le succès, budgets mesurés sur la preview déployée, écarts connus dans un registre vivant unique. Une décision manquante est un STOP plus une question, jamais une invention. Une direction ouverte se montre en propositions à comparer avant toute correction.
+La boucle est forcée, pas suggérée : intention routée vers un verbe et trois références maximum, gate d'intention avant de construire, modules classés A, B ou C avant de coder, baseline enregistrée et jamais aggravée, typecheck, tests et lint comparés à cette baseline, refus testé autant que le succès, budgets mesurés sur la preview déployée, écarts connus dans un registre vivant unique, waivers avec raison, périmètre et expiration. Les constats portent des IDs de règles stables et une triple preuve, sinon ce sont des hypothèses. L'avant et après est même-état, densité comptée. Protocoles de stress nommés : break, state-machine, viewport-audit, Not reviewed écrit pour chaque domaine non couvert. Une décision manquante est un STOP plus une question, jamais une invention. Une direction ouverte se montre en propositions à comparer, direction en cinq lignes, avant toute correction. Déjà bon est un verdict valide ; pas de redesign compulsif.
 
 Checklists : [livraison](checklists/delivery.md) · [revue](checklists/review.md)
 
@@ -142,6 +151,8 @@ Tests à copier dans votre projet : [tests/README.md](tests/README.md)
 - [Desktop](references/desktop.md) — densité, clavier d'abord, panneaux, sélection, alternatives au glisser-déposer, zéro régression mobile
 - [Formulaires et tableaux de bord denses](references/forms-dashboards.md) — étiquettes, erreurs réparables, saisie naturelle confirmée, tableaux, chiffres avec période et source
 - [Landing et marque](references/landing-brand.md) — la marque tranche, labo d'abord, preuve du héros, mouvement qui respire, aucun dark pattern
+- [Contexte design](references/design-context.md) — template léger de contexte produit et design depuis votre propre produit, limites connues, leçons des corrections
+- [Archétypes produit](references/product-archetypes.md) — douze archétypes courts, risques dominants, états obligatoires, seuils à prouver
 
 ## Contribuer
 

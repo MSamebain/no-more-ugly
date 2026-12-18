@@ -3,7 +3,7 @@ name: no-more-ugly
 description: UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure.
 license: MIT
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: Mathieu Delahousse
 ---
 
@@ -12,6 +12,19 @@ metadata:
 This file is the entry point; it travels with its folder. References, checklists and examples are read on demand from the same folder: if you copied SKILL.md alone and a link does not resolve, fetch the whole folder, or read the file at the same path in the public repository, before claiming a rule does not exist.
 
 UI and UX, together. Refuse unproven product UI and UX: interface and experience, navigation, taps, states, loading, animation, accessibility, proof. Below the threshold, remake the screen and the journey. Do not decorate either.
+
+## Ten non-negotiable rules
+
+1. Below a blocker threshold, remake. Never decorate a failing screen. ([rejection](references/rejection.md))
+2. Measure, never estimate. Contrast, targets, taps, durations, counts, in numbers.
+3. Classify the module A, B or C before coding. Unsettled class: STOP and ask.
+4. Missing decision: STOP plus question. Never invent product, brand, data or measures.
+5. Load at most three references per task, routed by intention (section 2). Depth on demand, never everything at once.
+6. A finding needs triple proof: written rule, proof it applies to this surface, one correction. Otherwise it is a hypothesis, labelled as such.
+7. Before-and-after proof is same-state: same data, filters, selection, viewport. Density counted, not implied.
+8. Baseline recorded, never worsened. Known gaps in one register; waivers carry reason, scope and expiry, or they fail.
+9. Keyboard is instant, daily gestures at most 300 ms, toast starts at the gesture, loading never lies.
+10. No measured report, no delivery. Never claim a browser, phone, install or user test that did not happen; write Not reviewed for what was not reviewed.
 
 ## 1. Refuse first
 
@@ -52,9 +65,36 @@ When the direction is open, visual, navigational or experiential, do not deliver
 
 Existing products are imperfect. Refusing everything blocks; lying about it ships debt. So: measure the baseline before touching, typecheck, tests, lint count, known gaps, then prove the delivery does not worsen it and fixes what it touched. Known gaps go in one living register (see [references/rejection.md](references/rejection.md)): severity, chosen fix, exception justified on the spot and bounded, never silently extended. A new gap introduced by your lot is a failure of your lot. Inherited debt is named, counted, and scheduled, not hidden and not used as an excuse.
 
+### Route first: intention, one verb, three references maximum
+
+Read the intention, pick one verb, load at most three references. Loading everything is how thresholds get diluted. State the route in the report.
+
+| Intention | Verb | References, maximum three |
+|---|---|---|
+| Audit an existing screen | `review` | rejection + the surface reference (mobile, desktop, forms-dashboards or landing-brand) + states |
+| Remake what fails | `refuse` | rejection + surface reference + delivery checklist |
+| Daily mobile product | `mobile` | mobile + rejection + loading or animation, whichever the screen touches |
+| Prove a delivery | `prove` | delivery checklist + rejection + surface reference |
+| Landing or brand direction | `review`, then `refuse` if authorised | landing-brand + design-context + rejection |
+| New product, no screen yet | `review` of the brief | product-archetypes + design-context + rejection |
+
+If a fourth reference is truly needed, say why in the report and drop the least relevant one. Context files of the host product ([design-context](references/design-context.md)) are read before judging, and do not count against the three.
+
+### Intent gate, before building
+
+Before interface code, ten to fifteen lines, shown to the human when direction is open, kept in the report otherwise:
+
+- Job: who does what here, how often, on which device, one hand or two.
+- Archetype and its dominant risks, cited from [product-archetypes](references/product-archetypes.md), or why none fits.
+- Direction in five lines: product, character, world, colour moments, signature detail. Then stop for validation when the direction is open; a validated direction is proven like everything else.
+- The one bold place, if any, and what stays calm around it. Boldness concentrated, never spread as noise.
+- What will be proven, with which measures, and what will stay not verified.
+
+Already good is a valid verdict. If the screen passes its thresholds, say so, propose at most two or three refinements, and do not redesign to justify the run. Compulsive redesign is unproven UI with better manners.
+
 ## 3. Four verbs
 
-- **`review`** — audit only. Findings blocker, major, polish, each with measure, threshold, proposed fix. Count taps when navigation is involved. No modification without being asked.
+- **`review`** — audit only. Findings blocker, major, polish, each with stable rule ID, measure, threshold, proposed fix, located `file:line` where code exists. No modification without being asked.
 - **`refuse`** — remake what fails. Fix blockers and majors, re-verify every touched criterion, report before and after with numbers.
 - **`mobile`** — daily mobile product. One hand, bottom bar and More page by default, real safe areas, counted taps before and after, what was removed, what stays desktop and why.
 - **`prove`** — delivery proof. Apply [checklists/delivery.md](checklists/delivery.md), measure what can be measured, list what cannot, give the human retest in precise gestures.
@@ -138,13 +178,23 @@ Every delivery ends with this report, in the user's language, aligned with
 2. **Baseline** — before: typecheck, tests, lint count, known gaps, taps or
    measures. After: the same numbers, proving nothing worsened.
 3. **Applied** — rules and thresholds, with numbers.
-4. **Found and fixed** — gaps, before and after.
-5. **Register** — gaps remaining, severity, chosen fix; exceptions assumed
-   with reason, cap and test, bounded, never silently extended. An
-   exception without a reason is a failure.
-6. **Limits** — what was not verified, plainly. No browser, phone, install
+4. **Found and fixed** — gaps, before and after, same-state where a
+   before-and-after is claimed. Each finding one line:
+   `file:line — NMU-000 — P0/P1/P2/P3 — evidence — correction`.
+   Before, after, why, evidence, retest for anything visual.
+5. **Register** — gaps remaining, severity, chosen fix; waivers and
+   exceptions with reason, scope, cap, test and expiry, bounded, never
+   silently extended. A waiver without expiry, or one that no longer
+   masks anything, is a failure.
+6. **Limits** — what was not verified, plainly, domain by domain:
+   Not reviewed is written, never implied. No browser, phone, install
    or user test claimed that did not happen.
 7. **Human retest** — precise gestures, screens, one hand where relevant.
+
+Findings are capped and ranked: blockers first, then majors, then polish,
+the smallest useful correction per finding. A finding without triple
+proof (rule, applicability, correction) is reported as a hypothesis, not
+a verdict. Severity mapping: P0 blocker, P1 major, P2 minor, P3 polish.
 
 ## 13. References, read on demand
 
@@ -157,11 +207,24 @@ Every delivery ends with this report, in the user's language, aligned with
 - [references/desktop.md](references/desktop.md) — density, keyboard, panels, tables, selection, drag alternatives.
 - [references/forms-dashboards.md](references/forms-dashboards.md) — labels, repairable errors, natural input, dense tables, figures with sources.
 - [references/landing-brand.md](references/landing-brand.md) — brand rules, lab first, hero proof, breathing motion, no dark patterns.
+- [references/design-context.md](references/design-context.md) — light product and design context template, filled from the user's own product, known limits, lessons from corrections.
+- [references/product-archetypes.md](references/product-archetypes.md) — twelve short product archetypes, dominant risks, mandatory states, thresholds to prove.
 - [checklists/delivery.md](checklists/delivery.md) — before delivering.
 - [checklists/review.md](checklists/review.md) — reviewing an existing screen.
 - [examples/mobile-classification.md](examples/mobile-classification.md) — A, B, C worked example.
-- [examples/gap-register.md](examples/gap-register.md) — living register worked example.
+- [examples/gap-register.md](examples/gap-register.md) — living register worked example, waiver with expiry included.
+- [examples/audit-file-line.md](examples/audit-file-line.md) — located audit worked example, rule IDs, triple proof, Not reviewed.
 
 ## 14. Never claim
 
 Never claim a real-browser, real-phone or user test that did not happen. Code audit, tests and build are not a phone. Say which one you did. The human retest is part of the method, not an admission of weakness.
+
+## 15. Learn from corrections
+
+Every human correction is a paid lesson. When the human refuses, retunes or
+redirects, write it down the same day as a dated rule in the product's
+context file ([design-context](references/design-context.md)): what was
+refused, the measure or gesture that proved it, the new threshold. A
+correction remembered only in chat will be repaid. Periodically, evaluate
+the skill itself against baseline briefs without the skill, honestly
+scored: [tests/evals.md](tests/evals.md).

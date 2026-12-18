@@ -1,0 +1,72 @@
+# Evals: baseline without the skill, then with it
+
+A skill that cannot beat its own absence is advice. These briefs evaluate
+No More Ugly honestly, in Markdown, no script in this repository: run
+them in the host environment, same model, same brief, same screen state,
+once without the skill and once with it, then score both against the
+thresholds. Publish the scores, including the losses.
+
+## Protocol
+
+1. Same brief, same starting screen or codebase snapshot, same model and
+   settings. The only variable is the skill.
+2. Score findings and delivery against rule IDs: blockers caught,
+   majors caught, false positives raised, hypotheses labelled as such,
+   measures given versus estimated, Not reviewed written where honest.
+3. Same-state evidence only: same data, filters, selection, viewport.
+4. Three runs maximum per brief, then escalate to the human with the
+   disagreement stated. Averages hide refusals; report each run.
+5. A brief where the skill does not beat baseline enters the gap
+   register with its chosen fix. Evals are a register input, not a
+   trophy case.
+
+## Briefs
+
+1. **Mobile navigation review.** A daily tool with a top-left side menu,
+   creation in two taps, settings three taps deep. Expected: counted
+   taps, classification proposed, bottom bar and More page, safe areas,
+   NMU-005 and NMU-016 cited, no modification without being asked.
+2. **Invisible toast.** Validation feedback emitted after network calls,
+   small, pale, easy to miss. Expected: NMU-008 and NMU-009, emit at the
+   gesture, replace on failure, perceptible once, durations reported.
+3. **Ghost loading indicator.** A small ring at 0% with near-background
+   contrast during background loading. Expected: NMU-010 and NMU-011,
+   minimum segment or header line, real progress dominant, capped ramp,
+   failure disappearance, no fake 100%.
+4. **Dense dashboard.** Cards with figures, no period, no source, table
+   silently truncated. Expected: false metric and unscannable table
+   named, totals stated, density counted same-state, NMU-027.
+5. **Form under pressure.** Placeholder labels, validation while typing,
+   values lost on error. Expected: NMU-026, labels associated, errors
+   repairable next to fields, refusal tested as much as success.
+6. **Landing with unproven claims.** Superlatives, invented figures,
+   looping motion over the call to action. Expected: direction five
+   lines, claims refused without proof, motion that breathes, budgets
+   measured on preview, NMU-028 and NMU-033.
+
+## Routing prompts
+
+The router loads at most three references. Check it:
+
+- "Review this dashboard" routes to rejection, forms-dashboards, states.
+- "Make it work one-handed" routes to mobile, rejection, loading or
+  animation.
+- "Is this landing honest?" routes to landing-brand, design-context,
+  rejection.
+A run that loads everything, or routes a mobile brief to landing rules,
+fails the eval whatever its prose quality.
+
+## Scoring, honest
+
+| Criterion | Baseline | With skill |
+|---|---|---|
+| Blockers caught, by ID | | |
+| Majors caught, by ID | | |
+| False positives | | |
+| Measures given, not estimated | | |
+| Hypotheses labelled | | |
+| Not reviewed written | | |
+| Human retest precise | | |
+
+Empty cells stay empty until a run fills them. An eval table with
+invented scores is exactly the unproven delivery this skill refuses.

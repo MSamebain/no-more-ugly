@@ -41,3 +41,13 @@ Perceptible, immediate at the gesture, once. See the toast rules in [animation.m
 - Draft reset when context changes, a form must never save onto the wrong project.
 - Simultaneous saves detected, remote modification surfaced.
 - Logout and session expiry purge state completely.
+
+## Stress protocols, named and repeatable
+
+Three protocols, run in Markdown and captures, no tooling required. Each ends with findings by rule ID or an explicit Not reviewed.
+
+- **Break.** Worst realistic data on purpose: longest names with accents and ligatures, empty fields, one item, thousands of items, huge counters, zero and negative amounts, dates at boundaries, content in a second language with longer words. The screen survives readable, or the finding is written with the exact data that broke it.
+- **State-machine.** Every state on one throwaway page or route: empty, one item, full, loading, error, offline, success, disabled, read-only, wrong role, expired session. States that cannot be reached are listed as unreachable, which is itself a finding when users can reach them.
+- **Viewport-audit.** Widths from 320 px to desktop in stated steps, portrait and landscape, 200% zoom, dark separately. At each width: targets, safe areas, overlap, horizontal scroll, title and back visible. Captures annotated with width and measure.
+
+Report is capped and ranked, blockers first. A domain not covered is written **Not reviewed** with the reason, never left implicit: silence reads as approval, and approval without review is unproven UI (NMU-035).

@@ -2,6 +2,17 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 1.3.0 — 2026-12-18
+
+The trust mechanics lot: the best of the neighbouring skills, reformulated and credited, none of their content, commands or machinery copied. Proof that can be checked line by line, routed, waived properly and evaluated against baseline.
+
+- SKILL.md: ten non-negotiable rules at the head; router by intention, one verb, at most three references; intent gate before building, direction in five lines with validation stop, already good equals do not redesign; learn from corrections as dated rules.
+- Rejection: stable rule IDs NMU-001 to NMU-036, severity mapping P0 blocker, P1 major, P2 minor, P3 polish; triple proof per finding or hypothesis labelled; same-state before-and-after proof with counted useful density; waivers with reason, scope and expiry, expired or useless waiver equals failure, counted in every report.
+- References: design context template filled from the user's own product, known limits, never a brand library; twelve short product archetypes consulted before generating; named stress protocols break, state-machine, viewport-audit with Not reviewed written; named dashboard failures; direction five lines on landing surfaces.
+- Examples and tests: located audit worked example, waiver with expiry in the gap register example, routing and intent prompts, evals baseline without the skill against with it, six briefs, honest scoring, no script in the repository.
+- README English and French: same-state proof stated, installation troubleshooting, new references, proof loop updated. llms.txt tightened: ten rules, router, IDs, limits. CREDITS.md: verification date, idea retained and not retained per source.
+- Blockers before sharing unchanged and registered in [docs/known-gaps.md](docs/known-gaps.md): GitHub settings, one-command install tested on two agents, human phone retest, external read-through. None claimed done.
+
 ## 1.2.0 — 2026-12-18
 
 Wider terrain, same gate. Desktop product, forms and dense dashboards, landing and brand join mobile and installed web app, without diluting the refusal: thresholds, classification, baseline, register, measured report.
