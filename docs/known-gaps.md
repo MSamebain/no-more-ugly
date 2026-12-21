@@ -8,7 +8,6 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| Skill triggering in two agents | Claude Code verified 2026-12-18: documented command run from the default branch in a clean project, then a headless review asking only "with No More Ugly" loaded the skill by itself and returned located findings with rule IDs, P0 to P3, a STOP on the A, B, C class and Not reviewed. One run, fictional fixture written by the auditor. Codex attempted 2026-12-21 (codex-cli 0.164.0-alpha.9, skill 2.0.2 at `d3529fe`, sealed grid, prompt naming only the skill): no review produced, authentication absent, 401; triggering not verified. Cursor not verified. Full record: [agent-trials.md](agent-trials.md) | P0 blocker | Trigger one review in a second agent, Codex with the maintainer's authentication or Cursor; record agent, version, prompt and result in agent-trials.md | Open: one agent verified, second attempted and not verified |
 | External read-through | No outside reader has installed and run a review unaided. Protocol ready for the maintainer to hand to a real person: [external-read-protocol.md](external-read-protocol.md) | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open: protocol written, reader still needed |
 
 ## Majors and minors, registered and bounded
@@ -37,6 +36,7 @@ An expired waiver equals failure: at expiry it is renewed with a new reason or t
 |---|---|---|
 | The one-command install is interactive and, in a non-interactive shell, exited 0 having installed nothing; neither README said so | 2.0.3 troubleshooting in both READMEs: answer the installer prompts, check the folder landed, manual copy is the headless path | Codex trial 2026-12-21, empty project, stdin closed: installer stopped at "Installation scope", exit 0 in 4 s, project tree empty; record in [agent-trials.md](agent-trials.md), trial operator Rocket |
 | Agent trial evidence scattered in this register only | 2.0.3 [agent-trials.md](agent-trials.md) and [external-read-protocol.md](external-read-protocol.md) | Dated table: Claude Code verified 2026-12-18, Codex attempted 2026-12-21 and not verified (401, no authentication), Cursor not verified |
+| Skill triggering in two agents, P0 | Codex verified 2026-12-21, one run: official CLI @openai/codex 0.179.0, model gpt-6-luna, reasoning at minimum, maintainer's free account, sealed grid, prompt naming only the skill; report v2 produced, strict score about 3 of 9, misses and false positives recorded in [agent-trials.md](agent-trials.md) | Closed with limits: light free-plan model, one run, fixture by the operator, author's account, so not an external read. Cursor still not verified; external read-through stays open above |
 
 ## History, fixed in 2.0.2
 

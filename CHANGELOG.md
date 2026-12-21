@@ -8,11 +8,16 @@ Agent-proof patch. No threshold changed, no rule added, report format
 unchanged. The trial below ran against the installed 2.0.2 at commit
 `d3529fe`; this version records it.
 
-- Codex trial, 2026-12-21, codex-cli 0.164.0-alpha.9, clean project,
-  sealed grid, prompt naming only the skill: no review produced,
-  authentication absent (401). Triggering in a second agent stays an open
-  P0; Cursor not verified. Dated record, failures included, in
-  docs/agent-trials.md.
+- Codex trials, 2026-12-21, clean project, sealed grid, prompt naming
+  only the skill. First codex-cli 0.164.0-alpha.9 unauthenticated: no
+  review produced (401); authenticated later the same day on the
+  maintainer's free account, that preinstalled binary still produced no
+  review, its workspace tool broken. Official CLI @openai/codex 0.179.0,
+  model gpt-6-luna, reasoning at minimum: skill triggered, report v2
+  produced, strict score about 3 of 9 against the sealed grid, misses
+  and false positives included. The second-agent P0 closes with those
+  limits; Cursor not verified, external read still open. Dated record,
+  failures included, in docs/agent-trials.md.
 - Install correction proven by that trial: the one command is interactive
   and, stdin closed, stopped at the "Installation scope" prompt, exited 0
   and installed nothing. Both READMEs' troubleshooting now says so and
