@@ -14,7 +14,7 @@ No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou
 
 Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
 
-Les skills de design conseillent bien. Le conseil n'est pas la livraison : le jour où ce skill est né, l'humain est repassé quatre fois derrière l'agent. Mesuré depuis, avec le même modèle : une revue sans le skill trouve presque les mêmes défauts plantés ; avec lui, les rapports portent des gestes de retest humain dans 18 exécutions sur 18 contre 0 sur 18, et des mesures navigateur dans 15 sur 18 contre 1 sur 18, pour environ trois fois le temps et quatre fois le coût par exécution ([tour 2 des évals](docs/evals/2026-12-21-claude-code-round-2/results.md), en anglais). Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
+Les skills de design conseillent bien. Le conseil n'est pas la livraison : le jour où ce skill est né, l'humain est repassé au moins quatre fois derrière l'agent. Mesuré depuis, avec le même modèle : une revue sans le skill trouve presque les mêmes défauts plantés ; avec lui, les rapports portent des gestes de retest humain dans 18 exécutions sur 18 contre 0 sur 18, et des mesures navigateur dans 15 sur 18 contre 1 sur 18, pour environ trois fois le temps et quatre fois le coût par exécution ([tour 2 des évals](docs/evals/2026-12-21-claude-code-round-2/results.md), en anglais). Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
 
 Par Mathieu Delahousse, directeur créatif à Bordeaux.
 
@@ -93,7 +93,7 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 
 ## Preuves dans ce dépôt
 
-Ce qui a été mesuré sur le skill lui-même, défaites comprises. Les exécutions sont datées et publiées en entier ; quand une grille les note, elle a été commitée avant qu'elles ne tournent.
+Ce qui a été mesuré sur le skill lui-même, défaites comprises. Les exécutions sont datées et leurs rapports finaux publiés mot pour mot ; quand une grille les note, elle a été commitée avant qu'elles ne tournent.
 
 1. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre.
 2. [Budget de chargement et rejeu](docs/load-budget.md) — les mots que charge un agent, par verbe et par route : l'index des règles et les fiches par ID de la 2.3.0 chargent 41 % à 50 % de moins sans fiche lue ; un rejeu de la revue de la phase 1, scellé avant les exécutions, garde la même qualité (en anglais).

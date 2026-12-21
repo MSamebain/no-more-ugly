@@ -14,7 +14,7 @@ No More Ugly is a small, sharp skill for AI agents that build or modify product 
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
 
-Design skills advise well. Advice is not delivery: on the day this skill was born, the human went back behind the agent four times. Measured since, with the same model: a review without the skill finds nearly the same planted defects; with it, reports carry human retest steps in 18 of 18 runs against 0 of 18, and browser measures in 15 of 18 against 1 of 18, for about three times the time and four times the cost per run ([eval round 2](docs/evals/2026-12-21-claude-code-round-2/results.md)). Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
+Design skills advise well. Advice is not delivery: on the day this skill was born, the human went back behind the agent at least four times. Measured since, with the same model: a review without the skill finds nearly the same planted defects; with it, reports carry human retest steps in 18 of 18 runs against 0 of 18, and browser measures in 15 of 18 against 1 of 18, for about three times the time and four times the cost per run ([eval round 2](docs/evals/2026-12-21-claude-code-round-2/results.md)). Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
 
 By Mathieu Delahousse, creative director in Bordeaux.
 
@@ -93,7 +93,7 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 
 ## Proof in this repository
 
-What has been measured about the skill itself, defeats included. Runs are dated and published whole; where a grid scores them, it was committed before they ran.
+What has been measured about the skill itself, defeats included. Runs are dated and their final reports published verbatim; where a grid scores them, it was committed before they ran.
 
 1. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published. Round 1: won 3 briefs, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures: won 1, tie 5, lost 0. The adopted threshold, 6 of 6 won, is not met; the gaps are registered.
 2. [Load budget and replay](docs/load-budget.md) — words an agent loads, per verb and route: the rule index and per-ID card files of 2.3.0 load 41 % to 50 % less with no card read; a replay of the phase 1 review, sealed before the runs, kept the same quality.

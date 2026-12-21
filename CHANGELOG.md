@@ -34,6 +34,12 @@ changed; no rule added or retired; the report contract stays v2.
 - Register: new rows for the tagged release, focus hidden by fixed bars,
   INP, files that are not Markdown and community files, each a maintainer
   decision or action; the Evals row points at the round 3 proposal.
+- Fact-check of the phase 6, phase 7 and improvement pages by a separate
+  agent against the repository: 17 findings, all corrected. Among them,
+  W2 dates from 1.4.0, not 2.0.0; 1.4.0 added the LCP budget, it did not
+  set the budgets; nine FAQ answers lacked their "does not apply" line;
+  the NMU-002 inapplicable case sat inside the inset; the issue template
+  drafts now live in the governance page.
 
 ## 2.3.3 — 2026-12-21
 

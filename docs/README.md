@@ -35,6 +35,7 @@ the references it routes to.
 - [Governance](governance.md): rule lifecycle, proposals, false refusals,
   decision log.
 - [Known gaps](known-gaps.md): the register, open gaps, waivers, history.
-- [Release notes](releases/), one file per version.
+- [Release notes](releases/), one file per version from 1.2.0, plus
+  1.0.0.
 - [Repository showcase](repository-showcase.md): the settings only the
   maintainer can change, with exact values.

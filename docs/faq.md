@@ -2,7 +2,7 @@
 
 Short answers to the refusals people meet first. Each one gives the
 threshold as the [rule index](../references/rejection.md#card-index)
-holds it in 2.3.x, when the rule does not apply, and the rule's page,
+holds it in 2.4.0, when the rule does not apply, and the rule's page,
 where its source, reason and fictional cases live. Where an answer and the
 index differ, the index holds.
 
@@ -41,7 +41,8 @@ to a pointer-only surface.
 
 **The same button passes on desktop.** On a pointer-only surface the
 rule is [NMU-042](rules/NMU-042.md): at least 32 px for a primary control,
-24 px for a dense secondary one.
+24 px for a dense secondary one. On a touch surface, NMU-001 applies
+instead.
 
 **My 14 px input was refused.** On touch iOS, an editable input needs at
 least 16 px computed font, [NMU-004](rules/NMU-004.md); below it, the
@@ -57,11 +58,13 @@ written since 1.4.0. A token no visible text uses is debt, not a verdict.
 
 **My focus ring was refused.** It must be visible and reach at least 3:1
 against its surroundings, [NMU-037](rules/NMU-037.md), measured along the
-real Tab sequence.
+real Tab sequence. A screen with no keyboard-focusable control in scope is
+outside it.
 
 **Priority is shown by colour.** State, priority, error and progress may
 not rest on colour alone, [NMU-040](rules/NMU-040.md); text or an icon
-must carry the same meaning.
+must carry the same meaning. Colour that repeats a text or icon meaning
+passes.
 
 ## Motion
 
@@ -81,7 +84,8 @@ stops within that limit, or that the user started, is out of scope.
 
 **My success toast was refused.** Feedback starts at the gesture; an
 immediate success is allowed only for a reversible action with undo,
-otherwise pending then confirmed, [NMU-008](rules/NMU-008.md).
+otherwise pending then confirmed, [NMU-008](rules/NMU-008.md). A
+background sync with an honest status is outside it.
 
 **My progress bar was refused.** No 100% before the real end, no frozen
 indicator, no failure without an error, [NMU-011](rules/NMU-011.md).
@@ -93,11 +97,13 @@ reset is out of scope.
 
 **My error message was refused.** An error gives a repair path, keeps
 the data and says what to do next, [NMU-013](rules/NMU-013.md).
-"Something went wrong" alone fails.
+"Something went wrong" alone fails. A screen with no error surface is
+written under Not reviewed instead.
 
 **Double-clicking Save created two items.** Double submission is
 guarded, and a hidden button is never the only role guard,
-[NMU-038](rules/NMU-038.md).
+[NMU-038](rules/NMU-038.md). A read-only action that changes nothing is
+outside it.
 
 **My icon button was refused.** An icon-only control needs an accessible
 name, [NMU-044](rules/NMU-044.md); visible text that names it is enough.
@@ -106,11 +112,13 @@ name, [NMU-044](rules/NMU-044.md); visible text that names it is enough.
 
 **My dashboard figure was refused.** Totals are stated, numbers aligned,
 period and source shown, and nothing is truncated silently,
-[NMU-027](rules/NMU-027.md).
+[NMU-027](rules/NMU-027.md). A screen with no table and no figure is
+outside it.
 
 **My landing headline was refused.** No superlative, figure or claim
 without proof, no invisible primary action, no dark pattern,
-[NMU-028](rules/NMU-028.md).
+[NMU-028](rules/NMU-028.md). An internal product screen without a public
+claim is outside it.
 
 **My preview missed its budget.** On the deployed preview: Lighthouse
 performance ≥80, accessibility ≥90, CLS <0.1, LCP ≤2.5s,
@@ -118,6 +126,8 @@ performance ≥80, accessibility ≥90, CLS <0.1, LCP ≤2.5s,
 verified", not passed.
 
 **The agent says it cannot deliver.** A delivery claim needs a measured
-report, [NMU-015](rules/NMU-015.md). No numbers, no delivery.
+report, [NMU-015](rules/NMU-015.md). No numbers, no delivery. An
+audit-only answer, with findings and Not reviewed, claims no delivery and
+is outside it.
 
 Every other rule: the [rule pages](rules/README.md).

@@ -8,8 +8,9 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
 ## What it does
 
 - **Refuses product UI and UX that cannot prove itself.** 45 rules,
-  NMU-001 to NMU-045, each with a threshold, a severity and a source, in
-  the [rule index](../references/rejection.md#card-index); 17 of them are
+  NMU-001 to NMU-045, each with a threshold and a severity in the
+  [rule index](../references/rejection.md#card-index) and a source in its
+  card file; 17 of them are
   blockers. A finding needs the rule, proof that it applies on this
   surface, and one correction; otherwise it is a hypothesis.
 - **Four verbs**: review, refuse, mobile, prove, routed to at most three
@@ -30,9 +31,10 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
 - **It does not scan by itself.** There is no detector, linter, CLI or CI
   step. The agent measures, with the tools of the host project, and says
   what it did not measure.
-- **It is not a WCAG conformance audit.** Its rules cite the WCAG 2.2
-  criteria listed in [CREDITS.md](../CREDITS.md#public-standards-behind-some-thresholds)
-  and are sometimes stricter; a conformance claim needs every criterion
+- **It is not a WCAG conformance audit.** Its cards cite WCAG 2.2 criteria on
+  their source line, the main ones listed in
+  [CREDITS.md](../CREDITS.md#public-standards-behind-some-thresholds), and are
+  sometimes stricter; a conformance claim needs every criterion
   at the chosen level, checked on every page.
 - **It does not replace a person.** Every report ends with a human retest
   in gestures; usability with real users stays a separate study.
@@ -58,7 +60,8 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
 |---|---|---|---|
 | Automated accessibility rules run on every build | An accessibility engine such as axe-core, run in your test suite | A rule engine that tests rendered pages; No More Ugly runs no code | axe-core 4.14.1: MPL-2.0, npm registry, 2026-12-21 |
 | Lab scores for performance, accessibility and best practices | Lighthouse | Audits a page and scores it; NMU-041 uses its scores as budgets | lighthouse 13.9.1: Apache-2.0, npm registry, 2026-12-21 |
-| A distinctive direction for a new page, from nothing | Anthropic frontend-design, Taste Skill, Impeccable | Each aims at producing a design direction; No More Ugly leaves direction to the brand and to a lab of proposals | Apache 2.0, MIT, Apache 2.0, per CREDITS.md, 2026-12-18 |
+| A distinctive direction for a new page, from nothing | Anthropic frontend-design, Taste Skill | A distinctive direction, a page-generation kit, per CREDITS.md; No More Ugly leaves direction to the brand and to a lab of proposals | Apache 2.0, MIT, per CREDITS.md, 2026-12-18 |
+| A broad design command set with hooks | Impeccable | Twenty-four commands, hooks and a downloaded binary, per CREDITS.md | Apache 2.0, per CREDITS.md, 2026-12-18 |
 | Styles, palettes and font pairings to search | UI UX Pro Max | Ships a searchable style and palette catalogue with scripts | MIT, per CREDITS.md, 2026-12-18 |
 | Animation craft and taste | Emil Kowalski skills | Focused animation and interaction skills | MIT, per CREDITS.md, 2026-12-18 |
 | A broad rule list for web interface code | Vercel web-design-guidelines | Reviews UI code against the Web Interface Guidelines, bundled as a snapshot pinned to an upstream commit with its SHA-256; findings by file and line | MIT declared in its README, no licence file at the repository root, read 2026-12-21 |

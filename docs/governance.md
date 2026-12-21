@@ -17,8 +17,9 @@ questions with a recommendation, the implication and the options.
 
 ## Rule lifecycle
 
-Four states. A rule ID is never reused and never renumbered
-([rule index](../references/rejection.md) line 62).
+Four states. A rule ID is stable: a retired rule keeps its ID
+([rule index](../references/rejection.md) line 62), and IDs are never
+renumbered (1.4.0 changelog).
 
 | State | Where it lives | Can a report cite it as a finding? |
 |---|---|---|
@@ -27,7 +28,7 @@ Four states. A rule ID is never reused and never renumbered
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-21, in 2.3.x, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-21, in 2.4.0, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -38,7 +39,7 @@ None is deprecated or retired.
 | Threshold, severity or applicability changed | Minor, announced, motivated, a history row on the rule page | 2.1.0 changed NMU-011 applicability |
 | Active to deprecated | Minor, announced, with the reason and the replacement | None yet |
 | Deprecated to retired | Minor, at the earliest one released minor version after deprecation; this delay is proposed by this page, for the maintainer to confirm | None yet |
-| Card or page reworded, same meaning | Patch; a minor when it restructures what the agent loads or the rule pages | 2.0.1 wording pass, a patch; 2.3.0 card split, a minor |
+| Card or page reworded, same meaning | Patch; a minor when it restructures what the agent loads or the rule pages | 2.0.1, a patch: sentences where an ID had replaced a number reworded; 2.3.0 card split, a minor |
 | Report format changed | Major, with a written migration, see the [report specification](report-spec.md#compatibility-rule) | 2.0.0 |
 
 Every change of state ships in the same commit across the index line,
@@ -109,15 +110,16 @@ so old reports and links still resolve.
 ## Decision log
 
 Decisions read from the changelog and the register. Versions after 2.0.2
-exist on review branches, `reference/claude-phase-*`, and wait for the
+exist on review branches, `reference/claude-phase-*` and
+`reference/claude-improvements`, and wait for the
 maintainer's merge; until then they are proposals, recorded as such.
 
 | Date | Version | Decision | Motivation | Where |
 |---|---|---|---|---|
 | 2026-12-18 | 1.3.0 | Stable rule IDs NMU-001 to NMU-036 and severity mapping P0 to P3; triple proof; waivers with expiry | Findings could not be cited or checked line by line | [Changelog](../CHANGELOG.md) |
-| 2026-12-18 | 1.4.0 | NMU-008 narrowed to pending then confirmed for irreversible actions; NMU-037 to NMU-045 added; NMU-003 kept at 4.5:1 for large text, stricter than WCAG AA; budgets set | An audit of the skill by itself; the changelog says the maintainer took these decisions on the auditor's recommendations | [Release notes](releases/v1.4.0.md) |
+| 2026-12-18 | 1.4.0 | NMU-008 narrowed to pending then confirmed for irreversible actions; NMU-037 to NMU-045 added; NMU-003 kept at 4.5:1 for large text, stricter than WCAG AA; LCP budget added beside layout shift, Lighthouse measured as the median of three runs | An audit of the skill by itself; the changelog says the maintainer took these decisions on the auditor's recommendations | [Release notes](releases/v1.4.0.md) |
 | 2026-12-18 | 2.0.0 | Report format v2, nine fields, with a migration from 1.x; rule cards canonical | Reports not comparable line by line | [Release notes](releases/v2.0.0.md) |
-| 2026-12-18 | 2.0.0 | Waiver W1 retired after the maintainer's finger retest; waiver W2, proof breadth, opened to 2027-01-31 | Retest done; second domain still without a lived case | [Register](known-gaps.md#waivers-with-expiry) |
+| 2026-12-18 | 2.0.0 | Waiver W1 retired after the maintainer's finger retest; waiver W2, proof breadth, opened in 1.4.0, kept to 2027-01-31 | Retest done; second domain still without a lived case | [Register](known-gaps.md#waivers-with-expiry) |
 | 2026-12-21 | 2.1.0, proposed | NMU-011 no longer applies to a real end without a final 100% beat | The only with-skill false positive of the first eval round | [Release notes](releases/v2.1.0.md) |
 | 2026-12-21 | none | Eval success threshold adopted by the maintainer: 6 briefs of 6 won, no tie, no loss | Phase 2 proposal labelled "proposed"; reached 3 of 6, then not reached in round 2 | [Register](known-gaps.md), row Evals |
 | 2026-12-21 | 2.2.0, proposed | Source lines of NMU-013 and NMU-039 end with "NMU, assumed"; model name removed from two trial files at the maintainer's request | The source said less than the card; mission rule on model identifiers | [Release notes](releases/v2.2.0.md) |
@@ -136,3 +138,81 @@ and the round 3 proposal; focus hidden by fixed bars, WCAG 2.4.11; INP in
 NMU-041; files that are not Markdown; community files; the two choices of
 this page, below the lifecycle table and in the register row "Governance,
 choices to confirm".
+
+## Draft issue templates, waiting for validation
+
+The mission adds issue templates to `.github/ISSUE_TEMPLATE/` only once
+the maintainer validates them. Until then they are drafts, here, so they
+can be read and changed. Once validated, each block becomes its own file
+under the name given, and the register row "Governance, choices to
+confirm" closes.
+
+`.github/ISSUE_TEMPLATE/rule-proposal.md`
+
+````markdown
+---
+name: Rule proposal
+about: Propose a new rule or a threshold change, with proof
+title: "[Rule] "
+labels: ["rule-proposal"]
+---
+
+Read [docs/governance.md](https://github.com/MSamebain/no-more-ugly/blob/main/docs/governance.md#proposing-a-rule) first.
+Fictional or anonymised data only: no client name, no real account, no
+uncleaned capture.
+
+## The rule
+
+- Title:
+- Threshold:
+- Severity, P0 to P3:
+- Source, a standard with criterion and level, or "NMU, assumed" with its method:
+- Method of measure:
+
+## Evidence
+
+Before and after, same screen, same data, numbers on both sides.
+
+## Applies when / does not apply when
+
+## One correction
+
+## Test
+
+A test specification block, or a manual retest with its gesture.
+
+## Impact on false refusals
+
+Compliant elements of the sealed grids in docs/cases, docs/evals and
+docs/trials that this rule would refuse, listed. Zero, or the reason.
+
+## Exceptions
+
+Each with its reason and cap.
+````
+
+`.github/ISSUE_TEMPLATE/false-refusal.md`
+
+````markdown
+---
+name: False refusal
+about: The skill refused something the rule does not cover
+title: "[False refusal] NMU-0"
+labels: ["false-refusal"]
+---
+
+Read [docs/governance.md](https://github.com/MSamebain/no-more-ugly/blob/main/docs/governance.md#reporting-a-false-refusal) first.
+Fictional or anonymised data only.
+
+## The report line, as written
+
+## Rule ID and its card
+
+Quote "Applies when" and "Does not apply when" from references/cards/<ID>.md.
+
+## Why this surface is on the wrong side
+
+## Smallest fictional reproduction
+
+## Skill version or commit reviewed
+````

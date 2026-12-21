@@ -19,7 +19,7 @@ waiting for a maintainer decision under
 
 ## Terms
 
-- **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 in 2.3.x. The
+- **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 from 1.4.0 to 2.4.0. The
   [rule index](../references/rejection.md#card-index) gives each one its
   title, severity and threshold; its card file gives source, method,
   applicability and examples; its [page](rules/README.md) explains it.
@@ -70,8 +70,8 @@ The separator inside a Findings or Hypotheses line is a space, an em dash
 
 - **Holds:** the verb, then the references read.
 - **Allowed values:** verb `review`, `refuse`, `mobile` or `prove`, the four
-  verbs and no other. References: the names used in the route table of
-  SKILL.md (`rejection`, a surface such as `mobile`, `desktop`,
+  verbs and no other. References: the names used in the route table and the
+  Surface rules list of SKILL.md, lines 39 to 46 and 77 to 82 (`rejection`, a surface such as `mobile`, `desktop`,
   `forms-dashboards`, `landing-brand`, then `states`, `loading`,
   `animation`, `design-context`, `product-archetypes`, `delivery
   checklist`, `review checklist`), at most three. A fourth needs a stated
@@ -289,7 +289,7 @@ change if settled by a new rule rather than by an example.
 | O6 | Hypothesis segments | Five in SKILL.md line 96; four, without the settling test, in the hypothesis example of all 45 card files |
 | O7 | A version marker in the block | None; a reader cannot tell v2 from a later version by the block alone |
 | O8 | Where the reason for a fourth reference is written | SKILL.md line 48 asks for a stated reason, the Route line has no place for it |
-| O9 | Classification for surfaces outside A, B and C | Landing and AI output reviews; SKILL.md line 90 says "surface per screen" without a vocabulary |
+| O9 | Classification for surfaces outside A, B and C | Landing reviews in eval brief 6, both rounds, write "landing; A/B/C not applicable" in their own words ([round 2, brief 6](evals/2026-12-21-claude-code-round-2/runs/brief-6.md)); SKILL.md line 90 says "surface per screen" without a vocabulary |
 
 ## Pending additions
 
