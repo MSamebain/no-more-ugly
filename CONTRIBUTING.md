@@ -40,4 +40,6 @@ Nothing executes in this repository, so these are gestures the maintainer runs b
 
 Contributions arrive under MIT, with proof. The maintainer's refusal is motivated, that is the principle of the product.
 
+The rule lifecycle, what a proposal must prove, how to report a false refusal and the decision log: [docs/governance.md](docs/governance.md). The report format, field by field, and what changes it: [docs/report-spec.md](docs/report-spec.md).
+
 Maintainers: repository description, topics, release and social preview settings are recorded in [docs/repository-showcase.md](docs/repository-showcase.md).

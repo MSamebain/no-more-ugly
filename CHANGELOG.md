@@ -2,6 +2,28 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.3.2 — 2026-12-21
+
+Phase 6 of the reference mission, contract and governance, by Claude on
+branch `reference/claude-phase-6-contract-governance`. Patch:
+documentation only. No rule, threshold, card, reference, route or report
+field changed; SKILL.md changes only its version; the report contract
+stays v2.
+
+- [Report specification](docs/report-spec.md): report format v2 field by
+  field, allowed values, valid and invalid examples, line grammar,
+  conformance checks, compatibility rule (a change to what conforms is a
+  major version with a written migration), nine open points and three
+  pending additions, none decided.
+- [Governance](docs/governance.md): rule lifecycle with versions and
+  precedents, proposal procedure with impact on false refusals,
+  false-refusal reports, deprecation, decision log. Decisions after 2.0.2
+  are marked proposed until merged.
+- CONTRIBUTING.md links both pages. Register: report contract row
+  updated; new rows for examples outside the v2 grammar and governance
+  choices to confirm, among them two Markdown issue templates drafted and
+  not added, waiting for the maintainer.
+
 ## 2.3.1 — 2026-12-21
 
 Phase 5 of the reference mission, terrain cases, by Claude on branch
