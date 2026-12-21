@@ -2,6 +2,34 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.3.1 — 2026-12-21
+
+Phase 5 of the reference mission, terrain cases, by Claude on branch
+`reference/claude-phase-5-terrain-cases`. Patch: documentation and
+evidence only. No rule, threshold, card, reference, route or report field
+changed; SKILL.md changes only its version.
+
+- Terrain cases, [docs/cases](docs/cases/README.md): a coverage table for
+  the five terrains, mobile, desktop product, forms and dense dashboards,
+  landing and brand, AI output and conversation, each with a fictional
+  review against a grid sealed before it, and its lived case or its
+  absence.
+- Two new fictional cases, protocol, grids and measures sealed in
+  `03e50e6` before the runs, skill 2.3.0 at `1b16af4`, one blind Claude
+  Code run each. Desktop product: P0 2 of 3 strict, 3 with the token
+  line, P1 8 of 8, traps 5 of 5, one false positive strict from a grid
+  error, 0 corrected, five true verdicts outside the grid. AI output and
+  conversation: P0 5 of 5, P1 2 of 3, traps 4 of 4, 0 false positives.
+  Every control measured before sealing; probe code and the browser
+  specification's results published with each case.
+- Lived cases: none supplied; an empty
+  [lived case template](docs/cases/lived-case-template.md), STOP. Waiver W2
+  expires 2027-01-31.
+- Register: two new P2 rows, decisions needed: archetype risks not loaded
+  on review (the missed P1, a generated figure with no source); browser
+  specification samples the load event only. Proof breadth, report
+  contract, router discipline and card-file rows updated with the runs.
+
 ## 2.3.0 — 2026-12-21
 
 Phase 4 of the reference mission, a lighter load, by Claude on branch

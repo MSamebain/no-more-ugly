@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.3.0](https://img.shields.io/badge/version-2.3.0-black.svg)](CHANGELOG.md)
+[![Version 2.3.1](https://img.shields.io/badge/version-2.3.1-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -84,6 +84,7 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit.
 9. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre.
 10. [Budget de chargement et rejeu](docs/load-budget.md) — les mots que charge un agent, par verbe et par route : l'index des règles et les fiches par ID de la 2.3.0 chargent 41 % à 50 % de moins sans fiche lue ; un rejeu de la revue de la phase 1, scellé avant les exécutions, garde la même qualité (en anglais).
+11. [Cas par terrain](docs/cases/README.md) — chaque terrain, mobile, produit desktop, formulaires et dashboards denses, landing et marque, sortie d'IA conversationnelle, a une revue sur écran fictif contre une grille scellée avant elle, chaque contrôle mesuré ; desktop et IA conversationnelle ajoutés en 2.3.1, une exécution à l'aveugle chacun, rapports mot pour mot. Les cas vécus hors mobile attendent du matériau réel (en anglais).
 
 ![Chargement honnête et états : progression réelle à 72 pour cent avec retour au geste, état vide avec une sortie, état d'erreur avec un réessai](assets/loading-and-states.png)
 
@@ -120,7 +121,7 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.3.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.3.0](docs/releases/v2.3.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.3.1, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.3.1](docs/releases/v2.3.1.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus ces illustrations du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -180,4 +181,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 2.3.0.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 2.3.1.
