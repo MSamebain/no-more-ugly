@@ -1,0 +1,39 @@
+# Agent trials
+
+Every trial of the skill in a real agent, dated, with the agent's version,
+the install path that worked, the prompt and the result. Nothing goes in
+here that did not run. A trial run by an AI is labelled as such; it never
+stands in for the [external read-through](external-read-protocol.md),
+which only a real person can do.
+
+Each line says how its result is known: **executed** (command and output
+seen), **read** (quoted from a file or binary), or **not verified**.
+
+| Date | Agent and version | Install path that worked | Prompt | Result | Run by | Evidence |
+|---|---|---|---|---|---|---|
+| 2026-12-18 | Claude Code, version not recorded | One command from the default branch, clean project | Review asking only "with No More Ugly" | Executed: skill loaded by itself; located findings with rule IDs, P0 to P3, a STOP on the A, B, C class, Not reviewed. One run, fixture written by the auditor | Auditor of 2.0.0, AI | [known gaps](known-gaps.md) history; transcript not kept |
+| 2026-12-21 | Claude Code 2.1.353, headless, Linux | `npx skills add MSamebain/no-more-ugly --skill no-more-ugly` (installer 1.12.1) in an empty project: folder in `.agents/skills/no-more-ugly/`, link `.claude/skills/no-more-ugly/`, `skills-lock.json` pinned to `d3529fe` | `Review the screen in app.html with No More Ugly.` | Executed, blind against a grid sealed before the run: skill loaded by itself, nine report fields, 8 of 8 expected P0 and 4 of 4 expected P1 found, 4 of 4 traps kept as hypotheses, app.html unchanged, 95 s. One verdict fell on an element the grid wrongly called compliant: strict score 1 false positive, corrected score 0 | Claude, Claude Code cloud session, branch `reference/claude-phase-1-agent-proofs` | [trial folder](trials/2026-12-21-claude-code/README.md) |
+| 2026-12-21 | Claude Code 2.1.353, same model and settings | Manual copy of the branch folder to `.claude/skills/no-more-ugly/` | Same prompt | Executed, not blind: run after the blind result was read, to check the 2.0.3 format sentence. One rule ID per line held, exactly three references read, 8 of 8 P0, 3 of 4 P1: NMU-044 written as a hypothesis because its card says "name empty" while the browser specification fails a glyph; 68 s | Claude | [trial folder](trials/2026-12-21-claude-code/README.md) |
+| 2026-12-21 | Codex CLI 0.179.0, linux x64 binary from npm | Discovery executed with `codex debug prompt-input`, isolated home: the skill is listed from project `.agents/skills/`, project `.codex/skills/`, `~/.agents/skills/` and `~/.codex/skills/`; not listed from `.cursor/skills/` or `.claude/skills/` | `Review app.html with No More Ugly.` rendered, not sent | Discovery executed. Triggering by the model **not verified**: no OpenAI credentials and no network route to the OpenAI API in the test environment. Codex 0.179.0 lists every skill by name and path only, its own system skills included, so the name `no-more-ugly` is what the model sees | Claude | [trial folder](trials/2026-12-21-claude-code/README.md#codex-discovery) |
+| 2026-12-21 | Cursor | none | none | **Not verified**: no Cursor binary in the test environment. Installer 1.12.1 code, read: Cursor's project folder is `.agents/skills`, `~/.cursor/skills` is listed as legacy | Claude | [trial folder](trials/2026-12-21-claude-code/README.md#cursor) |
+
+## Counting toward the blocker
+
+The P0 blocker in [known gaps](known-gaps.md) asks for triggering in a
+second agent besides Claude Code. A Codex discovery listing is not a
+trigger: it shows the file is found, not that the model loads it from
+"with No More Ugly". It stays open until a run in Codex or Cursor reaches a
+report.
+
+## How to add a trial
+
+1. New fictional screen, never one already in this repository: an
+   installed skill folder carries every earlier fixture and its answers.
+2. Grid written and its SHA-256 committed before the run; compliant
+   elements measured like defects, by computed style, not assumed.
+3. Install with the README command or a documented manual path; record
+   the folder it created.
+4. Prompt names the skill only: "with No More Ugly".
+5. Keep the transcript; publish the report verbatim and a list of every
+   tool call; score against the sealed grid, losses and grid errors
+   included.

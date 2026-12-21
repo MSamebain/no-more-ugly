@@ -14,7 +14,9 @@ light and dark:
   text included, colour alpha and effective `opacity` of the element and
   its ancestors composited on the effective background: at least 4.5:1
   (NMU-003);
-- computed font of touch fields: at least 16 px (NMU-004);
+- computed font of touch fields that take typed text, `select` and
+  `textarea` included, checkboxes, radios, ranges, colour and file pickers
+  and input buttons excluded: at least 16 px (NMU-004);
 - duration plus delay of every transition and animation cycle on the page,
   not only controls: at most 300 ms (NMU-007), except selectors listed in
   `WAIVED_MOTION`, each tied to a waiver ID and cap from the gap register;
@@ -153,6 +155,9 @@ for (const vp of VIEWPORTS) {
               iconOnly: el.matches('a,button,[role="button"],[role="checkbox"],[role="switch"],[role="radio"],[role="tab"],[role="menuitem"],[role="option"],[role="link"]')
                 && !/[\p{L}\p{N}]/u.test(el.innerText || ''),
               primary: el.matches('button,[role="button"],input[type=submit]'),
+              // NMU-004 covers fields that take typed text, not checkboxes,
+              // radios, ranges, colour or file pickers, or input buttons.
+              textEntry: el.matches('select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image])'),
             };
           }),
           texts: [
@@ -168,7 +173,7 @@ for (const vp of VIEWPORTS) {
         const min = vp.hasTouch ? 44 : (c.primary ? 32 : 24);
         const id = vp.hasTouch ? 'NMU-001' : 'NMU-042';
         expect.soft(Math.min(c.w, c.h), `${id} target ${c.label}`).toBeGreaterThanOrEqual(min);
-        if (vp.hasTouch && ['INPUT', 'SELECT', 'TEXTAREA'].includes(c.tag)) {
+        if (vp.hasTouch && c.textEntry) {
           expect.soft(c.fontSize, `NMU-004 input font ${c.label}`).toBeGreaterThanOrEqual(16);
         }
         if (c.iconOnly) expect.soft(c.named, `NMU-044 accessible name with a letter or digit ${c.label}`).toBe(true);
@@ -295,7 +300,7 @@ accepted a glyph as a name. On the review example app it reported only
 `viewport-fit`; with that fixed, only the burger target on touch. Both
 limits are fixed above.
 
-**Run 3, 2026-12-18, 2.0.2 specification (above):** Node v24.22.1,
+**Run 3, 2026-12-18, 2.0.2 specification:** Node v24.22.1,
 Playwright 1.66.1, Chromium, fixtures from
 [fixtures/README.md](fixtures/README.md), copied into a host project
 outside this repository.
@@ -316,3 +321,17 @@ outside this repository.
 | NMU-042 variant | Fail, NMU-042 at 31 px pointer, and NMU-001 on touch |
 | NMU-044 variant | Fail, NMU-044, name empty |
 | NMU-045 variant | Fail, NMU-045, infinite 200 ms cycle, autonomous over 5 s |
+
+**Run 4, 2026-12-21, 2.0.3 specification (above):** Node v22.23.5,
+Playwright 1.63.0, Chromium 158.0.8127.88, fixtures from
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository. Change since run 3: NMU-004 measures only fields
+that take typed text, as its card says; 2.0.2 also failed checkboxes.
+
+| Fixture | Result, 2.0.3 specification |
+|---|---|
+| Compliant | Pass, 4 of 4 contexts |
+| NMU-004 checkbox, must pass | Pass, 4 of 4 contexts |
+| NMU-001, NMU-003 with opacity and placeholder, NMU-004, NMU-007, NMU-023, NMU-037 three variants, NMU-042, NMU-044, NMU-045 | Each fails on its ID, values identical to run 3 where run 3 recorded one |
+| Review example app | Fail, same rule and element pairs as run 2 |
+| Agent trial app, [2026-12-21](../docs/trials/2026-12-21-claude-code/README.md) | Fail on NMU-001, NMU-003, NMU-004 on the quantity field only, NMU-007, NMU-023, NMU-044; the 2.0.2 specification also failed NMU-004 on its two checkboxes |

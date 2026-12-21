@@ -2,6 +2,41 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.0.3 — 2026-12-21
+
+Phase 1 of the reference mission, agent proofs, by Claude on
+branch `reference/claude-phase-1-agent-proofs`. No threshold changed, no
+rule added, no report field added: patch. One SKILL.md sentence makes the
+existing one-ID finding line explicit.
+
+- Agent trials: new register [docs/agent-trials.md](docs/agent-trials.md).
+  Claude Code 2.1.353 installed with the README command, prompt naming
+  only "with No More Ugly", blind against a grid sealed and committed
+  before the run: skill loaded by itself, 8 of 8 expected P0, 4 of 4
+  expected P1, 4 of 4 traps kept, one verdict on an element the grid
+  wrongly called compliant, published strict and corrected. Codex 0.179.0:
+  discovery of four install folders executed, model triggering not run.
+  Cursor not available. Files in
+  [docs/trials/2026-12-21-claude-code](docs/trials/2026-12-21-claude-code/README.md).
+- SKILL.md: one rule ID per finding line, two rules on one element take
+  two lines; a remark no card covers is not a finding. Both slips were in
+  the blind run; the rerun, not blind, kept the line format.
+- Install: both READMEs say what the one command creates
+  (`.agents/skills/no-more-ugly/`, a link per detected agent,
+  `skills-lock.json` with the commit) and add the `.agents/skills` paths
+  for Codex and Cursor; troubleshooting entry for an agent that reads
+  another folder.
+- Browser specification: NMU-004 measures only fields that take typed
+  text, as its card says; a must-pass checkbox fixture added; run 4
+  recorded.
+- External read-through: one-page protocol for the maintainer,
+  [docs/external-read-protocol.md](docs/external-read-protocol.md). No
+  reader simulated.
+- Register: Codex and Cursor state, NMU-044 card and browser test
+  disagreement, router discipline watch, report contract evidence, a P3
+  stale comment in the motion specification. Decisions stay with the
+  maintainer.
+
 ## 2.0.2 — 2026-12-18
 
 Audit patch from four independent audits of 2.0.1 compiled together. No

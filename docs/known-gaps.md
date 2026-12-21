@@ -8,8 +8,8 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| Skill triggering in two agents | Claude Code verified 2026-12-18: documented command run from the default branch in a clean project, then a headless review asking only "with No More Ugly" loaded the skill by itself and returned located findings with rule IDs, P0 to P3, a STOP on the A, B, C class and Not reviewed. One run, fictional fixture written by the auditor. Codex not available in the test environment | P0 blocker | Trigger one review in a second agent, Codex or Cursor; record agent, version, prompt and result | Open: one agent of two verified |
-| External read-through | No outside reader has installed and run a review unaided | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open |
+| Skill triggering in two agents | Claude Code verified twice. 2026-12-18: one headless run, version not recorded. 2026-12-21, by Claude on branch `reference/claude-phase-1-agent-proofs`: Claude Code 2.1.353, README command, prompt "Review the screen in app.html with No More Ugly.", skill loaded by itself, blind against a sealed grid, 8 of 8 P0 and 4 of 4 P1. Codex 0.179.0: the skill is listed from four install folders by `codex debug prompt-input`, model triggering not run, no OpenAI credentials or API route in the test environment. Cursor: no binary. All in [agent trials](agent-trials.md) | P0 blocker | Trigger one review in a second agent, Codex or Cursor, on a machine that has it; record agent, version, prompt and result in agent trials | Open: one agent of two verified; Codex discovery verified, Codex trigger not |
+| External read-through | No outside reader has installed and run a review unaided | P0 blocker | The maintainer runs the one-page [external read-through protocol](external-read-protocol.md) with one real person; stalls enter this register | Open, maintainer action; protocol written 2026-12-21 |
 
 ## Majors and minors, registered and bounded
 
@@ -19,9 +19,12 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | Hero visual | Lowest text contrast 7.05:1, measured from its colours. Rendered headless at 400 × 210: title and promise legible, panel labels not, as expected at that size. GitHub social preview needs a PNG, JPG or GIF, not this SVG | P1 major | Export a 1280 × 640 PNG for the social preview, see [repository-showcase.md](repository-showcase.md); check it once in a real link card | Bounded, partly verified |
 | GitHub repository settings | Description in place with UI and UX, checked 2026-12-18. Topics empty, no social preview | P2 minor | Maintainer gestures with exact values in [repository-showcase.md](repository-showcase.md): topics, social preview PNG | Open, maintainer action |
 | Evals | Six briefs written, no run scored against baseline | P2 minor | Run one brief without and with the skill, same model and state, publish both scores, losses included | Open |
-| Report contract additions | Operating rules name verdict words PASS, REVISE, ESCALATE and lab/field method labels; the fixed v2 report has no verdict field, no lab/field marker and no named human retester. Adding any of them changes the report contract | P2 minor | Maintainer decision, then version the contract and document SemVer for report changes in CONTRIBUTING.md | Open, decision needed |
+| Report contract additions | Operating rules name verdict words PASS, REVISE, ESCALATE and lab/field method labels; the fixed v2 report has no verdict field, no lab/field marker and no named human retester. Adding any of them changes the report contract. Seen 2026-12-21 in both Claude Code runs: a "What passes" block added between fields, and REVISE written in prose outside the fields | P2 minor | Maintainer decision, then version the contract and document SemVer for report changes in CONTRIBUTING.md | Open, decision needed |
 | NMU-001 exceptions | Card cites WCAG 2.5.5 without its equivalent, inline, user-agent and essential exceptions; the browser specification already refuses inline links under threshold and says fix or waive | P2 minor | Maintainer decision: keep stricter applicability, or write bounded exceptions into the card as a behaviour change | Open, decision needed |
-| Applicability rule, over-downgrade risk | In the 1.4.1 rerun, code never called from the reviewed screen (a validation handler with NMU-008, NMU-014 and NMU-038 failures) was reported as debt, not blockers. Correct for that fictional fixture, where nothing calls it; risky on a partial code excerpt. One run | P2 minor | Watch in evals and the second-agent test; if a wired handler is downgraded, the rule requires searching callers before any downgrade | Open, watch |
+| Applicability rule, over-downgrade risk | In the 1.4.1 rerun, code never called from the reviewed screen (a validation handler with NMU-008, NMU-014 and NMU-038 failures) was reported as debt, not blockers. Correct for that fictional fixture, where nothing calls it; risky on a partial code excerpt. 2026-12-21, two Claude Code runs: wired delete and save handlers were judged as P0 verdicts, not downgraded | P2 minor | Watch in evals and the second-agent test; if a wired handler is downgraded, the rule requires searching callers before any downgrade | Open, watch |
+| NMU-044 card and browser test disagree | Card applies when the icon-only name is "empty"; [tests/browser.md](../tests/browser.md) fails any name without a letter or digit, so a glyph alone fails. 2026-12-21: the blind run wrote "⋯" buttons as a P1 verdict, the rerun as a hypothesis citing the card | P2 minor | Maintainer decision: write "no letter or digit" into the card applicability, a behaviour change announced in a minor version, or relax the test to the card | Open, decision needed |
+| Router discipline | 2026-12-21 blind run: route stated as three references, but the review checklist and two test specifications were also read, cut at 400 lines. The rerun read exactly three | P2 minor | Watch; the loading restructure of phase 4 states what counts against the three | Open, watch |
+| tests/motion.md:53 | A comment cites SKILL.md for the 120 to 220 ms daily range; that range lives in references/animation.md since 2.0.0 | P3 polish | Point the comment at references/animation.md when the motion specification is next touched | Open |
 
 ## Waivers, with expiry
 
@@ -30,6 +33,14 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | No worked prove claim for those surfaces; announcement states the limit | Second-domain prove case in v2 format, or expiry review renewing with a new reason | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 2.0.3
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Browser specification fired NMU-004 on checkboxes and other inputs that take no typed text, against the card's "editable input" | 2.0.3 tests/browser.md, new must-pass fixture | Run 2026-12-21, Node v22.23.5, Playwright 1.63.0, Chromium 158.0.8127.88: compliant and checkbox fixtures pass 4 of 4 contexts, every failing variant still fails on its ID |
+| READMEs did not say where the one command installs, and listed no `.agents/skills` path for Codex or Cursor | 2.0.3 install section, both READMEs | Install run 2026-12-21 with installer 1.12.1; Codex 0.179.0 lists the skill from four folders, see [agent trials](agent-trials.md) |
+| Agent report put two rule IDs on one line and a remark with no rule ID among findings | 2.0.3 SKILL.md: one rule ID per line, no finding without a card | Rerun 2026-12-21, same prompt and fixture, not blind: one ID per line, no remark without ID |
 
 ## History, fixed in 2.0.2
 

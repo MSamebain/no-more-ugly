@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.2](https://img.shields.io/badge/version-2.0.2-black.svg)](CHANGELOG.md)
+[![Version 2.0.3](https://img.shields.io/badge/version-2.0.3-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -104,21 +104,23 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 
 L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.md) consigne les preuves d'installation et de déclenchement, les bloquants ouverts et les waivers ; ce README ne recopie pas cet état. L'installeur est un outil tiers avec ses propres règles ; ce dépôt n'envoie rien.
 
+- **Ce que crée la commande unique, dans un projet :** le dossier entier dans `.agents/skills/no-more-ugly/`, un lien vers lui pour chaque agent que l'installeur détecte (pour Claude Code, `.claude/skills/no-more-ugly/`), et `skills-lock.json` avec le commit installé. Agents vérifiés, avec versions et dates : [docs/agent-trials.md](docs/agent-trials.md).
 - **Copie manuelle, le dossier entier voyage, jamais SKILL.md seul** (ses liens pointent vers `references/`, `checklists/` et `examples/` à côté) :
   - Claude Code : `~/.claude/skills/no-more-ugly/` pour tous les projets, ou `.claude/skills/no-more-ugly/` dans un projet.
-  - Codex : `~/.codex/skills/no-more-ugly/`, ou `.codex/skills/no-more-ugly/` dans un projet.
-  - Cursor : `.cursor/skills/no-more-ugly/` dans le projet, ou une règle projet pointant sur le `SKILL.md` du dossier copié.
+  - Codex : `~/.agents/skills/no-more-ugly/` ou `~/.codex/skills/no-more-ugly/` pour tous les projets ; `.agents/skills/no-more-ugly/` ou `.codex/skills/no-more-ugly/` dans un projet.
+  - Cursor : `.agents/skills/no-more-ugly/` ou `.cursor/skills/no-more-ugly/` dans le projet, ou une règle projet pointant sur le `SKILL.md` du dossier copié.
   - Copilot, Gemini et équivalents : copier le dossier dans le répertoire skills ou instructions de l'agent ; si un seul fichier d'instructions est lu, le pointer sur le `SKILL.md` copié en gardant le dossier à côté pour que les références se résolvent.
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.0.2, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.2](docs/releases/v2.0.2.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.0.3, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.3](docs/releases/v2.0.3.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
 ### Dépannage d'installation
 
 - **L'agent ne déclenche pas le skill.** Nommez-le, « avec No More Ugly », et pointez une fois sur le `SKILL.md` copié. Vérifiez que le dossier s'appelle exactement `no-more-ugly` et que le `name` du frontmatter correspond.
+- **Installé, mais l'agent ne liste pas le skill.** La commande unique a mis le dossier dans `.agents/skills/` et votre agent lit un autre dossier : copiez ou liez le dossier entier vers le chemin de cet agent ci-dessus. Dans Codex, le skill peut aussi être nommé `$no-more-ugly`.
 - **Les liens de références ne se résolvent pas.** SKILL.md a été copié seul. Copiez le dossier entier ; références, checklists et exemples voyagent à côté.
 - **La commande unique dit « No valid skills found ».** Le frontmatter ne se lit pas : vérifiez que la ligne `description` de `SKILL.md` est entre guillemets. Sinon, revenez à la copie manuelle ci-dessus et rapportez l'erreur exacte en issue.
 - **L'agent charge tout et dilue les seuils.** Il a ignoré le routeur : redites « route d'abord, trois références maximum, énonce la route ».
@@ -168,4 +170,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.2.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.3.

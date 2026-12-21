@@ -34,6 +34,7 @@ input::placeholder{color:inherit;opacity:1}
 - NMU-003, opacity: compliant block plus `<p style="opacity:.3;color:#111111">Fictional muted text</p>`; the colour alone passes, the rendered opacity does not.
 - NMU-003, placeholder: compliant block with `input::placeholder{color:#777777;opacity:1}` on white.
 - NMU-004: compliant block with `input{font-size:15px}`.
+- NMU-004, must still pass: compliant block plus `<input type="checkbox" aria-label="Fictional reminder" style="width:48px;height:48px">`; a checkbox takes no typed text, so its small computed font never fails NMU-004.
 - NMU-007: compliant block with `transition:opacity 301ms ease-out`.
 - NMU-023: compliant block with viewport meta without `viewport-fit=cover`.
 - NMU-037, outline removed: compliant block with `*:focus{outline:none}`.

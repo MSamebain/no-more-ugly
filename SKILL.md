@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.0.3"
   author: Mathieu Delahousse
 ---
 
@@ -99,7 +99,7 @@ Not reviewed: <domain: reason; every omitted domain>
 Human retest: <precise gestures, screens, hand, expected result>
 ```
 
-Findings ranked P0 first, capped, one smallest useful correction. Waived severity stays visible. Baseline fields identical before and after so successive reports compare line by line.
+Findings ranked P0 first, capped, one smallest useful correction. One rule ID per line: an element failing two rules takes two lines. A remark no card covers is not a finding; leave it out. Waived severity stays visible. Baseline fields identical before and after so successive reports compare line by line.
 
 ## Learn from corrections
 

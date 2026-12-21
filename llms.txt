@@ -2,7 +2,7 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-Pure Markdown skill, version 2.0.2. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+Pure Markdown skill, version 2.0.3. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
 
 Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis, a suspicion never raises severity; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures within 300 ms (NMU-007), feedback at the gesture and never an early success, loading honest; no measured report, no delivery, Not reviewed written.
 
@@ -30,9 +30,11 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 - [Delivery checklist](checklists/delivery.md) · [Review checklist](checklists/review.md)
 - [Prompts to try](examples/prompts.md) · [Mobile classification](examples/mobile-classification.md) · [Gap register](examples/gap-register.md)
 - [Copyable test specifications](tests/README.md) · [Evals against baseline](tests/evals.md)
+- [Agent trials](docs/agent-trials.md): every agent run, dated, with version, install path, prompt and result.
+- [External read-through protocol](docs/external-read-protocol.md): one page the maintainer runs with a real outside reader.
 - [Known gaps before sharing](docs/known-gaps.md): open blockers, nothing claimed that did not happen.
 - [Credits](CREDITS.md): inspirations, licences, ideas retained and not retained, verification dates.
 
 ## Limits
 Not a component library, style generator, detector, hook or CLI. Not a brand-identity generator. Proof breadth today: one product, one day, stated plainly; desktop, forms, dashboards and landing references ship without a worked prove case yet. Install and triggering state: see docs/known-gaps.md, the single source; not recopied here.
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.2.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.3.
