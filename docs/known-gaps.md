@@ -35,7 +35,7 @@ An expired waiver equals failure: at expiry it is renewed with a new reason or t
 
 | Gap | Fixed by | Proof |
 |---|---|---|
-| The one-command install is interactive and, in a non-interactive shell, exited 0 having installed nothing; neither README said so | 2.0.3 troubleshooting in both READMEs: answer the installer prompts, check the folder landed, manual copy is the headless path | Codex trial 2026-12-21, empty project, stdin closed: installer stopped at "Installation scope", exit 0 in 4 s, project tree empty; record in [agent-trials.md](agent-trials.md) |
+| The one-command install is interactive and, in a non-interactive shell, exited 0 having installed nothing; neither README said so | 2.0.3 troubleshooting in both READMEs: answer the installer prompts, check the folder landed, manual copy is the headless path | Codex trial 2026-12-21, empty project, stdin closed: installer stopped at "Installation scope", exit 0 in 4 s, project tree empty; record in [agent-trials.md](agent-trials.md), trial operator Rocket |
 | Agent trial evidence scattered in this register only | 2.0.3 [agent-trials.md](agent-trials.md) and [external-read-protocol.md](external-read-protocol.md) | Dated table: Claude Code verified 2026-12-18, Codex attempted 2026-12-21 and not verified (401, no authentication), Cursor not verified |
 
 ## History, fixed in 2.0.2

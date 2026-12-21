@@ -14,6 +14,10 @@ evidence behind them.
 
 ## Codex trial, 2026-12-21, in detail
 
+Trial operator: Rocket, the maintainer's agent, on branch
+`reference/phase-1-agent-proofs`. Independent trial: no other agent's
+branch or report on this mission was read.
+
 Environment: clean project folder outside this repository, one fictional
 screen (`index.html`, fictional data only), Node v24.22.1. A sealed grid was
 written and hashed before the trial (SHA-256
