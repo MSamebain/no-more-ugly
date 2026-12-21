@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.2](https://img.shields.io/badge/version-2.0.2-black.svg)](CHANGELOG.md)
+[![Version 2.0.3](https://img.shields.io/badge/version-2.0.3-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
@@ -102,7 +102,7 @@ Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zé
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.md) consigne les preuves d'installation et de déclenchement, les bloquants ouverts et les waivers ; ce README ne recopie pas cet état. L'installeur est un outil tiers avec ses propres règles ; ce dépôt n'envoie rien.
+L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.md) consigne les preuves d'installation et de déclenchement, les bloquants ouverts et les waivers, avec les essais datés dans [docs/agent-trials.md](docs/agent-trials.md) ; ce README ne recopie pas cet état. L'installeur est un outil tiers avec ses propres règles ; ce dépôt n'envoie rien.
 
 - **Copie manuelle, le dossier entier voyage, jamais SKILL.md seul** (ses liens pointent vers `references/`, `checklists/` et `examples/` à côté) :
   - Claude Code : `~/.claude/skills/no-more-ugly/` pour tous les projets, ou `.claude/skills/no-more-ugly/` dans un projet.
@@ -112,12 +112,13 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.0.2, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.2](docs/releases/v2.0.2.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.0.3, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.3](docs/releases/v2.0.3.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
 ### Dépannage d'installation
 
+- **La commande unique se termine proprement et n'installe rien.** Elle est interactive : elle demande le périmètre d'installation et, dans un shell non interactif, elle peut s'arrêter à cette question, sortir en 0 et ne rien installer (observé le 2026-12-21, voir [docs/agent-trials.md](docs/agent-trials.md)). Répondez à ses questions dans un terminal, vérifiez que le dossier `no-more-ugly` est bien arrivé, ou utilisez la copie manuelle ci-dessus, qui est le chemin sans interface.
 - **L'agent ne déclenche pas le skill.** Nommez-le, « avec No More Ugly », et pointez une fois sur le `SKILL.md` copié. Vérifiez que le dossier s'appelle exactement `no-more-ugly` et que le `name` du frontmatter correspond.
 - **Les liens de références ne se résolvent pas.** SKILL.md a été copié seul. Copiez le dossier entier ; références, checklists et exemples voyagent à côté.
 - **La commande unique dit « No valid skills found ».** Le frontmatter ne se lit pas : vérifiez que la ligne `description` de `SKILL.md` est entre guillemets. Sinon, revenez à la copie manuelle ci-dessus et rapportez l'erreur exacte en issue.
@@ -168,4 +169,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.2.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.0.3.

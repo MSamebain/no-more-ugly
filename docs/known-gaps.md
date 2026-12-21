@@ -8,8 +8,8 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 
 | Where | Gap, measured | Severity | Chosen fix | State |
 |---|---|---|---|---|
-| Skill triggering in two agents | Claude Code verified 2026-12-18: documented command run from the default branch in a clean project, then a headless review asking only "with No More Ugly" loaded the skill by itself and returned located findings with rule IDs, P0 to P3, a STOP on the A, B, C class and Not reviewed. One run, fictional fixture written by the auditor. Codex not available in the test environment | P0 blocker | Trigger one review in a second agent, Codex or Cursor; record agent, version, prompt and result | Open: one agent of two verified |
-| External read-through | No outside reader has installed and run a review unaided | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open |
+| Skill triggering in two agents | Claude Code verified 2026-12-18: documented command run from the default branch in a clean project, then a headless review asking only "with No More Ugly" loaded the skill by itself and returned located findings with rule IDs, P0 to P3, a STOP on the A, B, C class and Not reviewed. One run, fictional fixture written by the auditor. Codex attempted 2026-12-21 (codex-cli 0.164.0-alpha.9, skill 2.0.2 at `d3529fe`, sealed grid, prompt naming only the skill): no review produced, authentication absent, 401; triggering not verified. Cursor not verified. Full record: [agent-trials.md](agent-trials.md) | P0 blocker | Trigger one review in a second agent, Codex with the maintainer's authentication or Cursor; record agent, version, prompt and result in agent-trials.md | Open: one agent verified, second attempted and not verified |
+| External read-through | No outside reader has installed and run a review unaided. Protocol ready for the maintainer to hand to a real person: [external-read-protocol.md](external-read-protocol.md) | P0 blocker | One external reader installs, runs the review prompt on a screen, reports where they stalled; gaps enter this register | Open: protocol written, reader still needed |
 
 ## Majors and minors, registered and bounded
 
@@ -30,6 +30,13 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | No worked prove claim for those surfaces; announcement states the limit | Second-domain prove case in v2 format, or expiry review renewing with a new reason | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 2.0.3
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| The one-command install is interactive and, in a non-interactive shell, exited 0 having installed nothing; neither README said so | 2.0.3 troubleshooting in both READMEs: answer the installer prompts, check the folder landed, manual copy is the headless path | Codex trial 2026-12-21, empty project, stdin closed: installer stopped at "Installation scope", exit 0 in 4 s, project tree empty; record in [agent-trials.md](agent-trials.md) |
+| Agent trial evidence scattered in this register only | 2.0.3 [agent-trials.md](agent-trials.md) and [external-read-protocol.md](external-read-protocol.md) | Dated table: Claude Code verified 2026-12-18, Codex attempted 2026-12-21 and not verified (401, no authentication), Cursor not verified |
 
 ## History, fixed in 2.0.2
 

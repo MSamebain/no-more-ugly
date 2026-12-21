@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.0.3"
   author: Mathieu Delahousse
 ---
 

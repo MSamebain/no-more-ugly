@@ -2,6 +2,25 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.0.3 — 2026-12-21
+
+Agent-proof patch. No threshold changed, no rule added, report format
+unchanged. The trial below ran against the installed 2.0.2 at commit
+`d3529fe`; this version records it.
+
+- Codex trial, 2026-12-21, codex-cli 0.164.0-alpha.9, clean project,
+  sealed grid, prompt naming only the skill: no review produced,
+  authentication absent (401). Triggering in a second agent stays an open
+  P0; Cursor not verified. Dated record, failures included, in
+  docs/agent-trials.md.
+- Install correction proven by that trial: the one command is interactive
+  and, stdin closed, stopped at the "Installation scope" prompt, exited 0
+  and installed nothing. Both READMEs' troubleshooting now says so and
+  names the manual copy as the headless path.
+- External read protocol written for the maintainer to hand to one real
+  outside reader, unaided: docs/external-read-protocol.md. The external
+  read-through blocker stays open until that reader runs it.
+
 ## 2.0.2 — 2026-12-18
 
 Audit patch from four independent audits of 2.0.1 compiled together. No

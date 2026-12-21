@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.2](https://img.shields.io/badge/version-2.0.2-black.svg)](CHANGELOG.md)
+[![Version 2.0.3](https://img.shields.io/badge/version-2.0.3-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -102,7 +102,7 @@ The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) records install and triggering proof, open blockers and waivers; this README does not recopy that state. The installer is a third-party tool with its own policies; this repository sends nothing.
+Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) records install and triggering proof, open blockers and waivers, with dated attempts in [docs/agent-trials.md](docs/agent-trials.md); this README does not recopy that state. The installer is a third-party tool with its own policies; this repository sends nothing.
 
 - **Manual copy, the whole folder travels, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
   - Claude Code: `~/.claude/skills/no-more-ugly/` for every project, or `.claude/skills/no-more-ugly/` inside one project.
@@ -112,12 +112,13 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.0.2, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.2 release notes](docs/releases/v2.0.2.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 2.0.3, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.3 release notes](docs/releases/v2.0.3.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
 ### Installation troubleshooting
 
+- **The one command exits cleanly and installs nothing.** It is interactive: it asks for the installation scope, and in a non-interactive shell it can stop at that prompt, exit 0 and install nothing (observed 2026-12-21, see [docs/agent-trials.md](docs/agent-trials.md)). Answer its prompts in a terminal, check that the `no-more-ugly` folder actually landed, or use the manual copy above, which is the headless path.
 - **The agent does not trigger the skill.** Name it: "with No More Ugly", and point at the copied `SKILL.md` once. Check the folder name is exactly `no-more-ugly` and the frontmatter `name` matches.
 - **Reference links do not resolve.** SKILL.md was copied alone. Copy the whole folder; references, checklists and examples travel beside it.
 - **The one command says "No valid skills found".** The frontmatter does not parse: check that the `description` line of `SKILL.md` is quoted. Otherwise fall back to the manual copy above and report the exact error in an issue.
@@ -168,4 +169,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.2.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.3.
