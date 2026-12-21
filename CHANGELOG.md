@@ -2,6 +2,25 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.1.0 — 2026-12-21
+
+Second round of phase 2, by Claude on branch
+`reference/claude-phase-2-evals`. Minor: one rule's applicability changes,
+announced here.
+
+- NMU-011, behaviour change: the card no longer applies to a real end
+  where the indicator leaves without a final 100% beat. Motivation: in
+  the 2.0.4 eval run, the only false positive with the skill came from
+  this ambiguity; the card's "Applies when" never listed the missing beat,
+  its "Does not apply when" named the beat as the compliant case, and a P0
+  for a missing 380 ms beat would be a false refusal. The beat stays in
+  [references/loading.md](references/loading.md) as guidance. A 100%
+  shown before the real end is still a P0.
+- Eval round 2: fixtures, grids, prompts and run script sealed before the
+  runs in
+  [docs/evals/2026-12-21-claude-code-round-2](docs/evals/2026-12-21-claude-code-round-2/SEAL.txt).
+  Results are added to this entry after the runs.
+
 ## 2.0.4 — 2026-12-21
 
 Phase 2 of the reference mission, evals against baseline, by Claude on

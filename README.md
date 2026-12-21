@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.4](https://img.shields.io/badge/version-2.0.4-black.svg)](CHANGELOG.md)
+[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
@@ -118,7 +118,7 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.0.4, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.4 release notes](docs/releases/v2.0.4.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 2.1.0, see [CHANGELOG.md](CHANGELOG.md) and the [v2.1.0 release notes](docs/releases/v2.1.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus these README illustrations. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -177,4 +177,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.4.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.1.0.

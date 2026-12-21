@@ -23,7 +23,7 @@ When real progress stalls, a slow simulated ramp is allowed for perceived qualit
 - Visible start, about 8%.
 - Asymptotic slowdown, time constant about 4 seconds: roughly 26% at 1 s, 40% at 2 s, 60% at 4 s, 79% at 8 s: 8 + 82 × (1 − e^(−t/4)).
 - Cap at 90% until loading truly ends. Real progress always dominant, if real passes the ramp, follow real, itself capped at 90% before the end.
-- Never backwards. Frank completion at 100% only at real end, about 380 ms, then fade.
+- Never backwards. Frank completion at 100% only at real end, about 380 ms, then fade. This beat is guidance: its absence at a real end is not an NMU-011 finding; a 100% before the real end is.
 - Failure: immediate disappearance plus visible error. Never a fake 100%, never a frozen line.
 - Reduced motion: no animated ramp, real progress or static line, information in aria.
 

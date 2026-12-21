@@ -198,7 +198,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Source:** NMU, assumed
 - **Method:** Block, complete and fail loading; observe values.
 - **Applies when:** 100% before end, frozen state, or failure without error.
-- **Does not apply when:** Real completion then frank 100% and fade.
+- **Does not apply when:** Real completion, then the indicator leaves, with or without a final 100% beat.
 - **Verdict example:** `src/Load.vue:20 — NMU-011 — P0 — 100% before data ends — cap ramp.`
 - **Hypothesis example:** `src/Load.vue:20 — NMU-011 — hypothesis — failure path not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
