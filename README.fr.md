@@ -6,6 +6,7 @@
 [![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
+[![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
 
 ![No More Ugly — Refuse unproven product UI and UX. Un écran mobile refusé, menu latéral, icônes minuscules, anneau de chargement fantôme et toast incertain, à côté d'un écran prouvé, ligne de chargement, grand bouton Done et barre basse. Mesuré : cibles de 32 px à 48 px, contraste de 1,34:1 à 7:1, 3 touches à 1 touche](assets/no-more-ugly-hero.png)
 
