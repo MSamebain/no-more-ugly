@@ -16,8 +16,9 @@ added, no report field added, no skill instruction changed: patch.
   sealed by SHA-256 in `f2ce2e8` before the first run; all 36 reports
   published verbatim with time, turns and cost.
 - Result by the sealed rule: won briefs 1, 5 and 6, tie 2 and 4, lost 3.
-  The proposed threshold, at least 5 won and none lost, is not met; the
-  decision is the maintainer's. Catches 36 of 36 with the skill against
+  The threshold proposed before the runs, at least 5 won and none lost,
+  is not met. The maintainer then adopted 6 of 6 won, no tie, no loss;
+  this run reaches 3 of 6. Catches 36 of 36 with the skill against
   32 of 36; false positives 1 against 5; mean time 77 s against 31 s,
   mean cost at list price 0.48 against 0.14 USD.
 - Deviation: sixteen runs of the first launch hit the account's usage

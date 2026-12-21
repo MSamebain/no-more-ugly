@@ -39,7 +39,7 @@ cursor
 
 ## Social preview
 
-Use the before-and-after illustration from the README, anonymised, no client name, no real screen. GitHub takes a PNG, JPG or GIF under 1 MB, not an SVG: export the illustration as a 1280 × 640 PNG on its own background colour, `#f7f6f3`, and upload it in the repository settings. The PNG is not committed; the repository keeps one illustration. Keep the promise readable at small size: **Refuse unproven product UI and UX.**
+Use the blue editorial hero, anonymised, no client name, no real screen: upload its 1280 × 640 social export on the ink background `#0B101C` (blue `#1D4ED8`, accent `#7FB0FF`) in the repository settings. GitHub takes a PNG, JPG or GIF under 1 MB. The social PNG is not committed; the README illustrations are static PNGs under `assets/`. Keep the promise readable at small size: **Refuse unproven product UI and UX.**
 
 ## Trust signals already in the repository
 

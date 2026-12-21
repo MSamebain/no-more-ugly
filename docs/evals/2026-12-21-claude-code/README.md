@@ -18,7 +18,8 @@ folders. No person was simulated.
 | 5 Signup form | 6 / 6 | 3 / 0 | Won |
 | 6 Landing claims | 5 / 6 | 0 / 0 | Won |
 
-Won 3, tie 2, lost 1. The proposed threshold, written before the runs (at
+Won 3, tie 2, lost 1. Threshold adopted by the maintainer on 2026-12-21, after the runs: 6 of 6 briefs won, no tie, no loss. This run reaches 3 of 6.
+The threshold proposed before the runs, still in the sealed grids (at
 least 5 of 6 won, none lost), is **not met**. It stays not met under each
 sensitivity check in [results](results.md).
 

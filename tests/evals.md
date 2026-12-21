@@ -136,8 +136,8 @@ Publish every run, losses included.
 Run of 2026-12-21, 2.0.3: fixtures, controls and scoring rules sealed
 before the runs, all 36 reports verbatim, reasons per run, in the
 [eval record](../docs/evals/2026-12-21-claude-code/README.md). Sealed
-comparison per brief: won 1, 5 and 6; tie 2 and 4; lost 3. The proposed
-threshold, at least 5 won and none lost, is not met and awaits the
-maintainer's decision. Briefs 2, 3 and 4 entered the gap register under
+comparison per brief: won 1, 5 and 6; tie 2 and 4; lost 3. The threshold proposed
+before the runs, at least 5 won and none lost, is not met. Threshold adopted by the maintainer on 2026-12-21, after the runs: 6 of 6 briefs won, no tie, no loss. This run
+reaches 3 of 6: criterion 2 stays open. Briefs 2, 3 and 4 entered the gap register under
 protocol point 5. History: for 2.0.0 no non-interactive run was executed
 in the authoring environment, and the tables stayed empty.
