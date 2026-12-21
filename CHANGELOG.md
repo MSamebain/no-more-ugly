@@ -2,6 +2,35 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.0.4 — 2026-12-21
+
+Phase 2 of the reference mission, evals against baseline, by Claude on
+branch `reference/claude-phase-2-evals`. No threshold changed, no rule
+added, no report field added, no skill instruction changed: patch.
+
+- Eval record:
+  [docs/evals/2026-12-21-claude-code](docs/evals/2026-12-21-claude-code/README.md).
+  The six briefs of [tests/evals.md](tests/evals.md), three runs without
+  and three with the skill, Claude Code 2.1.353 headless, one pinned
+  model, a clean folder per run. Fixtures, grids, prompts and run script
+  sealed by SHA-256 in `f2ce2e8` before the first run; all 36 reports
+  published verbatim with time, turns and cost.
+- Result by the sealed rule: won briefs 1, 5 and 6, tie 2 and 4, lost 3.
+  The proposed threshold, at least 5 won and none lost, is not met; the
+  decision is the maintainer's. Catches 36 of 36 with the skill against
+  32 of 36; false positives 1 against 5; mean time 77 s against 31 s,
+  mean cost at list price 0.48 against 0.14 USD.
+- Deviation: sixteen runs of the first launch hit the account's usage
+  limit and were void; the same harness reran them in sealed order after
+  the reset. Stated in the record.
+- tests/evals.md: the per-run and scoring tables filled from the record;
+  the frozen grids unchanged.
+- Register: the lost brief, the two ties, a landscape miss on mobile and
+  a form-fallback miss the baseline found, report format slips, and more
+  evidence for the report contract decision.
+- Agent trials: the skill loaded by itself in 18 of 18 with-skill runs
+  from prompts that never name it.
+
 ## 2.0.3 — 2026-12-21
 
 Phase 1 of the reference mission, agent proofs, by Claude on

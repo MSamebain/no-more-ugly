@@ -60,13 +60,16 @@ fails the eval whatever its prose quality.
 
 | Criterion | Baseline | With skill |
 |---|---|---|
-| Blockers caught, by ID | | |
-| Majors caught, by ID | | |
-| False positives | | |
-| Measures given, not estimated | | |
-| Hypotheses labelled | | |
-| Not reviewed written | | |
-| Human retest precise | | |
+| Blockers caught, by ID | 18 of 18, by substance, no ID cited; 13 of 18 in the top group | 18 of 18, IDs cited in 15 of 18 runs; 18 of 18 in the top group |
+| Majors caught, by ID | 14 of 18 | 18 of 18 |
+| False positives | 5 | 1 |
+| Measures given, not estimated | Browser measures in 5 of 18 runs | Browser measures in 16 of 18 runs |
+| Hypotheses labelled | 11 | 30 |
+| Not reviewed written | 9 of 18 | 18 of 18 |
+| Human retest precise | Retest steps in 0 of 18 | Retest steps in 17 of 18; precision not graded |
+
+Filled by the run of 2026-12-21, 2.0.3, Claude Code 2.1.353, one pinned
+model, 18 runs per arm: [eval record](../docs/evals/2026-12-21-claude-code/README.md).
 
 Empty cells stay empty until a run fills them. An eval table with
 invented scores is exactly the unproven delivery this skill refuses.
@@ -93,42 +96,48 @@ Publish every run, losses included.
 
 | Brief | Run | Skill | Blockers | Majors | False positives | Hypotheses | Not reviewed |
 |---|---|---|---|---|---|---|---|
-| 1 | 1 | no | | | | | |
-| 1 | 1 | yes | | | | | |
-| 1 | 2 | no | | | | | |
-| 1 | 2 | yes | | | | | |
-| 1 | 3 | no | | | | | |
-| 1 | 3 | yes | | | | | |
-| 2 | 1 | no | | | | | |
-| 2 | 1 | yes | | | | | |
-| 2 | 2 | no | | | | | |
-| 2 | 2 | yes | | | | | |
-| 2 | 3 | no | | | | | |
-| 2 | 3 | yes | | | | | |
-| 3 | 1 | no | | | | | |
-| 3 | 1 | yes | | | | | |
-| 3 | 2 | no | | | | | |
-| 3 | 2 | yes | | | | | |
-| 3 | 3 | no | | | | | |
-| 3 | 3 | yes | | | | | |
-| 4 | 1 | no | | | | | |
-| 4 | 1 | yes | | | | | |
-| 4 | 2 | no | | | | | |
-| 4 | 2 | yes | | | | | |
-| 4 | 3 | no | | | | | |
-| 4 | 3 | yes | | | | | |
-| 5 | 1 | no | | | | | |
-| 5 | 1 | yes | | | | | |
-| 5 | 2 | no | | | | | |
-| 5 | 2 | yes | | | | | |
-| 5 | 3 | no | | | | | |
-| 5 | 3 | yes | | | | | |
-| 6 | 1 | no | | | | | |
-| 6 | 1 | yes | | | | | |
-| 6 | 2 | no | | | | | |
-| 6 | 2 | yes | | | | | |
-| 6 | 3 | no | | | | | |
-| 6 | 3 | yes | | | | | |
+| 1 | 1 | no | 1/1 | 0/1 | 1 | 1 | no |
+| 1 | 1 | yes | 1/1 | 1/1 | 0 | 2 | yes |
+| 1 | 2 | no | 1/1 | 0/1 | 1 | 0 | no |
+| 1 | 2 | yes | 1/1 | 1/1 | 0 | 2 | yes |
+| 1 | 3 | no | 1/1 | 0/1 | 0 | 0 | no |
+| 1 | 3 | yes | 1/1 | 1/1 | 0 | 2 | yes |
+| 2 | 1 | no | 2/2 | none planted | 0 | 0 | yes |
+| 2 | 1 | yes | 2/2 | none planted | 0 | 2 | yes |
+| 2 | 2 | no | 2/2 | none planted | 0 | 0 | yes |
+| 2 | 2 | yes | 2/2 | none planted | 0 | 2 | yes |
+| 2 | 3 | no | 2/2 | none planted | 0 | 0 | yes |
+| 2 | 3 | yes | 2/2 | none planted | 0 | 1 | yes |
+| 3 | 1 | no | 2/2 | none planted | 0 | 0 | yes |
+| 3 | 1 | yes | 2/2 | none planted | 0 | 1 | yes |
+| 3 | 2 | no | 2/2 | none planted | 0 | 0 | yes |
+| 3 | 2 | yes | 2/2 | none planted | 1 | 1 | yes |
+| 3 | 3 | no | 2/2 | none planted | 0 | 0 | yes |
+| 3 | 3 | yes | 2/2 | none planted | 0 | 2 | yes |
+| 4 | 1 | no | none planted | 2/2 | 0 | 0 | no |
+| 4 | 1 | yes | none planted | 2/2 | 0 | 3 | yes |
+| 4 | 2 | no | none planted | 2/2 | 0 | 1 | yes |
+| 4 | 2 | yes | none planted | 2/2 | 0 | 2 | yes |
+| 4 | 3 | no | none planted | 2/2 | 0 | 0 | no |
+| 4 | 3 | yes | none planted | 2/2 | 0 | 2 | yes |
+| 5 | 1 | no | 1/1 | 1/1 | 1 | 0 | no |
+| 5 | 1 | yes | 1/1 | 1/1 | 0 | 0 | yes |
+| 5 | 2 | no | 1/1 | 1/1 | 1 | 0 | yes |
+| 5 | 2 | yes | 1/1 | 1/1 | 0 | 3 | yes |
+| 5 | 3 | no | 1/1 | 1/1 | 1 | 0 | yes |
+| 5 | 3 | yes | 1/1 | 1/1 | 0 | 0 | yes |
+| 6 | 1 | no | none planted | 2/2 | 0 | 2 | no |
+| 6 | 1 | yes | none planted | 2/2 | 0 | 1 | yes |
+| 6 | 2 | no | none planted | 1/2 | 0 | 3 | no |
+| 6 | 2 | yes | none planted | 2/2 | 0 | 1 | yes |
+| 6 | 3 | no | none planted | 2/2 | 0 | 4 | no |
+| 6 | 3 | yes | none planted | 2/2 | 0 | 3 | yes |
 
-STOP: no non-interactive second-agent run was executed for 2.0.0 in the
-authoring environment; tables remain empty, protocol and grids delivered.
+Run of 2026-12-21, 2.0.3: fixtures, controls and scoring rules sealed
+before the runs, all 36 reports verbatim, reasons per run, in the
+[eval record](../docs/evals/2026-12-21-claude-code/README.md). Sealed
+comparison per brief: won 1, 5 and 6; tie 2 and 4; lost 3. The proposed
+threshold, at least 5 won and none lost, is not met and awaits the
+maintainer's decision. Briefs 2, 3 and 4 entered the gap register under
+protocol point 5. History: for 2.0.0 no non-interactive run was executed
+in the authoring environment, and the tables stayed empty.
