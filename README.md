@@ -7,7 +7,7 @@
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 
-![Before and after: an imposed mobile side menu, a ghost loading ring and an invisible toast on the left; a bottom navigation bar, a loading line under the header and an immediate toast on the right](assets/no-more-ugly-before-after.svg)
+![No More Ugly — Refuse unproven product UI and UX. A refused mobile screen with a side menu, tiny icons, a ghost loading ring and an uncertain toast, next to a proven screen with a loading line, a large Done button and a bottom bar. Measured: 32 px to 48 px targets, 1.34:1 to 7:1 contrast, 3 taps to 1 tap](assets/no-more-ugly-hero.png)
 
 No More Ugly is a small, sharp skill for AI agents that build or modify product interfaces. It teaches them to reject interfaces and experiences that cannot prove themselves: measured thresholds, counted taps, navigation, states, honest loading, animation, accessibility, and a delivery report with numbers. Terrain: daily mobile product and installed web apps first, desktop product, forms and dense dashboards, and landing and brand surfaces under the brand's direction.
 
@@ -56,6 +56,8 @@ No More Ugly does not promise beauty. It promises refusal: below the threshold, 
 
 Full criteria, severities and reasoning: [references/rejection.md](references/rejection.md)
 
+![Targets and contrast, measured on the screen: a refused 32 px target with ghost text at 1.34:1 contrast, next to a proven 48 px target with real text at 7:1](assets/targets-and-contrast.png)
+
 ## Four verbs
 
 Four verbs maximum. Each is something a human can say and an agent can execute with the same proof loop.
@@ -80,6 +82,8 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 7. [Located audit, rule IDs](examples/audit-file-line.md) — findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
 8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated.
 
+![Honest loading and states: real progress at 72 percent with feedback at the tap, an empty state with a way out, and an error state with a retry](assets/loading-and-states.png)
+
 ## Why not just use a bigger design skill?
 
 Use the big ones for what they do best. No More Ugly is deliberately narrower.
@@ -92,11 +96,11 @@ Use the big ones for what they do best. No More Ugly is deliberately narrower.
 | Animation taste and polish | Emil Kowalski skills |
 | Daily product UI and UX, installed mobile web app, desktop product, forms and dense dashboards, landing under the brand's direction, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
 
-The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. One illustration sits at the top of this README; nothing executes.
+The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. The illustrations in this README are static images; nothing executes.
 
 ## Install
 
-The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. The entry point reads in a few minutes; references are read on demand.
+The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. The entry point reads in a few minutes; references are read on demand.
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
@@ -114,7 +118,7 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 
 Current version: 2.0.2, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.2 release notes](docs/releases/v2.0.2.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
-Trust check: the skill is Markdown only, plus this README illustration. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
+Trust check: the skill is Markdown only, plus these README illustrations. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
 ### Installation troubleshooting
 
@@ -135,6 +139,8 @@ Trust check: the skill is Markdown only, plus this README illustration. Read the
 ## The proof loop
 
 Every delivery reports: classification per screen, baseline before and after, rules applied with numbers, gaps found and fixed, register state with bounded exceptions, honest limits, and a precise human retest in gestures. A case that cannot be verified is marked not verified, never ticked by optimism.
+
+![Refused, with numbers: a screen review report listing P0 NMU-001 target 32 px against a 48 px threshold, P0 NMU-003 contrast 1.34:1 against 4.5:1, P1 NMU-016 three taps counted to one, and Not reviewed written](assets/report-with-numbers.png)
 
 The loop is forced, not suggested: intention routed to one verb and at most three references, intent gate before building, modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register, waivers with reason, scope and expiry. Findings carry stable rule IDs and triple proof, or they are hypotheses. Before-and-after is same-state, density counted. Stress protocols are named: break, state-machine, viewport-audit, with Not reviewed written for every domain not covered. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals, direction in five lines, before anything is corrected. Already good is a valid verdict; no compulsive redesign.
 

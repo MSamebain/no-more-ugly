@@ -7,7 +7,7 @@
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 
-![Avant et après : menu latéral mobile imposé, anneau de chargement fantôme et toast invisible à gauche ; barre de navigation basse, ligne de chargement sous le header et toast immédiat à droite](assets/no-more-ugly-before-after.svg)
+![No More Ugly — Refuse unproven product UI and UX. Un écran mobile refusé, menu latéral, icônes minuscules, anneau de chargement fantôme et toast incertain, à côté d'un écran prouvé, ligne de chargement, grand bouton Done et barre basse. Mesuré : cibles de 32 px à 48 px, contraste de 1,34:1 à 7:1, 3 touches à 1 touche](assets/no-more-ugly-hero.png)
 
 No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou modifient des interfaces produit. Il leur apprend à refuser les interfaces et expériences qui ne peuvent pas se prouver : seuils mesurés, touches comptées, navigation, états, chargement honnête, animation, accessibilité, rapport de livraison chiffré. Terrain : produit mobile quotidien et webapp installée d'abord, produit desktop, formulaires et tableaux de bord denses, landing et surfaces de marque sous la direction de la marque.
 
@@ -56,6 +56,8 @@ No More Ugly ne promet pas le beau. Il promet le refus : sous le seuil, l'écran
 
 Critères, sévérités et raisonnement complets : [references/rejection.md](references/rejection.md)
 
+![Cibles et contraste, mesurés sur l'écran : une cible refusée de 32 px avec texte fantôme à 1,34:1 de contraste, à côté d'une cible prouvée de 48 px avec texte réel à 7:1](assets/targets-and-contrast.png)
+
 ## Quatre verbes
 
 Quatre verbes maximum. Chacun est une phrase qu'un humain peut dire et qu'un agent sait exécuter avec la même boucle de preuve.
@@ -80,6 +82,8 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 7. [Audit localisé, IDs de règles](examples/audit-file-line.md) — constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
 8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit.
 
+![Chargement honnête et états : progression réelle à 72 pour cent avec retour au geste, état vide avec une sortie, état d'erreur avec un réessai](assets/loading-and-states.png)
+
 ## Pourquoi pas un skill design plus grand ?
 
 Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairement plus étroit.
@@ -92,11 +96,11 @@ Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairemen
 | Goût et polish d'animation | Skills d'Emil Kowalski |
 | UI et UX produit quotidien, webapp mobile installée, produit desktop, formulaires et tableaux de bord denses, landing sous la direction de la marque, touches comptées, zones de sécurité, toast au geste, chargement honnête, rapport de livraison chiffré | **No More Ugly** |
 
-La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Une seule illustration en tête de ce README ; rien ne s'exécute.
+La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Les illustrations de ce README sont des images statiques ; rien ne s'exécute.
 
 ## Installation
 
-Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zéro réseau ; une seule illustration dans le README, rien ne s'exécute. Le point d'entrée se lit en quelques minutes ; les références se lisent à la demande.
+Le skill est en Markdown pur. Zéro script, zéro hook, zéro télémétrie, zéro réseau ; des illustrations statiques dans le README, rien ne s'exécute. Le point d'entrée se lit en quelques minutes ; les références se lisent à la demande.
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
@@ -114,7 +118,7 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
 
 Version actuelle : 2.0.2, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.0.2](docs/releases/v2.0.2.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
-Vérification de confiance : le skill est en Markdown seulement, plus cette illustration du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
+Vérification de confiance : le skill est en Markdown seulement, plus ces illustrations du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
 ### Dépannage d'installation
 
@@ -135,6 +139,8 @@ Vérification de confiance : le skill est en Markdown seulement, plus cette illu
 ## La boucle de preuve
 
 Chaque livraison rapporte : classification par écran, baseline avant et après, règles appliquées avec chiffres, écarts trouvés et corrigés, état du registre avec exceptions bornées, limites honnêtes, retest humain en gestes précis. Une case non vérifiable est marquée non vérifiée, jamais cochée par optimisme.
+
+![Refusé, avec des chiffres : un rapport de revue d'écran listant P0 NMU-001 cible de 32 px contre un seuil de 48 px, P0 NMU-003 contraste de 1,34:1 contre 4,5:1, P1 NMU-016 trois touches comptées à une, et Not reviewed écrit](assets/report-with-numbers.png)
 
 La boucle est forcée, pas suggérée : intention routée vers un verbe et trois références maximum, gate d'intention avant de construire, modules classés A, B ou C avant de coder, baseline enregistrée et jamais aggravée, typecheck, tests et lint comparés à cette baseline, refus testé autant que le succès, budgets mesurés sur la preview déployée, écarts connus dans un registre vivant unique, waivers avec raison, périmètre et expiration. Les constats portent des IDs de règles stables et une triple preuve, sinon ce sont des hypothèses. L'avant et après est même-état, densité comptée. Protocoles de stress nommés : break, state-machine, viewport-audit, Not reviewed écrit pour chaque domaine non couvert. Une décision manquante est un STOP plus une question, jamais une invention. Une direction ouverte se montre en propositions à comparer, direction en cinq lignes, avant toute correction. Déjà bon est un verdict valide ; pas de redesign compulsif.
 
