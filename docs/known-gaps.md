@@ -49,6 +49,7 @@ An expired waiver equals failure: at expiry it is renewed with a new reason or t
 |---|---|---|
 | Card source lines said more than their standard, a P1 by the phase 3 mandate: NMU-013 named WCAG 3.3.1 and 3.3.3 alone, which cover automatically detected input errors, not kept data, next step or server errors; NMU-039 named WCAG 2.3.3 alone, which covers motion triggered by interaction, not every duration nor autonomous motion | 2.2.0 source lines end with "NMU, assumed"; threshold, severity and applicability unchanged | Rule pages [NMU-013](rules/NMU-013.md) and [NMU-039](rules/NMU-039.md) quote the criteria, WCAG 2.2 of 12 December 2024, read 2026-12-21 |
 | CREDITS.md and references/landing-brand.md called "under 0.1" the Core Web Vitals "good" bound for layout shift; web.dev says 0.1 or less, at the 75th percentile | 2.2.0 wording in both files; NMU-041 unchanged, stricter at 0.1 | Rule page [NMU-041](rules/NMU-041.md) quotes web.dev, read 2026-12-21 |
+| Two phase 1 trial files named the model in their author line, against the mission rule that keeps model identifiers out of repository files; they had been kept so the seal would still match | 2.2.0, at the maintainer's request: the name is removed from the author line of [grid.md](trials/2026-12-21-claude-code/grid.md) and [SEAL.txt](trials/2026-12-21-claude-code/SEAL.txt), nothing else | SEAL.txt keeps the sealed hashes and gives the command that checks the sealed grid in commit `a61bfac`, plus the redacted grid's hash; git history still holds the name |
 
 ## History, fixed in 2.1.0
 

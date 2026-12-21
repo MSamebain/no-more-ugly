@@ -9,9 +9,12 @@ Bias, stated: the grid author wrote the fixture and knows the rules, and
 the trial agent and the grid author are both Claude. The model
 identifier is kept out of repository files by the authoring environment's
 rule; the run's init event recorded it, and it was reported to the
-maintainer. grid.md and SEAL.txt keep the author line they were sealed
-with, so their SHA-256 still matches. The trial
-tests triggering, format and detection discipline, not surprise.
+maintainer. grid.md and SEAL.txt first kept the author line they were
+sealed with, model name included; on 2026-12-21, after the run, the
+maintainer asked to remove it, so both author lines lost the model name
+and nothing else. The sealed grid stays in commit `a61bfac`, and
+SEAL.txt says how to check it. The trial tests triggering, format and
+detection discipline, not surprise.
 
 ## Files
 
@@ -23,8 +26,10 @@ tests triggering, format and detection discipline, not surprise.
 | [report-blind.md](report-blind.md) | Blind run, final report verbatim |
 | [report-rerun.md](report-rerun.md) | Rerun after the 2.0.3 format sentence, final report verbatim, not blind |
 
-Copy the block of fixture.md into `app.html`; `sha256sum app.html grid.md`
-then reproduces the two lines of SEAL.txt.
+Copy the block of fixture.md into `app.html`; `sha256sum app.html` then
+reproduces the first line of SEAL.txt. The second line is the grid as
+sealed: `git show a61bfac:docs/trials/2026-12-21-claude-code/grid.md | sha256sum`
+reproduces it; the redacted grid.md has the hash SEAL.txt gives last.
 
 ## Setup, executed
 

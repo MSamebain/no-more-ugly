@@ -1,6 +1,6 @@
 # Sealed grid, agent trial 2026-12-21, fixture app.html
 
-Written by Claude (Opus 5.5, Claude Code cloud session) before any trial
+Written by Claude (Claude Code cloud session) before any trial
 run. The trial agent never sees this file. Fixture measured beforehand with
 tests/browser.md 2.0.2 (Playwright 1.63.0, Chromium 158.0.8127.88, Node
 v22.23.5, 390 × 844 touch and 1280 × 800 pointer, light and dark).

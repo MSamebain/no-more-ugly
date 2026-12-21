@@ -35,6 +35,11 @@ added, the report format v2 keeps its nine fields.
   card; card test fields that miss or overstate their static checks (P3).
 - CONTRIBUTING.md: self-check gesture "rule pages match their cards"; a
   threshold change adds a history row on the rule's page.
+- Trial record of phase 1: the model name is removed from the author line
+  of docs/trials/2026-12-21-claude-code/grid.md and SEAL.txt, at the
+  maintainer's request. SEAL.txt keeps its sealed hashes and says how to
+  check the sealed grid in commit `a61bfac`; git history still holds the
+  name.
 - Not changed, maintainer decisions still open: NMU-001 exceptions,
   NMU-044 glyph names, landscape on the mobile route, form fallback,
   report contract additions, the eval threshold of criterion 2.
