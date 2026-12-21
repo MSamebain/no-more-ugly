@@ -23,13 +23,26 @@ Built in the open-source spirit: learn from the best, credit them, improve on na
 
 Numbers this skill did not invent, named so a reader can check them. The
 skill may be stricter than the source; where it is, the threshold says so.
+Checked against the published texts on 2026-12-21; each rule page in
+[docs/rules](docs/rules/README.md) quotes the passage it relies on.
 
 - **WCAG 2.2** (W3C): text contrast 4.5:1 (1.4.3), non-text and focus
   contrast 3:1 (1.4.11), target size 44 px (2.5.5, AAA) and 24 px (2.5.8,
   AA), use of colour (1.4.1), reflow at 320 px and 200% (1.4.10, 1.4.4),
   dragging alternative (2.5.7), status messages (4.1.3).
-- **Apple Human Interface Guidelines**: 44 pt minimum hit target.
-- **Core Web Vitals** (Google): layout shift under 0.1 as the "good" bound.
+- **Apple Human Interface Guidelines**: a button hit region of at least
+  44x44 pt (Buttons page); the Accessibility page lists 44x44 pt as the iOS
+  default control size and 28x28 pt as its minimum.
+- **Android Developers**: touch targets of at least 48dp by 48dp, the native
+  Android unit cited in the mobile reference.
+- **Core Web Vitals** (Google): layout shift of 0.1 or less and largest
+  contentful paint of 2.5 s or less as the "good" bounds, at the 75th
+  percentile of page loads. NMU-041 asks layout shift under 0.1, stricter at
+  the boundary; 2.2.0 corrects the earlier wording "under 0.1 as the good
+  bound".
+- **Lighthouse** (Google): score bands, 90 to 100 good, 50 to 89 needs
+  improvement; the performance 80 and accessibility 90 of NMU-041 are this
+  skill's own budgets.
 - Observed platform behaviour, not a standard: iOS Safari zooms on focus
   into an input whose text is under 16 px.
 

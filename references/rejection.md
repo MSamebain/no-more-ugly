@@ -1,6 +1,6 @@
 # Rejection criteria
 
-Canonical rule cards. Threshold values live here only; other files cite the ID. Below a blocker threshold, remake, never decorate. A verdict needs rule, applicability evidence on this surface, and one correction; otherwise write a hypothesis. A suspicion never raises severity.
+Canonical rule cards. Threshold values live here only; other files cite the ID. Each card links a page for human readers in docs/rules, with its source checked, reason, fictional cases and history; the skill does not load those pages, and where one differs from its card, the card holds. Below a blocker threshold, remake, never decorate. A verdict needs rule, applicability evidence on this surface, and one correction; otherwise write a hypothesis. A suspicion never raises severity.
 
 ## Card index
 
@@ -73,6 +73,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Nav.vue:42 — NMU-001 — hypothesis — target size not measured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [targets](../tests/targets.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-001.md](../docs/rules/NMU-001.md)
 
 ### NMU-002 — Home-indicator zone
 
@@ -86,6 +87,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `Bar.vue:18 — NMU-002 — hypothesis — inset unmeasured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-002.md](../docs/rules/NMU-002.md)
 
 ### NMU-003 — Text contrast
 
@@ -99,6 +101,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `tokens.css:4 — NMU-003 — hypothesis — unused token 3.2:1.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [contrast](../tests/contrast.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-003.md](../docs/rules/NMU-003.md)
 
 ### NMU-004 — Touch input font
 
@@ -112,6 +115,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Form.vue:31 — NMU-004 — hypothesis — computed size not measured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [targets](../tests/targets.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-004.md](../docs/rules/NMU-004.md)
 
 ### NMU-005 — Mobile side menu
 
@@ -125,6 +129,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/App.vue:12 — NMU-005 — hypothesis — usage frequency unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-005.md](../docs/rules/NMU-005.md)
 
 ### NMU-006 — Keyboard animation
 
@@ -138,6 +143,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Menu.vue:8 — NMU-006 — hypothesis — trigger path not tested.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [motion](../tests/motion.md)
+- **Page:** [docs/rules/NMU-006.md](../docs/rules/NMU-006.md)
 
 ### NMU-007 — Daily-gesture duration
 
@@ -151,6 +157,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Toast.vue:7 — NMU-007 — hypothesis — frequency unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [motion](../tests/motion.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-007.md](../docs/rules/NMU-007.md)
 
 ### NMU-008 — Gesture feedback
 
@@ -164,6 +171,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Task.vue:44 — NMU-008 — hypothesis — reversibility not established.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-008.md](../docs/rules/NMU-008.md)
 
 ### NMU-009 — Toast focus
 
@@ -177,6 +185,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Toast.vue:15 — NMU-009 — hypothesis — focus path not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-009.md](../docs/rules/NMU-009.md)
 
 ### NMU-010 — Loading indicator
 
@@ -190,6 +199,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Load.vue:6 — NMU-010 — hypothesis — start state not rendered.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-010.md](../docs/rules/NMU-010.md)
 
 ### NMU-011 — Loading completion
 
@@ -203,6 +213,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Load.vue:20 — NMU-011 — hypothesis — failure path not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-011.md](../docs/rules/NMU-011.md)
 
 ### NMU-012 — Empty state
 
@@ -216,12 +227,13 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/List.vue:50 — NMU-012 — hypothesis — empty state not rendered.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-012.md](../docs/rules/NMU-012.md)
 
 ### NMU-013 — Error state
 
 - **Threshold:** Repair path, kept data, next step.
 - **Severity:** P0
-- **Source:** WCAG 3.3.1 A; WCAG 3.3.3 AA
+- **Source:** WCAG 3.3.1 A; WCAG 3.3.3 AA; NMU, assumed
 - **Method:** Trigger error; inspect message and recovery.
 - **Applies when:** Visible error, no repair.
 - **Does not apply when:** No error surface: Not reviewed.
@@ -229,6 +241,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Form.vue:60 — NMU-013 — hypothesis — error not triggered.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-013.md](../docs/rules/NMU-013.md)
 
 ### NMU-014 — Lost gesture
 
@@ -242,6 +255,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Edit.vue:33 — NMU-014 — hypothesis — failure not forced.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-014.md](../docs/rules/NMU-014.md)
 
 ### NMU-015 — Delivery report
 
@@ -255,6 +269,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `report:1 — NMU-015 — hypothesis — report not supplied.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-015.md](../docs/rules/NMU-015.md)
 
 ### NMU-016 — Counted taps
 
@@ -268,6 +283,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Nav.vue:1 — NMU-016 — hypothesis — landing screen unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-016.md](../docs/rules/NMU-016.md)
 
 ### NMU-017 — Title back active state
 
@@ -281,6 +297,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Page.vue:4 — NMU-017 — hypothesis — secondary screen not rendered.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-017.md](../docs/rules/NMU-017.md)
 
 ### NMU-018 — Accent surfaces
 
@@ -294,6 +311,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Home.vue:9 — NMU-018 — hypothesis — brand context not read.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-018.md](../docs/rules/NMU-018.md)
 
 ### NMU-019 — Popover origin motion
 
@@ -307,6 +325,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Menu.vue:20 — NMU-019 — hypothesis — interruption not tested.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [motion](../tests/motion.md)
+- **Page:** [docs/rules/NMU-019.md](../docs/rules/NMU-019.md)
 
 ### NMU-020 — Blocking secondary loading
 
@@ -320,6 +339,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Home.vue:2 — NMU-020 — hypothesis — request trace absent.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-020.md](../docs/rules/NMU-020.md)
 
 ### NMU-021 — Bottom-bar legibility
 
@@ -333,6 +353,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Bar.vue:22 — NMU-021 — hypothesis — computed size absent.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-021.md](../docs/rules/NMU-021.md)
 
 ### NMU-022 — Touch hover/drag
 
@@ -346,6 +367,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Row.vue:11 — NMU-022 — hypothesis — touch path not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-022.md](../docs/rules/NMU-022.md)
 
 ### NMU-023 — Safe areas
 
@@ -359,6 +381,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Bar.vue:5 — NMU-023 — hypothesis — installed state not tested.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [browser](../tests/browser.md) for `viewport-fit=cover`; installed-phone retest for insets
+- **Page:** [docs/rules/NMU-023.md](../docs/rules/NMU-023.md)
 
 ### NMU-024 — Illustration standard
 
@@ -372,6 +395,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Empty.vue:8 — NMU-024 — hypothesis — no written standard read.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-024.md](../docs/rules/NMU-024.md)
 
 ### NMU-025 — Desktop journey
 
@@ -385,6 +409,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Table.vue:40 — NMU-025 — hypothesis — keyboard journey not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-025.md](../docs/rules/NMU-025.md)
 
 ### NMU-026 — Forms
 
@@ -398,6 +423,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Form.vue:18 — NMU-026 — hypothesis — invalid submit not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-026.md](../docs/rules/NMU-026.md)
 
 ### NMU-027 — Tables and dashboards
 
@@ -411,6 +437,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Dash.vue:27 — NMU-027 — hypothesis — data source unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-027.md](../docs/rules/NMU-027.md)
 
 ### NMU-028 — Landing and brand claims
 
@@ -424,6 +451,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Hero.vue:6 — NMU-028 — hypothesis — proof source not supplied.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-028.md](../docs/rules/NMU-028.md)
 
 ### NMU-029 — Installed web app
 
@@ -437,6 +465,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `manifest:1 — NMU-029 — hypothesis — manifest not supplied.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-029.md](../docs/rules/NMU-029.md)
 
 ### NMU-030 — Same-state proof
 
@@ -450,6 +479,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `report:8 — NMU-030 — hypothesis — capture state unstated.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-030.md](../docs/rules/NMU-030.md)
 
 ### NMU-031 — Triple proof
 
@@ -463,6 +493,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `report:9 — NMU-031 — hypothesis — evidence may exist elsewhere.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-031.md](../docs/rules/NMU-031.md)
 
 ### NMU-032 — Waiver expiry
 
@@ -476,6 +507,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `register:4 — NMU-032 — hypothesis — expiry not supplied.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-032.md](../docs/rules/NMU-032.md)
 
 ### NMU-033 — Intent gate
 
@@ -489,6 +521,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `report:3 — NMU-033 — hypothesis — validation record absent.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-033.md](../docs/rules/NMU-033.md)
 
 ### NMU-034 — Already-good screen
 
@@ -502,6 +535,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `report:5 — NMU-034 — hypothesis — baseline not measured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-034.md](../docs/rules/NMU-034.md)
 
 ### NMU-035 — Not reviewed
 
@@ -515,6 +549,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `report:12 — NMU-035 — hypothesis — scope unstated.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-035.md](../docs/rules/NMU-035.md)
 
 ### NMU-036 — Token role
 
@@ -528,6 +563,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `tokens.css:12 — NMU-036 — hypothesis — context not read.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-036.md](../docs/rules/NMU-036.md)
 
 ### NMU-037 — Focus indicator
 
@@ -541,6 +577,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Button.vue:14 — NMU-037 — hypothesis — focus state not rendered.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [contrast](../tests/contrast.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-037.md](../docs/rules/NMU-037.md)
 
 ### NMU-038 — Submission and role guard
 
@@ -554,12 +591,13 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Form.vue:70 — NMU-038 — hypothesis — second submit not run.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-038.md](../docs/rules/NMU-038.md)
 
 ### NMU-039 — Reduced motion
 
 - **Threshold:** Reduced motion crushes durations and stops autonomous motion.
 - **Severity:** P1
-- **Source:** WCAG 2.3.3 AAA
+- **Source:** WCAG 2.3.3 AAA; NMU, assumed
 - **Method:** Emulate reduced motion; computed durations.
 - **Applies when:** Rotation, ramp, parallax or duration remains.
 - **Does not apply when:** No motion in scope.
@@ -567,6 +605,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Hero.vue:9 — NMU-039 — hypothesis — preference not emulated.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [motion](../tests/motion.md)
+- **Page:** [docs/rules/NMU-039.md](../docs/rules/NMU-039.md)
 
 ### NMU-040 — Colour alone
 
@@ -580,6 +619,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Status.vue:7 — NMU-040 — hypothesis — non-colour cue not inspected.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-040.md](../docs/rules/NMU-040.md)
 
 ### NMU-041 — Preview budgets
 
@@ -593,6 +633,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `preview:1 — NMU-041 — hypothesis — preview not measured.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-041.md](../docs/rules/NMU-041.md)
 
 ### NMU-042 — Pointer target
 
@@ -606,6 +647,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Toolbar.vue:16 — NMU-042 — hypothesis — control class unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [targets](../tests/targets.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-042.md](../docs/rules/NMU-042.md)
 
 ### NMU-043 — Fictional data
 
@@ -619,6 +661,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `tests/fixture.md:3 — NMU-043 — hypothesis — name origin unknown.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** manual retest
+- **Page:** [docs/rules/NMU-043.md](../docs/rules/NMU-043.md)
 
 ### NMU-044 — Icon-only name
 
@@ -632,6 +675,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Search.vue:5 — NMU-044 — hypothesis — accessibility tree not read.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [browser](../tests/browser.md); screen reader retest
+- **Page:** [docs/rules/NMU-044.md](../docs/rules/NMU-044.md)
 
 ### NMU-045 — Autonomous motion
 
@@ -645,6 +689,7 @@ One line per card: ID, title, severity. Threshold values live only in the cards 
 - **Hypothesis example:** `src/Carousel.vue:12 — NMU-045 — hypothesis — duration not observed.`
 - **Waiver template:** `reason|scope|cap|test|owner|expiry`
 - **Test:** [motion](../tests/motion.md), [browser](../tests/browser.md)
+- **Page:** [docs/rules/NMU-045.md](../docs/rules/NMU-045.md)
 
 ## Living gap register
 

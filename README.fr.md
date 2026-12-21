@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-black.svg)](CHANGELOG.md)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -55,7 +55,7 @@ No More Ugly ne promet pas le beau. Il promet le refus : sous le seuil, l'écran
 | État vide sans action | erreur sans réparation |
 | Livraison sans rapport chiffré | pas de chiffres, pas de livraison |
 
-Critères, sévérités et raisonnement complets : [references/rejection.md](references/rejection.md)
+Critères, sévérités et raisonnement complets : [references/rejection.md](references/rejection.md). Une page par règle, pour les lecteurs humains, avec sa source vérifiée contre le standard publié, en anglais : [docs/rules](docs/rules/README.md)
 
 ![Cibles et contraste, mesurés sur l'écran : une cible refusée de 32 px avec texte fantôme à 1,34:1 de contraste, à côté d'une cible prouvée de 48 px avec texte réel à 7:1](assets/targets-and-contrast.png)
 
@@ -119,7 +119,7 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.1.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.1.0](docs/releases/v2.1.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.2.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.2.0](docs/releases/v2.2.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus ces illustrations du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -155,6 +155,7 @@ Tests à copier dans votre projet : [tests/README.md](tests/README.md)
 ## Références
 
 - [Rejet](references/rejection.md) — seuils, sévérités, registre des écarts, exceptions bornées
+- [Pages de règles](docs/rules/README.md) — une page par règle pour les lecteurs humains, non chargée par le skill : source vérifiée, raison, cas fictifs, exceptions, test, historique ; en anglais
 - [Mobile](references/mobile.md) — classification A, B, C, primitives canoniques, navigation, zones de sécurité, touches comptées, budgets mesurés, manifeste et mise à jour de la webapp installée
 - [Animation](references/animation.md) — fréquence, durées, origines, toast, interruption
 - [Couleur](references/color.md) — petites touches, contraste, clair et sombre
@@ -178,4 +179,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, version 2.1.0.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 pages de règles, version 2.2.0.

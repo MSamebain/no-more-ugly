@@ -2,6 +2,43 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.2.0 — 2026-12-21
+
+Phase 3 of the reference mission, one page per rule, by Claude on branch
+`reference/claude-phase-3-rule-pages`. Minor: a new documentation surface,
+announced here. No threshold, severity or applicability changed, no rule
+added, the report format v2 keeps its nine fields.
+
+- Rule pages: [docs/rules](docs/rules/README.md), 45 pages and an index,
+  for human readers, not loaded by the skill. Each carries its card word
+  for word, the source checked against the published text on 2026-12-21,
+  the reason, a fictional case that passes and one that fails, the
+  exceptions in force and those of the source the card does not adopt,
+  the test that measures it, where the repository shows it, and its
+  history by version from 1.0.0.
+- Rule cards: each card links its page; the header says the skill does not
+  load the pages and that the card holds where they differ.
+- Source check: 11 cards name a public standard, 34 are NMU thresholds.
+  Two source lines said more than their standard, a P1: NMU-013, where
+  WCAG 3.3.1 and 3.3.3 cover automatically detected input errors only, and
+  NMU-039, where WCAG 2.3.3 covers motion triggered by interaction only.
+  Both lines now end with "NMU, assumed"; nothing else in those cards
+  changed. The Core Web Vitals "good" bound for layout shift is 0.1 or
+  less: CREDITS.md and references/landing-brand.md called "under 0.1"
+  that bound and are corrected; NMU-041 keeps under 0.1, stricter at the
+  boundary, now said. CREDITS.md adds the Apple HIG detail (44x44 pt
+  button hit region, 28x28 pt minimum control size), Android's 48 dp and
+  Lighthouse's score bands.
+- Register: four new rows, decisions left to the maintainer: standard
+  exceptions not written in six sourced cards; NMU-010 indicator contrast;
+  the README visual's threshold next to NMU-001, which differs from its
+  card; card test fields that miss or overstate their static checks (P3).
+- CONTRIBUTING.md: self-check gesture "rule pages match their cards"; a
+  threshold change adds a history row on the rule's page.
+- Not changed, maintainer decisions still open: NMU-001 exceptions,
+  NMU-044 glyph names, landscape on the mobile route, form fallback,
+  report contract additions, the eval threshold of criterion 2.
+
 ## 2.1.0 — 2026-12-21
 
 Second round of phase 2, by Claude on branch

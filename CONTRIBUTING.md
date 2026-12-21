@@ -14,7 +14,7 @@ Open an issue with:
 
 ## Propose a threshold change
 
-Bring data: measurements, user consequence, cases where the current threshold is wrong. A threshold change is a behaviour change and ships in a numbered release with changelog motivation.
+Bring data: measurements, user consequence, cases where the current threshold is wrong. A threshold change is a behaviour change and ships in a numbered release with changelog motivation, and a history row on the rule's page in [docs/rules](docs/rules/README.md).
 
 ## What will be refused, with reasons
 
@@ -35,6 +35,7 @@ Nothing executes in this repository, so these are gestures the maintainer runs b
 - **Numbers match their card.** Any threshold repeated outside the rule cards, in a README, checklist or reference, sits next to its NMU ID and carries the card's value. A sentence where an ID replaced a number ("below NMU-003") is rewritten so a reader without the cards understands it.
 - **The browser specification measures every control.** Run it on the fictional app of the review example: it must report the targets a planted-defect grid did not list.
 - **Counts match.** Rules, verbs, archetypes, rule IDs and version are the same in SKILL.md, both READMEs, llms.txt and the changelog.
+- **Rule pages match their cards.** 45 cards, 45 pages in [docs/rules](docs/rules/README.md), 45 index rows. Each page's card table equals its card word for word, each card links its page, and a card change ships with its page change in the same commit. A page that differs from its card is the bug; the card holds.
 
 Contributions arrive under MIT, with proof. The maintainer's refusal is motivated, that is the principle of the product.
 

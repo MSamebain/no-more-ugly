@@ -30,6 +30,10 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | NMU-044 card and browser test disagree | Card applies when the icon-only name is "empty"; [tests/browser.md](../tests/browser.md) fails any name without a letter or digit, so a glyph alone fails. 2026-12-21: the blind run wrote "⋯" buttons as a P1 verdict, the rerun as a hypothesis citing the card | P2 minor | Maintainer decision: write "no letter or digit" into the card applicability, a behaviour change announced in a minor version, or relax the test to the card | Open, decision needed |
 | Router discipline | 2026-12-21 blind run: route stated as three references, but the review checklist and two test specifications were also read, cut at 400 lines. The rerun read exactly three | P2 minor | Watch; the loading restructure of phase 4 states what counts against the three | Open, watch |
 | tests/motion.md:53 | A comment cites SKILL.md for the 120 to 220 ms daily range; that range lives in references/animation.md since 2.0.0 | P3 polish | Point the comment at references/animation.md when the motion specification is next touched | Open |
+| Standard exceptions not written in sourced cards | Phase 3 source check, 2026-12-21, by Claude: NMU-003 omits the WCAG 1.4.3 Incidental and Logotypes exceptions; NMU-013 the 3.3.3 security or purpose exception; NMU-037 the 1.4.11 inactive and user-agent exceptions; NMU-039 the 2.3.3 essential exception; NMU-042 the 2.5.8 Spacing, Equivalent, Inline, User Agent Control and Essential exceptions; NMU-045 the 2.2.2 essential exception and its parallel-content condition. NMU-001 keeps its own row. Each [rule page](rules/README.md) lists them with the quoted text | P2 minor | Maintainer decision, card by card: write the exceptions, bounded, as a behaviour change announced in a minor version; or keep the stricter applicability and say so in the source line | Open, decision needed |
+| NMU-010 indicator contrast | [references/loading.md](../references/loading.md) asks the desktop ring's arc to meet 4.5:1 and cites NMU-003, whose card applies to visible text; the NMU-010 card writes no contrast number; WCAG 1.4.11 asks 3:1 for graphics needed to understand content | P2 minor | Maintainer decision: give NMU-010 its own contrast threshold, a behaviour change, or have loading.md stop citing NMU-003 for a graphic | Open, decision needed |
+| README visual, NMU-001 value | Merged from `main`, pull request 2: README.md:147 and README.fr.md:147, alternative text of `assets/report-with-numbers.png`, and the PNG itself read "threshold 48 px" next to NMU-001; the card says 44 px. Found by the number-next-to-ID check | P2 minor | Maintainer decision: correct the alternative text in both READMEs and the PNG | Open, decision needed |
+| Card test fields | NMU-021, NMU-022 and NMU-023 are measured by static checks in [tests/targets.md](../tests/targets.md) that their cards do not list; NMU-045 links [tests/motion.md](../tests/motion.md), which names looping animation among what it refuses but holds no check for it. Each rule page states the real coverage | P3 polish | Align the test fields when those cards next change for another reason | Open |
 
 ## Waivers, with expiry
 
@@ -38,6 +42,13 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | No worked prove claim for those surfaces; announcement states the limit | Second-domain prove case in v2 format, or expiry review renewing with a new reason | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 2.2.0
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Card source lines said more than their standard, a P1 by the phase 3 mandate: NMU-013 named WCAG 3.3.1 and 3.3.3 alone, which cover automatically detected input errors, not kept data, next step or server errors; NMU-039 named WCAG 2.3.3 alone, which covers motion triggered by interaction, not every duration nor autonomous motion | 2.2.0 source lines end with "NMU, assumed"; threshold, severity and applicability unchanged | Rule pages [NMU-013](rules/NMU-013.md) and [NMU-039](rules/NMU-039.md) quote the criteria, WCAG 2.2 of 12 December 2024, read 2026-12-21 |
+| CREDITS.md and references/landing-brand.md called "under 0.1" the Core Web Vitals "good" bound for layout shift; web.dev says 0.1 or less, at the 75th percentile | 2.2.0 wording in both files; NMU-041 unchanged, stricter at 0.1 | Rule page [NMU-041](rules/NMU-041.md) quotes web.dev, read 2026-12-21 |
 
 ## History, fixed in 2.1.0
 

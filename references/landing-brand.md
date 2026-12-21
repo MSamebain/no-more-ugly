@@ -55,9 +55,10 @@ measured, conversion tricks that deceive.
   skill's working thresholds, stated as such, median of three runs on the
   default mobile profile, or the miss registered with its chosen fix
   (NMU-041).
-- Largest contentful paint at most 2.5 s and layout shift under 0.1 (NMU-041), the
-  Core Web Vitals "good" bounds, lab or field stated, fonts and hero media budgeted, nothing essential behind a
-  script that can fail silently.
+- Largest contentful paint at most 2.5 s and layout shift under 0.1 (NMU-041);
+  Core Web Vitals call 2.5 s or less and 0.1 or less "good", so the layout
+  shift budget is stricter at 0.1. Lab or field stated, fonts and hero media
+  budgeted, nothing essential behind a script that can fail silently.
 - Semantic structure, heading order, alt text that says something, focus
   visible, zoom 200%, dark or forced-colours checked where the brand
   ships them.
