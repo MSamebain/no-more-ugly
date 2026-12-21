@@ -1,0 +1,40 @@
+# Documentation
+
+Everything here is for people. The skill loads none of it: agents read
+[SKILL.md](../SKILL.md), the [rule index](../references/rejection.md) and
+the references it routes to.
+
+## Using the skill
+
+- [Why was my screen refused?](faq.md): the refusals people meet first,
+  each linked to its rule page.
+- [Rule pages](rules/README.md): one page per rule, NMU-001 to NMU-045,
+  source checked, reason, fictional cases that pass, fail and do not
+  apply, exceptions, test, history.
+- [Report specification](report-spec.md): the v2 report field by field,
+  so a person or a tool can write and check one.
+- [Positioning](positioning.md): what the skill does, what it does not,
+  and when another tool fits better.
+
+## Proof
+
+- [Agent trials](agent-trials.md): every agent run, dated.
+- [Evals](evals/2026-12-21-claude-code/README.md), [round 2](evals/2026-12-21-claude-code-round-2/README.md)
+  and a [round 3 proposal](evals/round-3-proposal.md): with and without
+  the skill, defeats published.
+- [Terrain cases](cases/README.md): a sealed fictional review for each of
+  the five terrains.
+- [Load budget](load-budget.md): words loaded per verb and route.
+- [External read-through protocol](external-read-protocol.md): one page
+  the maintainer runs with an outside reader.
+- [Trials](trials/) and [cases](cases/): fixtures, grids, seals and
+  reports, verbatim.
+
+## Governance
+
+- [Governance](governance.md): rule lifecycle, proposals, false refusals,
+  decision log.
+- [Known gaps](known-gaps.md): the register, open gaps, waivers, history.
+- [Release notes](releases/), one file per version.
+- [Repository showcase](repository-showcase.md): the settings only the
+  maintainer can change, with exact values.

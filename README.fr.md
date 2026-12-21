@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.3.3](https://img.shields.io/badge/version-2.3.3-black.svg)](CHANGELOG.md)
+[![Version 2.4.0](https://img.shields.io/badge/version-2.4.0-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -14,7 +14,7 @@ No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou
 
 Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
 
-Les skills de design conseillent bien. Le conseil n'est pas la livraison : l'humain finit toujours par repasser derrière l'agent. Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
+Les skills de design conseillent bien. Le conseil n'est pas la livraison : le jour où ce skill est né, l'humain est repassé quatre fois derrière l'agent. Mesuré depuis, avec le même modèle : une revue sans le skill trouve presque les mêmes défauts plantés ; avec lui, les rapports portent des gestes de retest humain dans 18 exécutions sur 18 contre 0 sur 18, et des mesures navigateur dans 15 sur 18 contre 1 sur 18, pour environ trois fois le temps et quatre fois le coût par exécution ([tour 2 des évals](docs/evals/2026-12-21-claude-code-round-2/results.md), en anglais). Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
 
 Par Mathieu Delahousse, directeur créatif à Bordeaux.
 
@@ -89,11 +89,17 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 5. [Le registre vivant des écarts](examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
 6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
 7. [Audit localisé, IDs de règles](examples/audit-file-line.md) — constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
-8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit.
-9. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre.
-10. [Budget de chargement et rejeu](docs/load-budget.md) — les mots que charge un agent, par verbe et par route : l'index des règles et les fiches par ID de la 2.3.0 chargent 41 % à 50 % de moins sans fiche lue ; un rejeu de la revue de la phase 1, scellé avant les exécutions, garde la même qualité (en anglais).
-11. [Cas par terrain](docs/cases/README.md) — chaque terrain, mobile, produit desktop, formulaires et dashboards denses, landing et marque, sortie d'IA conversationnelle, a une revue sur écran fictif contre une grille scellée avant elle, chaque contrôle mesuré ; desktop et IA conversationnelle ajoutés en 2.3.1, une exécution à l'aveugle chacun, rapports mot pour mot. Les cas vécus hors mobile attendent du matériau réel (en anglais).
-12. [Spécification du rapport](docs/report-spec.md) et [gouvernance](docs/governance.md) — le rapport v2 champ par champ, valeurs permises, un exemple valide et un invalide, la règle de compatibilité et ce que la v2 laisse ouvert ; le cycle de vie d'une règle, les procédures de proposition et de faux refus, le journal des décisions. Ajoutées en 2.3.2 (en anglais).
+8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit ; son empreinte de scellé a été gardée hors du dépôt, on ne peut donc pas la vérifier depuis le dépôt.
+
+## Preuves dans ce dépôt
+
+Ce qui a été mesuré sur le skill lui-même, défaites comprises. Les exécutions sont datées et publiées en entier ; quand une grille les note, elle a été commitée avant qu'elles ne tournent.
+
+1. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre.
+2. [Budget de chargement et rejeu](docs/load-budget.md) — les mots que charge un agent, par verbe et par route : l'index des règles et les fiches par ID de la 2.3.0 chargent 41 % à 50 % de moins sans fiche lue ; un rejeu de la revue de la phase 1, scellé avant les exécutions, garde la même qualité (en anglais).
+3. [Cas par terrain](docs/cases/README.md) — chaque terrain, mobile, produit desktop, formulaires et dashboards denses, landing et marque, sortie d'IA conversationnelle, a une revue sur écran fictif contre une grille scellée avant elle, chaque contrôle mesuré ; desktop et IA conversationnelle ajoutés en 2.3.1, une exécution à l'aveugle chacun, rapports mot pour mot. Les cas vécus hors mobile attendent du matériau réel (en anglais).
+4. [Spécification du rapport](docs/report-spec.md) et [gouvernance](docs/governance.md) — le rapport v2 champ par champ, valeurs permises, un exemple valide et un invalide, la règle de compatibilité et ce que la v2 laisse ouvert ; le cycle de vie d'une règle, les procédures de proposition et de faux refus, le journal des décisions. Ajoutées en 2.3.2 (en anglais).
+5. [Essais par agent](docs/agent-trials.md) — chaque exécution d'agent, datée, avec version, chemin d'installation, prompt et résultat : Claude Code a déclenché le skill seul ; Codex le liste depuis quatre dossiers, un essai de déclenchement reste à faire ; Cursor non lancé (en anglais).
 
 ![Chargement honnête et états : progression réelle à 72 pour cent avec retour au geste, état vide avec une sortie, état d'erreur avec un réessai](assets/loading-and-states.png)
 
@@ -127,10 +133,16 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
   - Codex : `~/.agents/skills/no-more-ugly/` ou `~/.codex/skills/no-more-ugly/` pour tous les projets ; `.agents/skills/no-more-ugly/` ou `.codex/skills/no-more-ugly/` dans un projet.
   - Cursor : `.agents/skills/no-more-ugly/` ou `.cursor/skills/no-more-ugly/` dans le projet, ou une règle projet pointant sur le `SKILL.md` du dossier copié.
   - Copilot, Gemini et équivalents : copier le dossier dans le répertoire skills ou instructions de l'agent ; si un seul fichier d'instructions est lu, le pointer sur le `SKILL.md` copié en gardant le dossier à côté pour que les références se résolvent.
+- **Agents qui lisent un fichier AGENTS.md mais aucun dossier de skills :** après avoir installé ou copié le dossier, ajoutez ces lignes à l'AGENTS.md du projet. Non vérifié dans un essai consigné.
+
+  ```markdown
+  ## Interface work
+  Before building, changing or reviewing any product screen, read `.agents/skills/no-more-ugly/SKILL.md` and follow it, with the references it routes to.
+  ```
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.3.3, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.3.3](docs/releases/v2.3.3.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.4.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.4.0](docs/releases/v2.4.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus ces illustrations du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -190,4 +202,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 2.3.3.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 2.4.0.

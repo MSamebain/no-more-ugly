@@ -2,6 +2,39 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.4.0 — 2026-12-21
+
+Improvement lot after phase 7, by Claude on branch
+`reference/claude-improvements`, from an improvement review of the
+repository and a methodology review by a research agent. Minor: the rule
+pages are restructured without change of meaning, announced here. No
+threshold, severity, source, applicability, card file or report field
+changed; no rule added or retired; the report contract stays v2.
+
+- Rule pages, the announced change: a "Does not apply, fictional" case on
+  each of the 45 pages, from the card's "Does not apply when"; WCAG 2.4.11
+  named as related on the NMU-023 and NMU-037 pages; Interaction to Next
+  Paint named as not adopted on the NMU-041 page; a 2.4.0 history row on
+  each page. Cards unchanged.
+- README, both languages: the claim that the human always redoes the
+  agent's work replaced by the measured round 2 result and its cost; a
+  "Proof in this repository" section with agent trials; AGENTS.md lines
+  for host projects, not verified in a trial; the 2.0.0 fictional
+  review's seal stated as not checkable from the repository.
+- Loaded words, `LC_ALL=C wc -w`: references/mobile.md 1,282 to 1,287
+  ("46 to 52 px" labelled guidance, not a threshold); landing-brand.md 872
+  to 870 (at most three refinements, as NMU-034); checklists/review.md 792
+  to 796. SKILL.md and the rule index unchanged.
+- New pages: [docs/README.md](docs/README.md), an index;
+  [eval round 3 proposal](docs/evals/round-3-proposal.md), proposed, not
+  sealed, not run.
+- Release notes carry SHA-256 hashes of SKILL.md, the rule index and the
+  card files, a lesson credited to Vercel web-design-guidelines in
+  CREDITS.md. llms.txt aligned on the README for the fictional review.
+- Register: new rows for the tagged release, focus hidden by fixed bars,
+  INP, files that are not Markdown and community files, each a maintainer
+  decision or action; the Evals row points at the round 3 proposal.
+
 ## 2.3.3 — 2026-12-21
 
 Phase 7 of the reference mission, presence on GitHub without artifice,

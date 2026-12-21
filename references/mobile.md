@@ -60,7 +60,7 @@ Local numbers flatter. Budgets are measured on the deployed preview, real networ
 
 ## Touch
 
-- Targets meeting 44 px (NMU-001), full column width where possible, 46 to 52 px for primary navigation rows. Native apps: 44 pt on iOS, 48 dp on Android, as their platform guidance asks.
+- Targets meeting 44 px (NMU-001), full column width where possible, 46 to 52 px for primary navigation rows as guidance, not a threshold. Native apps: 44 pt on iOS, 48 dp on Android, as their platform guidance asks.
 - Inputs meeting 16 px (NMU-004) on touch iOS, anti-zoom.
 - No hover-only action. No sticky hover states on touch.
 - No HTML5 drag and drop on touch. It captures the finger and kills the tap. Fine pointers only.

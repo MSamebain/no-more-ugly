@@ -131,4 +131,8 @@ points of the [report specification](report-spec.md#open-points); NMU-001
 exceptions; exceptions of other sourced cards; NMU-010 indicator contrast;
 NMU-044 card and test; landscape on the mobile route; form fallback; card
 files skipped before citing; archetype risks on review; browser
-specification sampling; README visual value; the eval rule for delivery.
+specification sampling; README visual value; the eval rule for delivery
+and the round 3 proposal; focus hidden by fixed bars, WCAG 2.4.11; INP in
+NMU-041; files that are not Markdown; community files; the two choices of
+this page, below the lifecycle table and in the register row "Governance,
+choices to confirm".

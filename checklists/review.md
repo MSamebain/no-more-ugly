@@ -20,7 +20,7 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 
 ## 3. Targets and density
 
-- [ ] Every target measured: at least 44 px on touch (NMU-001), 32 px primary and 24 px dense secondary on pointer (NMU-042). Navigation rows 46 to 52 px.
+- [ ] Every target measured: at least 44 px on touch (NMU-001), 32 px primary and 24 px dense secondary on pointer (NMU-042). Navigation rows 46 to 52 px, guidance, not a threshold.
 - [ ] Inputs at least 16 px on touch (NMU-004). Bottom-bar labels at least 11 px (NMU-021). Badges legible.
 - [ ] Density sized for the device, not desktop compressed. Long names truncate without overlap.
 

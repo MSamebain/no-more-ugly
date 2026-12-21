@@ -10,8 +10,8 @@ page is the bug.
 
 Each page carries the card word for word (threshold, severity, source,
 method, applicability, test), then the source checked against the published
-text, the reason for the rule, a fictional case that passes and one that
-fails, the exceptions in force and those of the source the card does not
+text, the reason for the rule, a fictional case that passes, one that
+fails and one where the rule does not apply, the exceptions in force and those of the source the card does not
 adopt, the test that measures it, where the repository shows it, and its
 history by version.
 

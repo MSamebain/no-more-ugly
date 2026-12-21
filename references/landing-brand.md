@@ -102,4 +102,4 @@ Before passes, the direction fits in five lines, shown and validated:
 4. Colour moments: where colour speaks, and where it stays silent.
 5. Signature detail: the one detail a competitor cannot reuse without looking like a copy.
 
-Then stop for validation. Passes follow in order: structure, type, colour, motion, proof. If the page already passes its thresholds and carries its claims, say already good, propose at most two or three refinements, and do not redesign (NMU-034).
+Then stop for validation. Passes follow in order: structure, type, colour, motion, proof. If the page already passes its thresholds and carries its claims, say already good, propose at most three refinements, and do not redesign (NMU-034).
