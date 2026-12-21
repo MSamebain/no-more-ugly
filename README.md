@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.3.2](https://img.shields.io/badge/version-2.3.2-black.svg)](CHANGELOG.md)
+[![Version 2.3.3](https://img.shields.io/badge/version-2.3.3-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -22,15 +22,23 @@ Français : [README.fr.md](README.fr.md)
 
 Keywords: UI, UX, product design, mobile UX, installed web app, desktop product, forms, dashboards, landing pages, brand surfaces, accessibility, design review, AI agents.
 
-> **Try it now, no install:** give your agent the whole folder at the exact commit you reviewed, pin that commit, never [SKILL.md](SKILL.md) alone or a moving branch, and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast. One finding per line: file:line, rule ID, P0 to P3, evidence, correction. Write Not reviewed for what you did not cover. Do not modify anything.”
+## Quick start
 
-**Install in one command:**
+Three gestures, aimed at 60 seconds for someone new to the skill. That target is not yet measured with an outside reader; the install step took 2.9 s and 3.3 s in an empty folder on 2026-12-21 (installer 1.12.1, Node 22, a cloud container).
+
+**Install** it in your project:
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-Prefer to read before you install? Copy the folder manually, or start from [SKILL.md](SKILL.md). Full options are in [Install](#install).
+**Ask** your agent, naming the skill and the file:
+
+> Review the screen in app.html with No More Ugly. Do not modify anything.
+
+**Read** the report. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
+
+Without installing: give your agent the whole folder at the exact commit you reviewed, never [SKILL.md](SKILL.md) alone or a moving branch, with the same request. Every install path, per agent: [Install](#install). What the skill does not do, and when another tool fits better: [positioning](docs/positioning.md).
 
 ## The enemy
 
@@ -101,7 +109,7 @@ Use the big ones for what they do best. No More Ugly is deliberately narrower.
 | Animation taste and polish | Emil Kowalski skills |
 | Daily product UI and UX, installed mobile web app, desktop product, forms and dense dashboards, landing under the brand's direction, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
 
-The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. The illustrations in this README are static images; nothing executes.
+The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. The illustrations in this README are static images; nothing executes. Facts, licences and dates behind this table, and what the skill does not do: [positioning](docs/positioning.md).
 
 ## Install
 
@@ -122,7 +130,7 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.3.2, see [CHANGELOG.md](CHANGELOG.md) and the [v2.3.2 release notes](docs/releases/v2.3.2.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 2.3.3, see [CHANGELOG.md](CHANGELOG.md) and the [v2.3.3 release notes](docs/releases/v2.3.3.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus these README illustrations. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -182,4 +190,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.3.2.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.3.3.

@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.3.2](https://img.shields.io/badge/version-2.3.2-black.svg)](CHANGELOG.md)
+[![Version 2.3.3](https://img.shields.io/badge/version-2.3.3-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -22,15 +22,23 @@ English: [README.md](README.md)
 
 Mots-clés : UI, UX, product design, UX mobile, webapp installée, produit desktop, formulaires, tableaux de bord, landing pages, surfaces de marque, accessibilité, revue design, agents IA.
 
-> **Essayez tout de suite, sans installation :** donnez à votre agent le dossier entier au commit exact que vous avez relu, épinglez ce commit, jamais [SKILL.md](SKILL.md) seul ni une branche qui bouge, et dites : « Relis cet écran avec No More Ugly. Compte les touches, mesure les cibles et les contrastes. Un constat par ligne : fichier:ligne, ID de règle, P0 à P3, preuve, correction. Écris Not reviewed pour ce que tu n'as pas couvert. Ne modifie rien. »
+## Démarrage rapide
 
-**Installation en une commande :**
+Trois gestes, visés en 60 secondes pour qui découvre le skill. Cet objectif n'est pas encore mesuré avec un lecteur extérieur ; l'installation a pris 2,9 s et 3,3 s dans un dossier vide le 2026-12-21 (installeur 1.12.1, Node 22, un conteneur cloud).
+
+**Installez-le** dans votre projet :
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-Vous préférez lire avant d'installer ? Copiez le dossier manuellement, ou partez de [SKILL.md](SKILL.md). Options complètes dans [Installation](#installation).
+**Demandez** à votre agent, en nommant le skill et le fichier :
+
+> Review the screen in app.html with No More Ugly. Do not modify anything.
+
+**Lisez** le rapport. Une ligne P0 veut dire que l'écran ne sort pas ; son ID de règle ouvre une [page de règle](docs/rules/README.md) qui dit pourquoi. Not reviewed liste ce qui n'a pas été vérifié ; Human retest donne les gestes qui tranchent le reste. Refusé et vous n'êtes pas d'accord : [pourquoi mon écran est-il refusé ?](docs/faq.md) (en anglais)
+
+Sans installer : donnez à votre agent le dossier entier au commit exact que vous avez relu, jamais [SKILL.md](SKILL.md) seul ni une branche qui bouge, avec la même demande. Chaque chemin d'installation, par agent : [Installation](#installation). Ce que le skill ne fait pas, et quand un autre outil convient mieux : [positionnement](docs/positioning.md) (en anglais).
 
 ## L'ennemi
 
@@ -101,7 +109,7 @@ Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairemen
 | Goût et polish d'animation | Skills d'Emil Kowalski |
 | UI et UX produit quotidien, webapp mobile installée, produit desktop, formulaires et tableaux de bord denses, landing sous la direction de la marque, touches comptées, zones de sécurité, toast au geste, chargement honnête, rapport de livraison chiffré | **No More Ugly** |
 
-La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Les illustrations de ce README sont des images statiques ; rien ne s'exécute.
+La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Les illustrations de ce README sont des images statiques ; rien ne s'exécute. Les faits, licences et dates derrière ce tableau, et ce que le skill ne fait pas : [positionnement](docs/positioning.md) (en anglais).
 
 ## Installation
 
@@ -122,7 +130,7 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 2.3.2, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.3.2](docs/releases/v2.3.2.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 2.3.3, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v2.3.3](docs/releases/v2.3.3.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement, plus ces illustrations du README. Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -182,4 +190,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 2.3.2.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 2.3.3.

@@ -2,6 +2,30 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.3.3 — 2026-12-21
+
+Phase 7 of the reference mission, presence on GitHub without artifice,
+by Claude on branch `reference/claude-phase-7-github-presence`. Patch:
+documentation only. No rule, threshold, card, reference, route or report
+field changed; SKILL.md changes only its version.
+
+- Quick start at the top of both READMEs, at parity: install, ask, read
+  the report. The 60-second aim is stated as a target; only the install
+  step is timed, 2.9 s and 3.3 s in an empty folder.
+- [Why was my screen refused?](docs/faq.md): short answers grouped by
+  report, touch and pointer, contrast, motion, feedback and states, data
+  and delivery; each gives the index value and links its rule page.
+- [Positioning](docs/positioning.md): what the skill does and does not
+  do, what is measured about it, defeats included, and when an
+  accessibility engine, Lighthouse, a direction skill, a style catalogue,
+  an animation skill, a broad rule list or a usability test fits better,
+  with licences and reading dates.
+- [Repository showcase](docs/repository-showcase.md): exact values for
+  the release once merged, twenty topics, the social preview check and
+  four Discussions categories.
+- CREDITS.md: the Vercel web-design-guidelines entry rechecked on
+  2026-12-21. llms.txt lists the quick start, the FAQ and positioning.
+
 ## 2.3.2 — 2026-12-21
 
 Phase 6 of the reference mission, contract and governance, by Claude on
