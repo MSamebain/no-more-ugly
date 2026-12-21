@@ -17,7 +17,9 @@ added, the report format v2 keeps its nine fields.
   the test that measures it, where the repository shows it, and its
   history by version from 1.0.0.
 - Rule cards: each card links its page; the header says the skill does not
-  load the pages and that the card holds where they differ.
+  load the pages and that the card holds where they differ. The file the
+  skill loads at every route grows from 4,225 to 4,400 words (`wc -w`),
+  registered for phase 4.
 - Source check: 11 cards name a public standard, 34 are NMU thresholds.
   Two source lines said more than their standard, a P1: NMU-013, where
   WCAG 3.3.1 and 3.3.3 cover automatically detected input errors only, and
