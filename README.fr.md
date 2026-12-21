@@ -81,7 +81,7 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 6. [Rapport prove : navigation mobile](examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
 7. [Audit localisé, IDs de règles](examples/audit-file-line.md) — constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
 8. [Test de revue sur app fictive](examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit.
-9. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié : 3 briefs gagnés, 2 nuls, 1 perdu ; le seuil proposé n'est pas atteint, les défaites sont au registre.
+9. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre.
 
 ![Chargement honnête et états : progression réelle à 72 pour cent avec retour au geste, état vide avec une sortie, état d'erreur avec un réessai](assets/loading-and-states.png)
 

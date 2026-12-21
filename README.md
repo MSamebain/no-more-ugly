@@ -81,7 +81,7 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
 7. [Located audit, rule IDs](examples/audit-file-line.md) — findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
 8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated.
-9. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published: won 3 briefs, tie 2, lost 1; the proposed threshold is not met, losses registered.
+9. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published. Round 1: won 3 briefs, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures: won 1, tie 5, lost 0. The adopted threshold, 6 of 6 won, is not met; the gaps are registered.
 
 ![Honest loading and states: real progress at 72 percent with feedback at the tap, an empty state with a way out, and an error state with a retry](assets/loading-and-states.png)
 

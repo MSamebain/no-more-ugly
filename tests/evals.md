@@ -141,3 +141,20 @@ before the runs, at least 5 won and none lost, is not met. Threshold adopted by 
 reaches 3 of 6: criterion 2 stays open. Briefs 2, 3 and 4 entered the gap register under
 protocol point 5. History: for 2.0.0 no non-interactive run was executed
 in the authoring environment, and the tables stayed empty.
+
+### Round 2, 2.1.0
+
+Harder fixtures, same frozen IDs, prompts and scoring rules, sealed in
+`d17623f` before the runs; NMU-011 applicability fixed first. Sealed
+comparison per brief: won 1; tie 2, 3, 4, 5 and 6; lost none; false
+positives 0 in both arms. The adopted threshold, 6 of 6 won, is not met.
+Full record: [round 2](../docs/evals/2026-12-21-claude-code-round-2/README.md).
+
+| Criterion | Baseline | With skill |
+|---|---|---|
+| Planted defects caught | 33 of 36 | 36 of 36 |
+| False positives | 0 | 0 |
+| Planted P0 at the top tier | 17 of 18 | 18 of 18 |
+| Not reviewed list | 1 of 18 | 18 of 18 |
+| Human retest steps | 0 of 18 | 18 of 18 |
+| Measured in a browser | 1 of 18 | 15 of 18 |

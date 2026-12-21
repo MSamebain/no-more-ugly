@@ -19,7 +19,16 @@ announced here.
 - Eval round 2: fixtures, grids, prompts and run script sealed before the
   runs in
   [docs/evals/2026-12-21-claude-code-round-2](docs/evals/2026-12-21-claude-code-round-2/SEAL.txt).
-  Results are added to this entry after the runs.
+  Same prompts, frozen IDs and scoring rules as round 1; new fictional
+  products, defects less visible. Result by the sealed rule: won brief 1,
+  tie 2 to 6, lost none, 0 false positives in either arm. The threshold
+  adopted by the maintainer, 6 of 6 won, is not met. The skill's measured
+  difference is in delivery: P0 at the top tier 18 of 18 against 17,
+  Not reviewed list 18 against 1, retest steps 18 against 0, browser
+  measures 15 against 1. Record:
+  [round 2](docs/evals/2026-12-21-claude-code-round-2/README.md).
+- Register: brief 3 loss closed by the NMU-011 fix; the threshold row
+  states both rounds and the decision now needed.
 
 ## 2.0.4 — 2026-12-21
 
