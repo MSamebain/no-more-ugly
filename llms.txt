@@ -2,7 +2,7 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-Pure Markdown skill, version 2.0.2. Zero script, zero hook, zero telemetry, zero network; one illustration in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+Pure Markdown skill, version 2.0.2. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
 
 Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis, a suspicion never raises severity; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures within 300 ms (NMU-007), feedback at the gesture and never an early success, loading honest; no measured report, no delivery, Not reviewed written.
 
