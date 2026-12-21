@@ -28,6 +28,17 @@ no rule added or retired; the report format v2 keeps its nine fields.
 - Rule pages link their index line and card file, with a 2.3.0 history
   row. CONTRIBUTING.md: thresholds change on the index line; new
   self-check gesture "loaded words measured".
+- Replay of the phase 1 review, under a protocol sealed before the runs
+  in `32f923c`: three runs on 2.2.0 and three on 2.3.0, same fixture,
+  prompt, grid and model. Quality holds by the sealed rule: expected
+  verdicts 33 and 32 of 36, false positives 0 and 0, traps kept 12 and 12;
+  median words loaded 9,635 and 5,938. Only one 2.3.0 run read the card
+  file of every ID it cited, registered as a P2 maintainer decision. One
+  deviation, published: the batch script's void check misread a failed
+  tool call and was fixed after the first run, which stays valid. See
+  [docs/trials/2026-12-21-phase-4-replay](docs/trials/2026-12-21-phase-4-replay/README.md).
+- Register: the loaded-words row moves to history; new row "card files
+  skipped before citing"; router discipline updated with the replay.
 
 ## 2.2.0 — 2026-12-21
 

@@ -144,6 +144,15 @@ from the NMU-013 card file printed `['NMU-013']`; a word changed in the
 NMU-044 index line printed `['NMU-044']`. Both changes were reverted
 before the result above.
 
+## Measured in a replay
+
+The phase 1 review was replayed three times on 2.2.0 and three times on
+2.3.0 under a protocol sealed before the runs. Words loaded per run,
+whole files counted: 2.2.0 11,328, 9,635 and 8,013; 2.3.0 6,434, 4,022 and
+5,938. Quality held by the sealed rule. One 2.3.0 run read the card file
+of every ID it cited, two did not. Record:
+[docs/trials/2026-12-21-phase-4-replay](trials/2026-12-21-phase-4-replay/README.md).
+
 ## What did not change
 
 No threshold, severity, source, method, applicability, example, waiver

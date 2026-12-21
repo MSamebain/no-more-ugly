@@ -33,6 +33,7 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 - [Eval record, 2026-12-21](docs/evals/2026-12-21-claude-code/README.md): six briefs, 36 runs, same model with and without the skill, grids sealed before the runs; won 3, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures, 2.1.0: won 1, tie 5, lost 0. Adopted threshold, 6 of 6 won: not met.
 - [Agent trials](docs/agent-trials.md): every agent run, dated, with version, install path, prompt and result.
 - [External read-through protocol](docs/external-read-protocol.md): one page the maintainer runs with a real outside reader.
+- [Load budget](docs/load-budget.md): words loaded per verb and route, measured; proof that the 2.3.0 split lost no ID and changed no field; replay of the phase 1 review, sealed before the runs.
 - [Rule pages](docs/rules/README.md): one page per rule for human readers, not loaded by the skill; source checked against the published standard, reason, fictional pass and fail, exceptions, test, history.
 - [Known gaps before sharing](docs/known-gaps.md): open blockers, nothing claimed that did not happen.
 - [Credits](CREDITS.md): inspirations, licences, ideas retained and not retained, verification dates.
