@@ -3,8 +3,10 @@
 One page per No More Ugly rule, NMU-001 to NMU-045, written for human
 readers: maintainers, reviewers, contributors who want to know where a
 number comes from before they argue with it. The skill does not load these
-pages; agents read the [rule cards](../../references/rejection.md), and
-where a page and its card differ, the card holds and the page is the bug.
+pages; agents read the [rule index](../../references/rejection.md), which
+holds every threshold, and the card file of each ID they cite, in
+references/cards; where a page and its card differ, the card holds and the
+page is the bug.
 
 Each page carries the card word for word (threshold, severity, source,
 method, applicability, test), then the source checked against the published
@@ -95,7 +97,7 @@ history by version.
   row on the page; a threshold change stays a behaviour change, announced in
   the changelog.
 - Self-check before a release, in [CONTRIBUTING.md](../../CONTRIBUTING.md):
-  45 cards, 45 pages, 45 index rows, each page's card table equal to its
-  card, each card linking its page.
+  45 index lines, 45 card files, 45 pages, each page's card table equal to
+  its card, each card file linking its page.
 - A retired rule keeps its ID, its card marked retired, and its page kept
   with the retirement in its history.

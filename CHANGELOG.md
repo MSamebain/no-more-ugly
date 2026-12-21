@@ -2,6 +2,33 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.3.0 — 2026-12-21
+
+Phase 4 of the reference mission, a lighter load, by Claude on branch
+`reference/claude-phase-4-load`. Minor: a restructuring of what the agent
+loads, without change of meaning, announced here. No threshold, severity,
+source, method, applicability, example, waiver template or test changed;
+no rule added or retired; the report format v2 keeps its nine fields.
+
+- Rule index: references/rejection.md keeps the operating rules, the gap
+  register, same-state proof and waivers word for word, and one line per
+  rule: ID, title, severity, threshold, card link. It falls from 4,400 to
+  1,180 words (`LC_ALL=C wc -w`) and stays loaded at every route.
+  Threshold values live there only.
+- Card files: references/cards/NMU-001.md to NMU-045.md hold every other
+  field of each card word for word, 3,347 words in all, 66 to 86 each.
+  An agent reads the card file of an ID before citing it; card files do
+  not count against the three references.
+- SKILL.md routes to the index and the card files, 892 to 913 words.
+- Words loaded per route with no card file read: 6,438 to 7,813 before,
+  3,239 to 4,614 after, 41 % to 50 % less; each card file read adds 66 to
+  86 words. Measures and the proof block in
+  [docs/load-budget.md](docs/load-budget.md): 45 IDs before and after, 495
+  fields and four sections identical once links are resolved.
+- Rule pages link their index line and card file, with a 2.3.0 history
+  row. CONTRIBUTING.md: thresholds change on the index line; new
+  self-check gesture "loaded words measured".
+
 ## 2.2.0 — 2026-12-21
 
 Phase 3 of the reference mission, one page per rule, by Claude on branch

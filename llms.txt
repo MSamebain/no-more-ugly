@@ -2,7 +2,7 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-Pure Markdown skill, version 2.2.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+Pure Markdown skill, version 2.3.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
 
 Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis, a suspicion never raises severity; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures within 300 ms (NMU-007), feedback at the gesture and never an early success, loading honest; no measured report, no delivery, Not reviewed written.
 
@@ -14,7 +14,7 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 - [README.fr.md](README.fr.md): French version, same sections.
 
 ## References, load at most three per task
-- [Rejection](references/rejection.md): rule IDs NMU-001 to NMU-045, each with source and measuring method, triple proof, same-state proof, waivers, gap register.
+- [Rejection](references/rejection.md): index of rule IDs NMU-001 to NMU-045, each with severity and threshold, loaded at every route; operating rules, triple proof, same-state proof, waivers, gap register. One card file per rule in references/cards (for example [NMU-001](references/cards/NMU-001.md)), read before citing the ID: source, measuring method, applicability, examples, waiver template, test.
 - [Mobile](references/mobile.md): A, B, C, primitives, safe areas, counted taps, budgets, installed web app, viewport-audit.
 - [Desktop](references/desktop.md): density, keyboard, panels, selection, drag alternatives.
 - [Forms and dense dashboards](references/forms-dashboards.md): labels, repairable errors, natural input, tables, named failures.
@@ -39,4 +39,4 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 
 ## Limits
 Not a component library, style generator, detector, hook or CLI. Not a brand-identity generator. Proof breadth today: one product, one day, stated plainly; desktop, forms, dashboards and landing references ship without a worked prove case yet. Install and triggering state: see docs/known-gaps.md, the single source; not recopied here.
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 rule pages, version 2.2.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.3.0.

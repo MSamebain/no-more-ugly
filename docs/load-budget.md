@@ -1,0 +1,152 @@
+# Load budget: words an agent loads, by verb and route
+
+Phase 4 of the reference mission (criteria 1 and 7), by Claude on branch
+`reference/claude-phase-4-load`, 2026-12-21. What an agent reads when the
+skill triggers, measured, and the one restructuring that lowers it without
+losing a rule.
+
+## How words are counted
+
+- Words as `LC_ALL=C wc -w` counts them: the count the mission quotes,
+  4,219 words for references/rejection.md at 2.0.2 (`d3529fe`). In the C
+  locale an isolated dash is not a word; a UTF-8 locale counts 450 more in
+  that file at 2.2.0. Bytes are given where they matter.
+- A route loads SKILL.md and the three references of the route table in
+  SKILL.md. Host product context, the files of the reviewed project and
+  test specifications are not counted: they do not depend on the skill's
+  layout.
+- Surfaces measured for `review`, `refuse` and `prove`: mobile, desktop,
+  forms-dashboards. The landing and new-product rows are the table's own.
+- Executed in this lot on the files of `2c7eab2` (2.2.0) and of 2.3.0.
+
+## Before, 2.2.0
+
+references/rejection.md held 4,400 words, 36,497 bytes: the index, the
+operating rules and all 45 cards. It is loaded on every route and made 56 %
+to 68 % of the words each route loads. The route references cite 1 to 10
+IDs each, and most cards are cross-cutting (contrast, states, feedback,
+proof): grouping cards by route would load most of them on every route, so
+the restructuring keeps one index for all routes and reads card detail per
+cited ID.
+
+## The restructuring, 2.3.0
+
+- references/rejection.md keeps, word for word, the operating rules, the
+  gap register, same-state proof and waivers, and one index line per rule:
+  ID, title, severity, threshold, link to its card file. 1,180 words, 8,810
+  bytes. Threshold values live there only.
+- references/cards/NMU-001.md to NMU-045.md: every other field of each
+  card, word for word, in the same order: severity, source, method,
+  applicability, non-applicability, verdict and hypothesis examples,
+  waiver template, test, page. 45 files, 3,347 words; 66 to 86 words each,
+  median 74.
+- SKILL.md: before citing an ID, read its card file; card files do not
+  count against the three references. SKILL.md grows from 892 to 913
+  words.
+
+## After, by verb and route
+
+| Verb | Route | References | 2.2.0 | 2.3.0, no card file read | Change |
+|---|---|---|---|---|---|
+| `review` | audit, surface mobile | rejection + mobile + states | 7,221 | 4,022 | -3,199 (-44 %) |
+| `review` | audit, surface desktop | rejection + desktop + states | 6,685 | 3,486 | -3,199 (-48 %) |
+| `review` | audit, surface forms-dashboards | rejection + forms-dashboards + states | 6,868 | 3,669 | -3,199 (-47 %) |
+| `refuse` | remake, surface mobile | rejection + mobile + delivery | 7,813 | 4,614 | -3,199 (-41 %) |
+| `refuse` | remake, surface desktop | rejection + desktop + delivery | 7,277 | 4,078 | -3,199 (-44 %) |
+| `refuse` | remake, surface forms-dashboards | rejection + forms-dashboards + delivery | 7,460 | 4,261 | -3,199 (-43 %) |
+| `mobile` | daily mobile, loading | mobile + rejection + loading | 7,045 | 3,846 | -3,199 (-45 %) |
+| `mobile` | daily mobile, animation | mobile + rejection + animation | 7,207 | 4,008 | -3,199 (-44 %) |
+| `prove` | delivery, surface mobile | delivery + rejection + mobile | 7,813 | 4,614 | -3,199 (-41 %) |
+| `prove` | delivery, surface desktop | delivery + rejection + desktop | 7,277 | 4,078 | -3,199 (-44 %) |
+| `prove` | delivery, surface forms-dashboards | delivery + rejection + forms-dashboards | 7,460 | 4,261 | -3,199 (-43 %) |
+| `review` | landing/brand | landing-brand + design-context + rejection | 6,629 | 3,430 | -3,199 (-48 %) |
+| `review` | new product brief | product-archetypes + design-context + rejection | 6,438 | 3,239 | -3,199 (-50 %) |
+
+Each card file read adds 66 to 86 words. 2.3.0 loads fewer words than
+2.2.0 on every route as long as at most 42 card files are read, whichever
+they are; reading all 45 costs 148 words more than 2.2.0: the 45 card headings and pointer
+lines, the 45 index links and the SKILL.md sentence.
+
+## Proof: no ID lost, no field changed
+
+Copy this block into a file at the repository root and run it with
+Python 3, the previous release's commit as argument. It rebuilds each card
+of the previous references/rejection.md and each card of the new layout,
+index line plus card file, resolves every relative link to its path from
+the repository root, and compares them field by field; then it compares
+the four shared sections.
+
+```python
+import os, re, subprocess, sys
+# Old: references/rejection.md at the base commit. New: index plus card files.
+BASE = sys.argv[1] if len(sys.argv) > 1 else '2c7eab2'
+old = subprocess.run(['git', 'show', f'{BASE}:references/rejection.md'],
+                     capture_output=True, text=True, check=True).stdout
+new = open('references/rejection.md', encoding='utf-8').read()
+
+def resolve(value, from_dir):
+    # Rewrite each relative link to its path from the repository root.
+    return re.sub(r'\]\(([^)#]+)', lambda m: '](' + os.path.normpath(
+        os.path.join(from_dir, m.group(1))), value)
+
+def old_cards():
+    out = {}
+    for m in re.finditer(r'^### (NMU-\d{3}) — (.+?)\n\n((?:- \*\*.+\n)+)', old, re.M):
+        fields = [(k, resolve(v, 'references'))
+                  for k, v in re.findall(r'^- \*\*(.+?):\*\* (.+)$', m.group(3), re.M)]
+        out[m.group(1)] = (m.group(2), fields)
+    return out
+
+def new_cards():
+    out = {}
+    for m in re.finditer(r'^- (NMU-\d{3}) — (.+?) — (P\d) — (.+) \[Card\]\(cards/(NMU-\d{3})\.md\)$', new, re.M):
+        cid, title, sev, thr, target = m.groups()
+        assert cid == target, cid
+        card = open(f'references/cards/{cid}.md', encoding='utf-8').read()
+        head = re.match(r'# (NMU-\d{3}) — (.+)\n', card)
+        assert head.groups() == (cid, title), cid
+        assert 'Threshold:' not in re.sub(r'^Threshold: \[index line\].*$', '', card, flags=re.M), cid
+        fields = [(k, resolve(v, 'references/cards'))
+                  for k, v in re.findall(r'^- \*\*(.+?):\*\* (.+)$', card, re.M)]
+        fsev = dict(fields)['Severity']
+        assert fsev == sev, (cid, 'severity in index and card file differ')
+        out[cid] = (title, [('Threshold', thr)] + fields)
+    return out
+
+def sections(text, names):
+    return {n: re.search(rf'^## {n}\n(.*?)(?=^#{{2,3}} |\Z)', text, re.M | re.S).group(1).strip()
+            for n in names}
+
+o, n = old_cards(), new_cards()
+files = sorted(f[:-3] for f in os.listdir('references/cards') if f.endswith('.md'))
+print('IDs before', len(o), 'after', len(n), 'card files', len(files))
+assert list(o) == list(n) == files, 'an ID was lost, added or reordered'
+diff = [cid for cid in o if o[cid] != n[cid]]
+print('cards differing in any field, links resolved:', diff or 'none')
+names = ['Operating rules', 'Living gap register', 'Same-state proof', 'Waivers']
+so, sn = sections(old, names), sections(new, names)
+print('sections differing:', [k for k in names if so[k] != sn[k]] or 'none')
+fields = sum(len(v[1]) for v in o.values())
+print('fields compared', fields)
+```
+
+Executed 2026-12-21 against `2c7eab2`:
+
+```text
+IDs before 45 after 45 card files 45
+cards differing in any field, links resolved: none
+sections differing: none
+fields compared 495
+```
+
+The block also fails when it should, executed the same day: a word removed
+from the NMU-013 card file printed `['NMU-013']`; a word changed in the
+NMU-044 index line printed `['NMU-044']`. Both changes were reverted
+before the result above.
+
+## What did not change
+
+No threshold, severity, source, method, applicability, example, waiver
+template or test changed; no rule was added or retired; the report format
+v2 keeps its nine fields. The rule pages in [docs/rules](rules/README.md)
+now link the index line and the card file, with a 2.3.0 history row each.

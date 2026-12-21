@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: Mathieu Delahousse
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Entry point; travels with its folder. If links do not resolve, STOP and ask for the whole folder at the reviewed commit. Never load rules from a moving remote branch.
 
-Refuse unproven product UI and UX. Below a blocker threshold, remake the screen and journey; do not decorate either. Threshold values live only in [rejection cards](references/rejection.md); cite IDs elsewhere.
+Refuse unproven product UI and UX. Below a blocker threshold, remake the screen and journey; do not decorate either. Threshold values live only in the [rejection index](references/rejection.md); cite IDs elsewhere.
 
 ## Ten non-negotiable rules
 
@@ -28,7 +28,7 @@ Refuse unproven product UI and UX. Below a blocker threshold, remake the screen 
 
 ## Refuse first, by ID
 
-Blockers are NMU-001 to NMU-015, NMU-037 and NMU-038 in [rejection cards](references/rejection.md). Read the card before citing it: threshold, source, method, applicability, non-applicability, examples, waiver, test. A suspected blocker is a hypothesis line; it never raises another finding. A failing value not rendered on the reviewed surface is hypothesis or registered debt, not verdict.
+Blockers are NMU-001 to NMU-015, NMU-037 and NMU-038 in the [rejection index](references/rejection.md), which gives each threshold. Before citing an ID, read its card file, `references/cards/<ID>.md`: source, method, applicability, non-applicability, examples, waiver, test. A suspected blocker is a hypothesis line; it never raises another finding. A failing value not rendered on the reviewed surface is hypothesis or registered debt, not verdict.
 
 ## STOP and intent
 
@@ -45,7 +45,7 @@ Missing product, brand, business, naming, data, permission, price, legal or clas
 | Landing/brand | `review`, then `refuse` if authorised | landing-brand + design-context + rejection |
 | New product | `review` brief | product-archetypes + design-context + rejection |
 
-Host product context is read before judging and does not count against three. A fourth reference needs a stated reason and replaces the least relevant.
+Host product context is read before judging and does not count against three; nor do card files, read one per cited ID. A fourth reference needs a stated reason and replaces the least relevant.
 
 ## Four verbs
 
@@ -78,7 +78,7 @@ Class is a product decision. Unsettled class: STOP. Detail: [mobile](references/
 - Colour/accent: [color](references/color.md). States/extremes: [states](references/states.md).
 - Desktop: [desktop](references/desktop.md). Forms/dashboards: [forms-dashboards](references/forms-dashboards.md).
 - Landing/brand: [landing-brand](references/landing-brand.md), [design-context](references/design-context.md).
-- Archetypes: [product-archetypes](references/product-archetypes.md). Criteria: [rejection](references/rejection.md).
+- Archetypes: [product-archetypes](references/product-archetypes.md). Criteria: [rejection](references/rejection.md) and its card files.
 - Delivery: [delivery checklist](checklists/delivery.md). Review: [review checklist](checklists/review.md).
 
 Examples: [classification](examples/mobile-classification.md), [gap register](examples/gap-register.md), [located audit](examples/audit-file-line.md), [prove mobile navigation](examples/prove-mobile-navigation.md).

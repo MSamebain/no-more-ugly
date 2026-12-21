@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-black.svg)](CHANGELOG.md)
+[![Version 2.3.0](https://img.shields.io/badge/version-2.3.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -55,7 +55,7 @@ No More Ugly does not promise beauty. It promises refusal: below the threshold, 
 | Empty state without action | error without repair |
 | Delivery without a measured report | no numbers, no delivery |
 
-Full criteria, severities and reasoning: [references/rejection.md](references/rejection.md). One page per rule, for human readers, with its source checked against the published standard: [docs/rules](docs/rules/README.md)
+Full criteria: the [rule index](references/rejection.md), loaded at every route, holds every threshold and severity; one card file per rule in [references/cards](references/cards/NMU-001.md), read before its ID is cited, holds source, method, applicability, examples and test. One page per rule, for human readers, with its source checked against the published standard: [docs/rules](docs/rules/README.md)
 
 ![Targets and contrast, measured on the screen: a refused 32 px target with ghost text at 1.34:1 contrast, next to a proven 48 px target with real text at 7:1](assets/targets-and-contrast.png)
 
@@ -119,7 +119,7 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.2.0, see [CHANGELOG.md](CHANGELOG.md) and the [v2.2.0 release notes](docs/releases/v2.2.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 2.3.0, see [CHANGELOG.md](CHANGELOG.md) and the [v2.3.0 release notes](docs/releases/v2.3.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only, plus these README illustrations. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -154,7 +154,7 @@ Tests you can copy into your project: [tests/README.md](tests/README.md)
 
 ## References
 
-- [Rejection](references/rejection.md) — thresholds, severities, gap register, bounded exceptions
+- [Rejection](references/rejection.md) — rule index with thresholds and severities, operating rules, gap register, waivers; one [card file](references/cards/NMU-001.md) per rule, read before citing it
 - [Rule pages](docs/rules/README.md) — one page per rule for human readers, not loaded by the skill: source checked, reason, fictional cases, exceptions, test, history
 - [Mobile](references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets, installed web app manifest and update
 - [Animation](references/animation.md) — frequency, durations, origins, toast, interruption
@@ -179,4 +179,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 rule pages, version 2.2.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.3.0.
