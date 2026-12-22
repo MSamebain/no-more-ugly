@@ -15,6 +15,7 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 
 - [ ] Mobile side menu imposed? Refuse, propose bottom bar and More page.
 - [ ] `viewport-fit=cover` present? Safe-area insets on fixed bars, landscape included? Focused control never entirely under a fixed or sticky bar?
+- [ ] Fixed bar or drawer: landscape opened at 667 × 320, every destination reached, nothing drawn over a control (NMU-023)?
 - [ ] Any target inside the home-indicator zone, or labels glued to the edge?
 - [ ] Veils or overlays able to intercept taps on menu items? Drag and drop active on touch?
 

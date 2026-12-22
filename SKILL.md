@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: "3.0.2"
+  version: "3.1.0"
   author: Mathieu Delahousse
 ---
 
@@ -86,7 +86,7 @@ Examples: [classification](examples/mobile-classification.md), [gap register](ex
 ## Report v3, fixed format
 
 ```markdown
-Skill: no-more-ugly 3.0.2; report v3; commit <hash or not known>
+Skill: no-more-ugly 3.1.0; report v3; commit <hash or not known>
 Verdict: <PASS/REVISE/ESCALATE>; <one reason>
 Route: <verb>; references: <up to three>
 Classification: <A/B/C or surface per screen>

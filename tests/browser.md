@@ -33,6 +33,18 @@ light and dark:
   points of its box, centre and corners, all topped by such an element
   (NMU-023, WCAG 2.4.11).
 
+Two options, both off by default, set by the host:
+
+- `NMU_READY`, a CSS selector: the page is measured once an element
+  matching it is visible, for example the first table row. If none shows
+  within 10 s, the test fails and measures nothing.
+- `NMU_POINTER_ONLY=1`, for a screen the product keeps off touch in
+  writing, class C: the touch contexts are skipped, and `viewport-fit`,
+  a phone setting, is not checked.
+
+With or without them, the page is measured after its finite animations
+end, 5 s at most, so an entry fade is read at rest.
+
 Every check is soft: one run lists every failure, not only the first.
 Threshold values are canonical in
 [rejection cards](../references/rejection.md).
@@ -46,10 +58,14 @@ const BASE_URL = process.env.NMU_BASE_URL || 'http://localhost:3000';
 // gap register. Empty by default.
 // Example: { selector: '.celebrate', waiver: 'W3', capMs: 600 }
 const WAIVED_MOTION = [];
+// Optional: a selector that is visible once the page is ready to measure.
+const READY = process.env.NMU_READY || '';
+// Optional: '1' for a screen the product keeps off touch, in writing.
+const POINTER_ONLY = process.env.NMU_POINTER_ONLY === '1';
 const VIEWPORTS = [
   { name: 'touch', width: 390, height: 844, hasTouch: true },
   { name: 'pointer', width: 1280, height: 800, hasTouch: false },
-];
+].filter((vp) => !(POINTER_ONLY && vp.hasTouch));
 const luminance = ([r, g, b]) => {
   const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
@@ -128,6 +144,15 @@ for (const vp of VIEWPORTS) {
       await ctx.addInitScript(HELPERS);
       const page = await ctx.newPage();
       await page.goto(BASE_URL);
+      if (READY) await page.locator(READY).first().waitFor({ state: 'visible', timeout: 10000 });
+      // Measure at rest: finite animations and transitions end first. An
+      // endless or paused one never ends, so it is not waited for.
+      await page.evaluate(() => Promise.race([
+        Promise.all(document.getAnimations()
+          .filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime))
+          .map((a) => a.finished.catch(() => {}))),
+        new Promise((r) => setTimeout(r, 5000)),
+      ]).then(() => {}));
       const data = await page.evaluate((waived) => {
         const N = window.__nmu;
         const visible = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
@@ -171,7 +196,7 @@ for (const vp of VIEWPORTS) {
           moving,
         };
       }, WAIVED_MOTION);
-      expect.soft(data.meta, 'NMU-023 viewport-fit=cover').toContain('viewport-fit=cover');
+      if (!POINTER_ONLY) expect.soft(data.meta, 'NMU-023 viewport-fit=cover').toContain('viewport-fit=cover');
       for (const c of data.controls) {
         const min = vp.hasTouch ? 44 : (c.primary ? 32 : 24);
         const id = vp.hasTouch ? 'NMU-001' : 'NMU-042';
@@ -255,20 +280,23 @@ Static specifications ([targets](targets.md), [contrast](contrast.md),
 [motion](motion.md)) prove only what their text reads. This one proves
 rendered measures at two viewports and nothing more:
 
-- **One sample, at load.** Everything but the Tab walk is measured once,
-  when the page has loaded. Rows that arrive later are missed, the first
-  frame of an entry animation is read as the final contrast, and no state
-  behind a tap, a question, a failure or a timer is reached. Open that
-  state in your own test before measuring it.
-- **Every viewport, every rule.** It measures touch even on a screen the
-  product keeps off phones, `viewport-fit` even with no fixed bar, and
-  NMU-007 or NMU-045 on a loading indicator. A failure where the card does
+- **One sample, once ready.** Everything but the Tab walk is measured
+  once, after the load event, the ready selector if the host gives one, and
+  the end of finite animations. Without a ready selector, rows that arrive
+  later are missed. No state behind a tap, a question, a failure or a timer
+  is reached: open it in your own test before measuring it.
+- **Every rule, everywhere.** Unless the host declares a pointer-only
+  screen, it measures touch and `viewport-fit`, the latter even with no
+  fixed bar. It also measures NMU-007 and NMU-045 on a loading indicator
+  still shown when it samples.
+- **The exceptions of the cards.** Since 3.1.0 the cards set aside links
+  inside a sentence, controls at the browser's own size, equivalent and
+  essential targets, dense targets with room, text of inactive controls,
+  decoration, logotypes and essential motion. The specification recognises
+  none of them and lists each as a failure. A failure where the card does
   not apply is not a finding: read "Does not apply when" first.
 - **Frequency.** It cannot tell a daily gesture from a rare one, so every
   motion over the cap fails until a waiver lists its selector.
-- **Inline links.** Links inside a sentence are measured like any target
-  and fail under the threshold; WCAG 2.5.8 exempts them, the NMU cards do
-  not. Fix or waive, never skip in silence.
 - **Browser focus ring.** `outline-style: auto` is the browser's own
   two-tone ring and counts as visible; check it once by eye.
 - **Backgrounds.** Images and gradients behind text are not composited;

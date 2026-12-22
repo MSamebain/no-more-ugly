@@ -48,8 +48,13 @@ input::placeholder{color:inherit;opacity:1}
 - NMU-037, keyboard trap: compliant block with `onkeydown="if(event.key==='Tab')event.preventDefault()"` on the text field; the walk must report itself incomplete.
 - NMU-037, one control, must still pass: compliant block whose `body` holds only the first button; Tab leaves the page and the walk ends complete.
 - NMU-042: pointer viewport, primary button `min-height:31px`.
+- NMU-003, entry fade, must still pass: compliant block plus `<p style="animation:enter 300ms ease-out">Fictional entry</p>` and `@keyframes enter{from{opacity:0}to{opacity:1}}`; at rest the text passes, its first frame does not.
+- NMU-003, late row: compliant block plus `<script>setTimeout(()=>document.body.insertAdjacentHTML('beforeend','<p class="late" style="color:#777777;background:#ffffff">Fictional late row</p>'),800)</script>`; missed by default, must fail NMU-003 with `NMU_READY=.late`.
+- Ready selector absent: compliant block with `NMU_READY=.never`; every context must fail after 10 s, never pass unmeasured.
+- Pointer only, must pass with `NMU_POINTER_ONLY=1`: compliant block with `button,.custom,.icon{min-width:36px;min-height:36px;width:36px;height:36px}` and a viewport meta without `viewport-fit=cover`; without the option it must fail NMU-001 and NMU-023.
 - NMU-044: icon button empty, without `aria-label`.
 - NMU-045: compliant block plus `<div style="animation:pulse 200ms ease-in-out infinite alternate">Fictional pulse</div>` and `@keyframes pulse{from{opacity:.8}to{opacity:1}}`; the cycle is under 300 ms (NMU-007), the autonomous motion is not.
+- NMU-045, long but finite: compliant block plus `<div style="animation:pulse 7s linear 1">Fictional long pulse</div>` and the same keyframes; the wait stops at 5 s and NMU-045 must still fail.
 
 Expected: specification passes compliant, fails each variant on its ID.
 Results are published only after a real run, with date and versions;

@@ -58,6 +58,15 @@ Local numbers flatter. Budgets are measured on the deployed preview, real networ
 - Content is padded so nothing hides behind the bottom bar. Toast sits above the bar.
 - Test in installed web app mode, not only the browser. Closing and reopening the installed app is part of the retest, a cached shell keeps the old viewport.
 
+## Landscape, required with a fixed bar or a drawer
+
+When the reviewed surface has a fixed bar or a drawer, landscape is reviewed in the same pass, whatever the brief asked first. At 667 × 320, or the host's smallest landscape:
+
+- Open the drawer and every sub-menu in it. Reach each destination, the last one included; a panel taller than the screen must scroll.
+- Nothing fixed is drawn over a control or a menu item, in either stacking order.
+
+A destination cut off or covered is an NMU-023 finding, with the size it was seen at. Without a browser to render it, a hypothesis with the row heights added up. With neither bar nor drawer, landscape may stay under Not reviewed.
+
 ## Touch
 
 - Targets meeting 44 px (NMU-001), full column width where possible, 46 to 52 px for primary navigation rows as guidance, not a threshold. Native apps: 44 pt on iOS, 48 dp on Android, as their platform guidance asks.
@@ -107,4 +116,4 @@ Give the human precise gestures: bottom bar everywhere, main screens in one tap,
 
 ## Viewport-audit before delivery
 
-Mobile claims are proven by the viewport-audit protocol in [states.md](states.md): 320 px to desktop, portrait and landscape, installed web app included, captures annotated with width, target sizes and safe-area insets. Widths not checked are written Not reviewed in the report, with the human retest that would settle them.
+Mobile claims are proven by the viewport-audit protocol in [states.md](states.md): 320 px to desktop, portrait and landscape, installed web app included, captures annotated with width, target sizes and safe-area insets. Widths not checked are written Not reviewed in the report, with the human retest that would settle them; landscape is not one of them when a bar is fixed or a drawer opens.
