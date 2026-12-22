@@ -36,7 +36,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 
 > Review the screen in app.html with No More Ugly. Do not modify anything.
 
-**Read** the report. Its Verdict line comes first: PASS, REVISE or ESCALATE. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
+**Read** the report. A short summary comes first, then the block, whose Verdict line says PASS, REVISE or ESCALATE. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
 
 Without installing: give your agent the whole folder at the exact commit you reviewed, never [SKILL.md](skills/no-more-ugly/SKILL.md) alone or a moving branch, with the same request. Every install path, per agent: [Install](#install). What the skill does not do, and when another tool fits better: [positioning](docs/positioning.md).
 

@@ -166,7 +166,8 @@ The separator inside a Findings or Hypotheses line is a space, an em dash
   in this lot ends its correction with `fixed, <measure after>`.
 - **Order and cap:** P0 first, then P1, P2, P3; at most 15 lines. P0 lines
   are never cut. Past 15, one last line `- more: <n>, P1 <a>, P2 <b>, P3
-  <c>` counts the lines cut, and those go to the gap register. The number
+  <c>` counts the lines cut, and those go to the gap register; `review`, which
+  writes nothing, offers to list them. The number
   was measured: the 32 blocks labelled `Findings:` in the eval runs,
   trials, cases and examples published in this repository on 2026-12-22
   hold at most 15 lines; the cap cuts none of them.

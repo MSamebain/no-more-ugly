@@ -1,6 +1,6 @@
 # Rejection criteria
 
-Canonical rule index, loaded at every route. Threshold values live in this index only; other files cite the ID. The rule pages for human readers are not loaded; where a page differs from its card, the card holds.
+Threshold values live in this index only; other files cite the ID. The rule pages for human readers are not loaded; where a page differs from its card, the card holds.
 
 ## Card index
 
@@ -63,7 +63,7 @@ Both applicability texts are the card's, word for word: check them against the e
 
 ## Living gap register
 
-Known gaps live in one register in the product documentation. Each entry states location, trigger, severity, chosen fix and state. Fix gaps in one block, except a critical gap harming users now. Exceptions are waivers, below. Fixed gaps move to history with the commit. Baseline honesty: gaps before, gaps after, new gaps named as failures of the lot. Worked example: [examples/gap-register.md](../examples/gap-register.md).
+One register in the product documentation: location, trigger, severity, chosen fix, state. Fix gaps in one block, except a critical gap harming users now. Exceptions are waivers, below. Fixed gaps move to history with the commit. Baseline honesty: gaps before, gaps after, new gaps named as failures of the lot. Worked example: [examples/gap-register.md](../examples/gap-register.md).
 
 ## Same-state proof
 

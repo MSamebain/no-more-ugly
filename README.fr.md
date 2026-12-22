@@ -36,7 +36,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 
 > Review the screen in app.html with No More Ugly. Do not modify anything.
 
-**Lisez** le rapport. Sa ligne Verdict vient d'abord : PASS, REVISE ou ESCALATE. Une ligne P0 veut dire que l'écran ne sort pas ; son ID de règle ouvre une [page de règle](docs/rules/README.md) qui dit pourquoi. Not reviewed liste ce qui n'a pas été vérifié ; Human retest donne les gestes qui tranchent le reste. Refusé et vous n'êtes pas d'accord : [pourquoi mon écran est-il refusé ?](docs/faq.md) (en anglais)
+**Lisez** le rapport. Un court résumé vient d'abord, puis le bloc, dont la ligne Verdict dit PASS, REVISE ou ESCALATE. Une ligne P0 veut dire que l'écran ne sort pas ; son ID de règle ouvre une [page de règle](docs/rules/README.md) qui dit pourquoi. Not reviewed liste ce qui n'a pas été vérifié ; Human retest donne les gestes qui tranchent le reste. Refusé et vous n'êtes pas d'accord : [pourquoi mon écran est-il refusé ?](docs/faq.md) (en anglais)
 
 Sans installer : donnez à votre agent le dossier entier au commit exact que vous avez relu, jamais [SKILL.md](skills/no-more-ugly/SKILL.md) seul ni une branche qui bouge, avec la même demande. Chaque chemin d'installation, par agent : [Installation](#installation). Ce que le skill ne fait pas, et quand un autre outil convient mieux : [positionnement](docs/positioning.md) (en anglais).
 

@@ -14,7 +14,7 @@ Every module gets a written class before interface code. The class decides which
 
 Rules:
 
-- The class is stated in the delivery report, per module touched. Unsettled class: STOP and ask, with a recommendation; ordered to redo or create, take the strictest plausible one, written `assumed`.
+- The class is stated in the delivery report, per module touched. Unsettled class: as SKILL.md says.
 - A B or C screen still owes safe areas, legible type, 44 px targets (NMU-001) and a visible way back. Degraded never means careless.
 - Promoting B to A is a product decision with its own proof loop, not a responsive accident.
 
@@ -28,7 +28,7 @@ Worked example: [examples/mobile-classification.md](../examples/mobile-classific
 
 ## Zero regression on the other viewport
 
-Mobile adaptation is fenced by its breakpoint: desktop stays identical, pixel for pixel in behaviour, unless the human asked otherwise. And the reverse: a desktop improvement must not break the mobile class promise. Every delivery states which viewport was touched and how the other was checked, tests, build, or honest not-verified.
+Mobile adaptation is fenced by its breakpoint: desktop stays identical, pixel for pixel in behaviour, unless the human asked otherwise. And the reverse: a desktop improvement must not break the mobile class promise. Every delivery states which viewport was touched and how the other was checked.
 
 ## Measured budgets, on the deployed preview
 

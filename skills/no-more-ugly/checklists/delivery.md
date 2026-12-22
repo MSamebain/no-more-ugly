@@ -7,7 +7,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Module classified A, B or C in writing before coding. Unsettled: STOP plus question; ordered to redo or create, strictest plausible class written `assumed`.
 - [ ] Baseline recorded before touching: typecheck, test suite, lint count, known gaps. Delivery proves it did not worsen it.
 - [ ] Open direction or remake: two or three directions compared, different in structure, one recommended. No single silent guess delivered.
-- [ ] Missing decision, data, naming, permission or brand call: STOP plus question with recommendation and options. Nothing invented.
+- [ ] Missing decision, data, naming, permission or brand call: STOP plus question with recommendation and options. Ordered to redo or create: stop only for a missing brand, price, legal, permission or business fact. Nothing invented.
 
 ## Blockers
 
@@ -63,7 +63,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Desktop: keyboard-only daily journey completed, focus visible and returned, shortcuts documented and never animated, hover never the only path, panels from their edge, selection counted, drag and drop with a non-drag alternative, mobile class promise re-checked or marked not verified.
 - [ ] Forms: visible associated labels, placeholder never the label, errors next to fields and repairable, values kept, validation on submit then per field, natural input confirmed editable before it acts, ambiguity shown, double submission guarded.
 - [ ] Tables and dashboards: sort direction visible, filters counted and clearable, total stated, numbers aligned with tabular figures, every figure with period, source and freshness, empty-by-filter distinguished from empty, loading frame reserved.
-- [ ] Landing and brand: direction shown in a lab and chosen, hero and primary action readable in one glance, no superlative or figure without proof, brand motion breathes and reduced motion carries the message, budgets measured on the deployed preview, no dark pattern, voice and token deviations registered.
+- [ ] Landing and brand: directions compared, one chosen by the human or built on order, hero and primary action readable in one glance, no superlative or figure without proof, brand motion breathes and reduced motion carries the message, budgets measured on the deployed preview, no dark pattern, voice and token deviations registered.
 - [ ] Installed web app: manifest valid, maskable icons, theme colours from tokens, iOS metadata, shell useful offline, update path stated and verified or marked not verified.
 
 ## Verification, not vibes
@@ -75,7 +75,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Deployed verification when local proves nothing and a preview exists; ask before deploying one: preview URL checked, Lighthouse mobile performance at least 80 and accessibility at least 90 measured on the deployed preview, installed shell and safe areas stated as verified or not verified.
 - [ ] Gap register updated: gaps before, gaps after, exceptions justified on the spot and bounded, fixed gaps moved to history with their commit.
 - [ ] Waivers carry rule ID, reason, scope, cap, test, owner and expiry; expired or no-longer-masking waivers removed or reported as failures; waiver count stated in the report headline.
-- [ ] Intent gate written before building: job, archetype risks cited, direction five lines validated where open, what will be proven and what stays not verified. Already good stated plainly, no compulsive redesign.
+- [ ] Intent gate written before building: job, archetype risks cited, directions compared, validated where open and no order to build, what will be proven and what stays not verified. Already good stated plainly, no compulsive redesign.
 - [ ] Stress protocols run or Not reviewed written: break, state-machine, viewport-audit, each domain covered or named.
 
 ## Report
