@@ -9,12 +9,12 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
 
 - **Refuses product UI and UX that cannot prove itself.** 45 rules,
   NMU-001 to NMU-045, each with a threshold and a severity in the
-  [rule index](../references/rejection.md#card-index) and a source in its
+  [rule index](../skills/no-more-ugly/references/rejection.md#card-index) and a source in its
   card file; 17 of them are
   blockers. A finding needs the rule, proof that it applies on this
   surface, and one correction; otherwise it is a hypothesis.
 - **Four verbs**: review, refuse, mobile, prove, routed to at most three
-  references. Read: [SKILL.md](../SKILL.md).
+  references. Read: [SKILL.md](../skills/no-more-ugly/SKILL.md).
 - **One report format**, v3, eleven fields, verdict first, specified for
   people and tools:
   [report specification](report-spec.md).
@@ -24,7 +24,7 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
   skill; nothing in the repository executes, its two data files included,
   GitHub's issue configuration and CITATION.cff. Browser test
   specifications are blocks you copy into your own project and run there:
-  [tests](../tests/README.md).
+  [tests](../skills/no-more-ugly/tests/README.md).
 
 ## What it does not do
 

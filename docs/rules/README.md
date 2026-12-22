@@ -3,7 +3,7 @@
 One page per No More Ugly rule, NMU-001 to NMU-045, written for human
 readers: maintainers, reviewers, contributors who want to know where a
 number comes from before they argue with it. The skill does not load these
-pages; agents read the [rule index](../../references/rejection.md), which
+pages; agents read the [rule index](../../skills/no-more-ugly/references/rejection.md), which
 holds every threshold, and the card file of each ID they cite, in
 references/cards; where a page and its card differ, the card holds and the
 page is the bug.

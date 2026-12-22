@@ -48,7 +48,7 @@ Two cards change "Applies when":
   a control, at 667 × 320 or the host's smallest landscape. Without either,
   landscape may stay under Not reviewed.
 - **Applicability on the index.** Each line of the
-  [rule index](../references/rejection.md) carries its card's "Applies
+  [rule index](../skills/no-more-ugly/references/rejection.md) carries its card's "Applies
   when" and "Does not apply when", about 570 words more on every route. A
   one-off comparison proves each text equal to its card. Reason: two of
   three replayed runs cited rules without opening their card.

@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 3.1.0](https://img.shields.io/badge/version-3.1.0-black.svg)](CHANGELOG.md)
+[![Version 3.2.0](https://img.shields.io/badge/version-3.2.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -36,9 +36,9 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 
 > Review the screen in app.html with No More Ugly. Do not modify anything.
 
-**Read** the report. Its Verdict line comes first: PASS, REVISE or ESCALATE. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
+**Read** the report. A short summary comes first, then the block, whose Verdict line says PASS, REVISE or ESCALATE. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
 
-Without installing: give your agent the whole folder at the exact commit you reviewed, never [SKILL.md](SKILL.md) alone or a moving branch, with the same request. Every install path, per agent: [Install](#install). What the skill does not do, and when another tool fits better: [positioning](docs/positioning.md).
+Without installing: give your agent the whole folder at the exact commit you reviewed, never [SKILL.md](skills/no-more-ugly/SKILL.md) alone or a moving branch, with the same request. Every install path, per agent: [Install](#install). What the skill does not do, and when another tool fits better: [positioning](docs/positioning.md).
 
 ## The enemy
 
@@ -63,7 +63,7 @@ No More Ugly does not promise beauty. It promises refusal: below the threshold, 
 | Empty state without action | error without repair |
 | Delivery without a measured report | no numbers, no delivery |
 
-Full criteria: the [rule index](references/rejection.md), loaded at every route, holds every threshold and severity; one card file per rule in [references/cards](references/cards/NMU-001.md), read before its ID is cited, holds source, method, applicability, examples and test. One page per rule, for human readers, with its source checked against the published standard: [docs/rules](docs/rules/README.md)
+Full criteria: the [rule index](skills/no-more-ugly/references/rejection.md), loaded at every route, holds every threshold and severity; one card file per rule in [references/cards](skills/no-more-ugly/references/cards/NMU-001.md), read before its ID is cited, holds source, method, applicability, examples and test. One page per rule, for human readers, with its source checked against the published standard: [docs/rules](docs/rules/README.md)
 
 ![Targets and contrast, measured on the screen: a refused 32 px target with ghost text at 1.34:1 contrast, next to a proven 48 px target with real text at 7:1](assets/targets-and-contrast.png)
 
@@ -76,20 +76,20 @@ Four verbs maximum. Each is something a human can say and an agent can execute w
 - **`mobile`** — turn a desktop-thought interface into daily mobile product. One hand, bottom bar and More page by default, safe areas, taps counted before and after.
 - **`prove`** — prove the delivery. Delivery checklist, measured numbers, honest limits, precise human retest. Never claim a test that did not happen.
 
-Example prompts: [examples/prompts.md](examples/prompts.md)
+Example prompts: [examples/prompts.md](skills/no-more-ugly/examples/prompts.md)
 
 ## Before and after
 
 Real cases, anonymised, same screen, same brief, same state, numbers before and after. Before-and-after proof here is same-state: same data, filters, selection and viewport, useful density counted, or it is marketing.
 
-1. [The invisible toast](examples/before-after/01-toast.md) — feedback emitted after network calls, perceived as nothing, then immediate, perceptible, tuned by eye.
-2. [The unclickable mobile menu](examples/before-after/02-mobile-nav.md) — side menu, intercepting veil, buttons in the home-indicator zone, then bottom bar, counted taps, real safe areas.
-3. [The ghost ring](examples/before-after/03-loading-line.md) — 20 px pale ring at 0% with 1.34:1 contrast, then a line under the header with a capped ramp and real progress dominant.
-4. [Classifying modules A, B, C](examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
-5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
-6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
-7. [Located audit, rule IDs](examples/audit-file-line.md) — a v3 report: verdict first, findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
-8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated; its seal hash was kept outside the repository, so it cannot be checked from it.
+1. [The invisible toast](skills/no-more-ugly/examples/before-after/01-toast.md) — feedback emitted after network calls, perceived as nothing, then immediate, perceptible, tuned by eye.
+2. [The unclickable mobile menu](skills/no-more-ugly/examples/before-after/02-mobile-nav.md) — side menu, intercepting veil, buttons in the home-indicator zone, then bottom bar, counted taps, real safe areas.
+3. [The ghost ring](skills/no-more-ugly/examples/before-after/03-loading-line.md) — 20 px pale ring at 0% with 1.34:1 contrast, then a line under the header with a capped ramp and real progress dominant.
+4. [Classifying modules A, B, C](skills/no-more-ugly/examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
+5. [The living gap register](skills/no-more-ugly/examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
+6. [Prove report: mobile navigation](skills/no-more-ugly/examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
+7. [Located audit, rule IDs](skills/no-more-ugly/examples/audit-file-line.md) — a v3 report: verdict first, findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
+8. [Fictional app review test](skills/no-more-ugly/examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated; its seal hash was kept outside the repository, so it cannot be checked from it.
 
 ## Proof in this repository
 
@@ -126,10 +126,12 @@ The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
+That installs the current default branch. To pin what you reviewed, add its commit: `npx skills add MSamebain/no-more-ugly#<commit> --skill no-more-ugly`, then compare the SHA-256 given in the release notes.
+
 Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) records install and triggering proof, open blockers and waivers; this README does not recopy that state. The installer is a third-party tool with its own policies; this repository sends nothing.
 
 - **What the one command creates, in a project:** the whole folder in `.agents/skills/no-more-ugly/`, a link to it for each agent the installer detects (for Claude Code, `.claude/skills/no-more-ugly/`), and `skills-lock.json` with the installed commit. Agents checked, with versions and dates: [docs/agent-trials.md](docs/agent-trials.md).
-- **Manual copy, the whole folder travels, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
+- **Manual copy: take the folder [`skills/no-more-ugly/`](skills/no-more-ugly/) of this repository whole, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
   - Claude Code: `~/.claude/skills/no-more-ugly/` for every project, or `.claude/skills/no-more-ugly/` inside one project.
   - Codex: `~/.agents/skills/no-more-ugly/` or `~/.codex/skills/no-more-ugly/` for every project; `.agents/skills/no-more-ugly/` or `.codex/skills/no-more-ugly/` inside one project.
   - Cursor: `.agents/skills/no-more-ugly/` or `.cursor/skills/no-more-ugly/` inside the project, or point a project rule at `SKILL.md` in the copied folder.
@@ -140,10 +142,10 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
   ## Interface work
   Before building, changing or reviewing any product screen, read `.agents/skills/no-more-ugly/SKILL.md` and follow it, with the references it routes to.
   ```
-- **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
-- **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
+- **Any other agent:** point it at [SKILL.md](skills/no-more-ugly/SKILL.md) before interface work. References are read on demand.
+- **No agent:** use [checklists/review.md](skills/no-more-ugly/checklists/review.md) as a human review grid.
 
-Current version: 3.1.0, see [CHANGELOG.md](CHANGELOG.md) and the [v3.1.0 release notes](docs/releases/v3.1.0.md), with the report v3 change in the [v3.0.0 notes](docs/releases/v3.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 3.2.0, see [CHANGELOG.md](CHANGELOG.md) and the [v3.2.0 release notes](docs/releases/v3.2.0.md), with the report v3 change in the [v3.0.0 notes](docs/releases/v3.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only; the repository adds these README illustrations and two data files nothing runs, GitHub's issue configuration and [CITATION.cff](CITATION.cff). Security reports: [SECURITY.md](SECURITY.md). Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -172,24 +174,24 @@ Every delivery reports: classification per screen, baseline before and after, ru
 
 The loop is forced, not suggested: intention routed to one verb and at most three references, intent gate before building, modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register, waivers with reason, scope and expiry. Findings carry stable rule IDs and triple proof, or they are hypotheses. Before-and-after is same-state, density counted. Stress protocols are named: break, state-machine, viewport-audit, with Not reviewed written for every domain not covered. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals, direction in five lines, before anything is corrected. Already good is a valid verdict; no compulsive redesign.
 
-Checklists: [delivery](checklists/delivery.md) · [review](checklists/review.md)
+Checklists: [delivery](skills/no-more-ugly/checklists/delivery.md) · [review](skills/no-more-ugly/checklists/review.md)
 
-Tests you can copy into your project: [tests/README.md](tests/README.md)
+Tests you can copy into your project: [tests/README.md](skills/no-more-ugly/tests/README.md)
 
 ## References
 
-- [Rejection](references/rejection.md) — rule index with thresholds and severities, operating rules, gap register, waivers; one [card file](references/cards/NMU-001.md) per rule, read before citing it
+- [Rejection](skills/no-more-ugly/references/rejection.md) — rule index with thresholds and severities, operating rules, gap register, waivers; one [card file](skills/no-more-ugly/references/cards/NMU-001.md) per rule, read before citing it
 - [Rule pages](docs/rules/README.md) — one page per rule for human readers, not loaded by the skill: source checked, reason, fictional cases, exceptions, test, history
-- [Mobile](references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets, installed web app manifest and update
-- [Animation](references/animation.md) — frequency, durations, origins, toast, interruption
-- [Colour](references/color.md) — small touches, contrast, light and dark
-- [Loading](references/loading.md) — real dominant, capped ramp, honest progress
-- [States](references/states.md) — empty, error, extremes, robustness
-- [Desktop](references/desktop.md) — density, keyboard first, panels, selection, drag alternatives, zero mobile regression
-- [Forms and dense dashboards](references/forms-dashboards.md) — labels, repairable errors, natural input confirmed, tables, figures with period and source
-- [Landing and brand](references/landing-brand.md) — brand rules, lab first, hero proof, motion that breathes, no dark patterns
-- [Design context](references/design-context.md) — light product and design context template from your own product, known limits, lessons from corrections
-- [Product archetypes](references/product-archetypes.md) — thirteen short archetypes, dominant risks, mandatory states, thresholds to prove
+- [Mobile](skills/no-more-ugly/references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets, installed web app manifest and update
+- [Animation](skills/no-more-ugly/references/animation.md) — frequency, durations, origins, toast, interruption
+- [Colour](skills/no-more-ugly/references/color.md) — small touches, contrast, light and dark
+- [Loading](skills/no-more-ugly/references/loading.md) — real dominant, capped ramp, honest progress
+- [States](skills/no-more-ugly/references/states.md) — empty, error, extremes, robustness
+- [Desktop](skills/no-more-ugly/references/desktop.md) — density, keyboard first, panels, selection, drag alternatives, zero mobile regression
+- [Forms and dense dashboards](skills/no-more-ugly/references/forms-dashboards.md) — labels, repairable errors, natural input confirmed, tables, figures with period and source
+- [Landing and brand](skills/no-more-ugly/references/landing-brand.md) — brand rules, lab first, hero proof, motion that breathes, no dark patterns
+- [Design context](skills/no-more-ugly/references/design-context.md) — light product and design context template from your own product, known limits, lessons from corrections
+- [Product archetypes](skills/no-more-ugly/references/product-archetypes.md) — thirteen short archetypes, dominant risks, mandatory states, thresholds to prove
 
 ## Contributing
 
@@ -203,4 +205,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.1.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.2.0.

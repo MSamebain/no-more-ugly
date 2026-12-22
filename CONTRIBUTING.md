@@ -15,7 +15,7 @@ Open an issue with the [rule proposal template](.github/ISSUE_TEMPLATE/rule-prop
 
 ## Propose a threshold change
 
-Bring data: measurements, user consequence, cases where the current threshold is wrong. A threshold change is a behaviour change and ships in a numbered release with changelog motivation, and a history row on the rule's page in [docs/rules](docs/rules/README.md). The value changes on the rule's line of the index in [references/rejection.md](references/rejection.md), the only place thresholds live.
+Bring data: measurements, user consequence, cases where the current threshold is wrong. A threshold change is a behaviour change and ships in a numbered release with changelog motivation, and a history row on the rule's page in [docs/rules](docs/rules/README.md). The value changes on the rule's line of the index in [references/rejection.md](skills/no-more-ugly/references/rejection.md), the only place thresholds live.
 
 ## What will be refused, with reasons
 
@@ -28,7 +28,7 @@ Bring data: measurements, user consequence, cases where the current threshold is
 
 Nothing executes in this repository, so these are gestures the maintainer runs by hand, in a clean folder, before tagging. Each one caught a real failure in 1.3.0.
 
-- **Frontmatter parses.** Read the block between the two `---` lines of `SKILL.md` with any strict YAML parser. A colon followed by a space inside an unquoted description breaks it: keep the description quoted.
+- **Frontmatter parses.** Read the block between the two `---` lines of `skills/no-more-ugly/SKILL.md` with any strict YAML parser. A colon followed by a space inside an unquoted description breaks it: keep the description quoted.
 - **The installer finds the skill.** In an empty folder, list the skills of the repository with the documented installer and its list option. One skill, `no-more-ugly`, or the release waits.
 - **Tables render.** Every Markdown table has as many cells in its delimiter row as in its header row; check the rendered page on GitHub.
 - **Links resolve.** Every relative link points to a file that exists.
@@ -36,7 +36,7 @@ Nothing executes in this repository, so these are gestures the maintainer runs b
 - **Numbers match their card.** Any threshold repeated outside the rule index, in a README, checklist, reference or card file, sits next to its NMU ID and carries the index line's value. A sentence where an ID replaced a number ("below NMU-003") is rewritten so a reader without the cards understands it.
 - **The browser specification measures every control.** Run it on the fictional app of the review example: it must report the targets a planted-defect grid did not list.
 - **Counts match.** Rules, verbs, archetypes, rule IDs and version are the same in SKILL.md, both READMEs, llms.txt, CITATION.cff and the changelog. SKILL.md carries the version twice, in the front matter and on the Skill line of its report block, because an agent may not see the front matter.
-- **Rule pages match their cards.** 45 index lines, 45 card files in references/cards, 45 pages in [docs/rules](docs/rules/README.md). A card is its index line, with threshold and severity, plus its card file, which holds no threshold. Each page's card table equals its card word for word, each card file links its page, and a card change ships with its page change in the same commit. A page that differs from its card is the bug; the card holds.
+- **Rule pages match their cards.** 45 index lines, 45 card files in skills/no-more-ugly/references/cards, 45 pages in [docs/rules](docs/rules/README.md). A card is its index line, with threshold and severity, plus its card file, which holds no threshold. Each page's card table equals its card word for word, each card file links its page, and a card change ships with its page change in the same commit. A page that differs from its card is the bug; the card holds.
 - **Loaded words measured.** Count words with `LC_ALL=C wc -w` for SKILL.md, the rule index and the three references of each route, as [docs/load-budget.md](docs/load-budget.md) does. A release that grows what every route loads says by how much in its changelog. A release that moves card text between files runs the proof block of that page against the previous release: no ID lost, no field changed.
 
 Contributions arrive under MIT, with proof. The maintainer's refusal is motivated, that is the principle of the product.

@@ -1,7 +1,7 @@
 # Documentation
 
 Everything here is for people. The skill loads none of it: agents read
-[SKILL.md](../SKILL.md), the [rule index](../references/rejection.md) and
+[SKILL.md](../skills/no-more-ugly/SKILL.md), the [rule index](../skills/no-more-ugly/references/rejection.md) and
 the references it routes to.
 
 ## Using the skill
@@ -35,6 +35,11 @@ the references it routes to.
   the maintainer runs with an outside reader.
 - [Trials](trials/) and [cases](cases/): fixtures, grids, seals and
   reports, verbatim.
+
+Since 3.2.0 the skill lives in skills/no-more-ugly. Published records are not
+edited, so fifteen links in evals, trials and cases still point to its old
+place at the root: read SKILL.md, references, checklists, examples and
+tests under that folder.
 
 ## Governance
 

@@ -201,12 +201,12 @@ For 3.1.0, copy this one into a file at the repository root:
 ```python
 import re
 # Each index line of 3.1.0 against its card file and its rule page.
-idx = open('references/rejection.md', encoding='utf-8').read()
+idx = open('skills/no-more-ugly/references/rejection.md', encoding='utf-8').read()
 line = r'^- (NMU-\d{3}) — .+? — (P\d) — (.+?) Applies when: (.+?) Does not apply when: (.+) \[Card\]\(cards/(NMU-\d{3})\.md\)$'
 rows = re.findall(line, idx, re.M)
 differ = []
 for cid, sev, thr, applies, not_applies, target in rows:
-    card = dict(re.findall(r'^- \*\*(.+?):\*\* (.+)$', open(f'references/cards/{cid}.md', encoding='utf-8').read(), re.M))
+    card = dict(re.findall(r'^- \*\*(.+?):\*\* (.+)$', open(f'skills/no-more-ugly/references/cards/{cid}.md', encoding='utf-8').read(), re.M))
     page = dict(re.findall(r'^\| (Threshold|Severity|Applies when|Does not apply when) \| (.+) \|$', open(f'docs/rules/{cid}.md', encoding='utf-8').read(), re.M))
     index = {'Severity': sev, 'Applies when': applies, 'Does not apply when': not_applies}
     if target != cid or any(card[k] != v or page[k] != v for k, v in index.items()) or page['Threshold'] != thr:
@@ -223,3 +223,12 @@ index lines 45 differing from card or page: none
 With one word removed from the NMU-013 card file it printed `['NMU-013']`;
 the change was reverted. A second comparison, against `7804b60`: ID, title,
 severity and threshold of the 45 lines are identical to 3.0.2.
+
+## 3.2.0: new instructions, same load
+
+Safety, compared directions and a shorter report add 264 words to a mobile
+review; sentences said twice were removed from SKILL.md, the index and
+mobile.md for the same amount. Mobile review: 5,309 words before, 5,308
+after, short of the 4,800 the standards aim at. The skill moved to skills/no-more-ugly: an install copies 77 files
+and 0.21 MB, instead of 261 files and 2.5 MB. The first proof block above
+reads the older layout; the second reads the new one.
