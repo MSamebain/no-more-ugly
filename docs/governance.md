@@ -112,7 +112,7 @@ so old reports and links still resolve.
 ## Decision log
 
 Decisions read from the changelog and the register. Versions 2.0.3 to
-3.2.0 were written on review branches named `reference/claude-*`, where
+3.3.0 were written on review branches named `reference/claude-*`, where
 their rows say "proposed". The maintainer asked for the merge into `main`
 on 2026-12-22: those proposals are in force since, and the word stays as
 the record of how they arrived.

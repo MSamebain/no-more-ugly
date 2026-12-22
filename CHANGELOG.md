@@ -4,7 +4,8 @@ Versions are numbered and motivated. A threshold change is a behaviour change, a
 
 ## 3.3.0 — 2026-12-22
 
-Minor: when three rules apply is made explicit. No threshold, severity, ID
+Minor: when three rules apply is made explicit. Merged into `main` the same
+day. No threshold, severity, ID
 or report field changes.
 
 - **NMU-005 and NMU-007:** main screens, creation and the gesture of the
