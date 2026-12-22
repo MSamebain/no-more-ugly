@@ -37,18 +37,18 @@ history by version.
   for layout shift is 0.1 or less, not under 0.1: the wording in CREDITS.md
   and references/landing-brand.md is fixed in 2.2.0; the NMU-041 value is
   unchanged and stricter at the boundary.
-- Exceptions a standard grants and a card does not write are listed on each
-  page. The maintainer decided on 2026-12-22 to write them, bounded, in
-  3.1.0: [roadmap](../roadmap-3.1.md#cards). No applicability has changed
-  yet.
+- Exceptions a standard grants are written, bounded, in the cards of
+  NMU-001, 003, 013, 037, 039, 042 and 045 since 3.1.0, after a second
+  reading of each criterion on 2026-12-22. Where a card stays narrower than
+  the standard, its page says so.
 
 ## Index
 
 | ID | Title | Severity | Source as the card writes it | Source check |
 |---|---|---|---|---|
-| [NMU-001](NMU-001.md) | Touch target | P0 | WCAG 2.5.5 AAA; Apple HIG | Matches WCAG 2.5.5 and Apple HIG Buttons; WCAG exceptions to be written in 3.1.0 |
+| [NMU-001](NMU-001.md) | Touch target | P0 | WCAG 2.5.5 AAA; Apple HIG | Matches WCAG 2.5.5 and Apple HIG Buttons; its four exceptions written in 3.1.0 |
 | [NMU-002](NMU-002.md) | Home-indicator zone | P0 | NMU, assumed | NMU, assumed; Apple HIG safe-area guidance related |
-| [NMU-003](NMU-003.md) | Text contrast | P0 | WCAG 1.4.3 AA; stricter large text | Matches WCAG 1.4.3, stricter for large text as written; incidental and logotype exceptions not written |
+| [NMU-003](NMU-003.md) | Text contrast | P0 | WCAG 1.4.3 AA; stricter large text | Matches WCAG 1.4.3, stricter for large text as written; its exceptions written in 3.1.0 |
 | [NMU-004](NMU-004.md) | Touch input font | P0 | NMU, assumed | NMU, assumed; observed iOS Safari behaviour, no standard |
 | [NMU-005](NMU-005.md) | Mobile side menu | P0 | NMU, assumed | NMU, assumed |
 | [NMU-006](NMU-006.md) | Keyboard animation | P0 | NMU, assumed | NMU, assumed; stricter than WCAG 2.3.3 |
@@ -82,15 +82,15 @@ history by version.
 | [NMU-034](NMU-034.md) | Already-good screen | P1 | NMU, assumed | NMU, assumed |
 | [NMU-035](NMU-035.md) | Not reviewed | P1 | NMU, assumed | NMU, assumed |
 | [NMU-036](NMU-036.md) | Token role | P1 | NMU, assumed | NMU, assumed |
-| [NMU-037](NMU-037.md) | Focus indicator | P0 | WCAG 1.4.11 AA; WCAG 2.4.7 AA | Matches WCAG 1.4.11 and 2.4.7; user-agent exception not written |
+| [NMU-037](NMU-037.md) | Focus indicator | P0 | WCAG 1.4.11 AA; WCAG 2.4.7 AA | Matches WCAG 1.4.11 and 2.4.7; its two exceptions written in 3.1.0 |
 | [NMU-038](NMU-038.md) | Submission and role guard | P0 | NMU, assumed | NMU, assumed |
 | [NMU-039](NMU-039.md) | Reduced motion | P1 | WCAG 2.3.3 AAA; NMU, assumed | Corrected in 2.2.0: WCAG 2.3.3 covers interaction motion only, NMU added |
 | [NMU-040](NMU-040.md) | Colour alone | P1 | WCAG 1.4.1 A | Matches WCAG 1.4.1 |
 | [NMU-041](NMU-041.md) | Preview budgets | P1 | NMU, assumed; Core Web Vitals | NMU plus Core Web Vitals, as written; layout shift stricter at 0.1 |
-| [NMU-042](NMU-042.md) | Pointer target | P1 | NMU, assumed; at least WCAG 2.5.8 AA | NMU plus WCAG 2.5.8 floor, as written; WCAG exceptions not written |
+| [NMU-042](NMU-042.md) | Pointer target | P1 | NMU, assumed; at least WCAG 2.5.8 AA | NMU plus WCAG 2.5.8 floor, as written; its five exceptions written in 3.1.0, spacing for dense targets only |
 | [NMU-043](NMU-043.md) | Fictional data | P1 | NMU, assumed | NMU, assumed |
-| [NMU-044](NMU-044.md) | Icon-only name | P1 | WCAG 4.1.2 A | Matches WCAG 4.1.2; card and browser test disagree on a glyph, to be aligned in 3.1.0 |
-| [NMU-045](NMU-045.md) | Autonomous motion | P1 | WCAG 2.2.2 A | Matches WCAG 2.2.2; essential exception not written |
+| [NMU-044](NMU-044.md) | Icon-only name | P1 | WCAG 4.1.2 A | Matches WCAG 4.1.2; a glyph is not a name, card aligned with the browser test in 3.1.0 |
+| [NMU-045](NMU-045.md) | Autonomous motion | P1 | WCAG 2.2.2 A | Matches WCAG 2.2.2; its exceptions written in 3.1.0 |
 
 ## Keeping pages in step
 

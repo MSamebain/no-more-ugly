@@ -166,6 +166,59 @@ The tables above are the 2.3.0 record. Counted again on 2026-12-22 for
 3.0.2, `LC_ALL=C wc -w`: SKILL.md 1,036, ten more than 3.0.1 for the
 report block; loading.md 468, three fewer; forms-dashboards.md 955,
 twenty-six more for the out-of-scope line; rule index 1,192, review
-checklist 812 and delivery checklist 1,255, unchanged. Writing each card's
-applicability on its index line, planned for 3.1.0, adds about 570 words
-to every route.
+checklist 812 and delivery checklist 1,255, unchanged.
+
+## 3.1.0: applicability on the index
+
+Two of three replayed 2.3.0 runs cited rules without opening their cards,
+so each index line now carries its card's "Applies when" and "Does not
+apply when". The price, `LC_ALL=C wc -w`, no card file read:
+
+| Verb | Route | 3.0.2 | 3.1.0 | Change |
+|---|---|---|---|---|
+| `review` | audit, mobile | 4,162 | 5,305 | +1,143 (+27 %) |
+| `review` | audit, desktop | 3,621 | 4,626 | +1,005 (+28 %) |
+| `review` | audit, forms-dashboards | 3,830 | 4,835 | +1,005 (+26 %) |
+| `refuse` | remake, mobile | 4,770 | 5,913 | +1,143 (+24 %) |
+| `refuse` | remake, desktop | 4,229 | 5,234 | +1,005 (+24 %) |
+| `refuse` | remake, forms-dashboards | 4,438 | 5,443 | +1,005 (+23 %) |
+| `mobile` | daily mobile, loading | 3,983 | 5,126 | +1,143 (+29 %) |
+| `mobile` | daily mobile, animation | 4,148 | 5,291 | +1,143 (+28 %) |
+| `review` | landing/brand | 3,563 | 4,568 | +1,005 (+28 %) |
+| `review` | new product brief | 3,374 | 4,379 | +1,005 (+30 %) |
+
+`prove` loads the same files as `refuse`. The index goes from 1,192 to
+2,197 words, not the 570 more announced in the roadmap: that estimate
+counted neither the two labels, 270 words over 45 lines, nor the new
+exceptions. mobile.md gains 138 words for the landscape pass. A route
+still loads fewer words than 2.2.0 did. Card files: 45, 3,896 words, 72 to
+146 each.
+
+The proof block above reads the 2.3.0 index line, without applicability.
+For 3.1.0, copy this one into a file at the repository root:
+
+```python
+import re
+# Each index line of 3.1.0 against its card file and its rule page.
+idx = open('references/rejection.md', encoding='utf-8').read()
+line = r'^- (NMU-\d{3}) — .+? — (P\d) — (.+?) Applies when: (.+?) Does not apply when: (.+) \[Card\]\(cards/(NMU-\d{3})\.md\)$'
+rows = re.findall(line, idx, re.M)
+differ = []
+for cid, sev, thr, applies, not_applies, target in rows:
+    card = dict(re.findall(r'^- \*\*(.+?):\*\* (.+)$', open(f'references/cards/{cid}.md', encoding='utf-8').read(), re.M))
+    page = dict(re.findall(r'^\| (Threshold|Severity|Applies when|Does not apply when) \| (.+) \|$', open(f'docs/rules/{cid}.md', encoding='utf-8').read(), re.M))
+    index = {'Severity': sev, 'Applies when': applies, 'Does not apply when': not_applies}
+    if target != cid or any(card[k] != v or page[k] != v for k, v in index.items()) or page['Threshold'] != thr:
+        differ.append(cid)
+print('index lines', len(rows), 'differing from card or page:', differ or 'none')
+```
+
+Executed 2026-12-22 on 3.1.0:
+
+```text
+index lines 45 differing from card or page: none
+```
+
+With one word removed from the NMU-013 card file it printed `['NMU-013']`;
+the change was reverted. A second comparison, against `7804b60`: ID, title,
+severity and threshold of the 45 lines are identical to 3.0.2.

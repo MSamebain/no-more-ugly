@@ -2,7 +2,7 @@
 
 Short answers to the refusals people meet first. Each one gives the
 threshold as the [rule index](../references/rejection.md#card-index)
-holds it in 3.0.2, when the rule does not apply, and the rule's page,
+holds it in 3.1.0, when the rule does not apply, and the rule's page,
 where its source, reason and fictional cases live. Where an answer and the
 index differ, the index holds.
 
@@ -42,13 +42,17 @@ rule page names the cases where its rule does not apply.
 ## Touch, pointer and type
 
 **My 40 px button was refused on a phone.** Touch targets need at least
-44 px of hit area, [NMU-001](rules/NMU-001.md). The rule does not apply
-to a pointer-only surface.
+44 px of hit area, [NMU-001](rules/NMU-001.md). Out of scope:
+a pointer-only surface, a link inside a sentence, a control left at the
+browser's own size, a small target whose action also has one at threshold
+on the same screen, and a size or place that is the information, as on a
+map. The last four are written since 3.1.0.
 
 **The same button passes on desktop.** On a pointer-only surface the
 rule is [NMU-042](rules/NMU-042.md): at least 32 px for a primary control,
 24 px for a dense secondary one. On a touch surface, NMU-001 applies
-instead.
+instead. The same exceptions hold, and since 3.1.0 a dense secondary target
+with enough room around it passes too; a primary one never does.
 
 **My 14 px input was refused.** On touch iOS, an editable input needs at
 least 16 px computed font, [NMU-004](rules/NMU-004.md); below it, the
@@ -61,11 +65,14 @@ of scope.
 asks at least 4.5:1 for all visible text, large text included, in light
 and dark, [NMU-003](rules/NMU-003.md). Stricter than WCAG AA by choice,
 written since 1.4.0. A token no visible text uses is debt, not a verdict.
+Since 3.1.0 the text of an inactive control, pure decoration and a logotype
+are out of scope.
 
 **My focus ring was refused.** It must be visible and reach at least 3:1
 against its surroundings, [NMU-037](rules/NMU-037.md), measured along the
 real Tab sequence. A screen with no keyboard-focusable control in scope is
-outside it.
+outside it, and since 3.1.0 an inactive control, or the browser's own ring
+left unstyled and visible.
 
 **My sticky header hides the field I tab to.** A fixed or sticky element
 may not entirely hide a keyboard-focused control,
@@ -90,7 +97,8 @@ click.
 
 **My carousel was refused.** Content that moves by itself for over 5 s
 needs pause, stop or hide, [NMU-045](rules/NMU-045.md). Motion that
-stops within that limit, or that the user started, is out of scope.
+stops within that limit, or that the user started, is out of scope; since
+3.1.0, so is motion essential to the activity, or shown alone on screen.
 
 ## Feedback, loading and states
 
@@ -109,7 +117,8 @@ reset is out of scope.
 
 **My error message was refused.** An error gives a repair path, keeps
 the data and says what to do next, [NMU-013](rules/NMU-013.md).
-"Something went wrong" alone fails. A screen with no error surface is
+"Something went wrong" alone fails. A sign-in may refuse to say which field
+was wrong, as long as it gives a next step. A screen with no error surface is
 written under Not reviewed instead.
 
 **Double-clicking Save created two items.** Double submission is
@@ -119,13 +128,15 @@ outside it.
 
 **My icon button was refused.** An icon-only control needs an accessible
 name, [NMU-044](rules/NMU-044.md); visible text that names it is enough.
+A glyph such as "⋯" is not a name: it takes a letter or a digit.
 
 ## Data, landing and delivery
 
 **My dashboard figure was refused.** Totals are stated, numbers aligned,
 period and source shown, and nothing is truncated silently,
 [NMU-027](rules/NMU-027.md). A screen with no table and no figure is
-outside it.
+outside it. A figure in a generated answer counts, unless it is marked as
+generated.
 
 **My landing headline was refused.** No superlative, figure or claim
 without proof, no invisible primary action, no dark pattern,
