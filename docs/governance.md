@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 3.3.0, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.3.1, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions

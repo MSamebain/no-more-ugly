@@ -2,9 +2,15 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
-## Unreleased
+## 3.3.1 — 2026-12-22
 
-Documentation only: the skill folder is unchanged, still 3.3.0.
+Patch: one line of the delivery checklist. No rule, threshold, severity, ID
+or report field changes. Prepared on branch `reference/claude-3-3-1`.
+
+- **Directions not built:** the delivery checklist now asks the final answer
+  to name each one, with why not. SKILL.md already did. The checklist goes
+  from 1,324 to 1,333 words; reviews load nothing more.
+  [Record](docs/evals/2026-12-22-3-3-1/README.md).
 
 - **README** rewritten in both languages: a close-up before and after from
   the fictional dashboard case first, what to ask, then the measured gains

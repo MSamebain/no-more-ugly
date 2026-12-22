@@ -2,7 +2,7 @@
 
 Short answers to the refusals people meet first. Each one gives the
 threshold as the [rule index](../skills/no-more-ugly/references/rejection.md#card-index)
-holds it in 3.3.0, when the rule does not apply, and the rule's page,
+holds it in 3.3.1, when the rule does not apply, and the rule's page,
 where its source, reason and fictional cases live. Where an answer and the
 index differ, the index holds.
 
