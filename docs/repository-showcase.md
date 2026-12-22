@@ -42,7 +42,8 @@ design-guidelines
 ## Release
 
 GitHub, Releases, "Draft a new release". Only once the review branches
-are merged into `main`, on the merge commit:
+are merged into `main`, on the merge commit, and once the NMU-038 row of
+the [register](known-gaps.md) is decided:
 
 - Tag: `v3.1.0`, created on publish, target `main`
 - Title: `No More Ugly v3.1.0 — Refuse unproven product UI and UX`

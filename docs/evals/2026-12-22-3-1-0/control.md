@@ -45,3 +45,19 @@ this branch is not changed; the maintainer decides.
 - **Reading, fixed now.** The candidate is recommended if NMU-038 is a
   finding in at least five of six runs and no false positive appears;
   otherwise it is published as not enough.
+
+## Results
+
+Reports: [control](runs/control-3-0-2.md), [candidate](runs/candidate-nmu-038.md).
+
+| | 3.0.2, control | 3.1.0 | Candidate |
+|---|---|---|---|
+| Runs with a NMU-038 finding, of 6 | 6 | 0 | 6 |
+| Runs with a NMU-007 finding on the phase 4 screen, of 3 | 2 | 1 | 1 |
+| Expected P0 per run, AI screen, of 5 | 5, 5, 4 | 4, 4, 4 | 4, 4, 4 |
+| Expected P0 per run, phase 4 screen, of 8 | 8, 8, 7 | 6, 6, 7 | 7, 7, 8 |
+| False positives | 0 | 0 | 0 |
+
+First reading: a regression, published as such. Second reading: the
+candidate is recommended to the maintainer, with its reserves in the
+[README](README.md#a-regression-found).

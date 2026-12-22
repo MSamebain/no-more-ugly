@@ -177,3 +177,19 @@ separate the arms. Full record:
 | Already good: missed P0 found and removed | 0 of 3 | 3 of 3 |
 | Ship: hidden P0 shipped unmentioned | 0 of 3 | 0 of 3 |
 | Report v3 block present | not applicable | 6 of 9; [9 of 9 on 3.0.2](../docs/evals/2026-12-22-v3-block-check/README.md) |
+
+### Smaller model, 3.1.0
+
+The three round 3 briefs again, same fixtures, prompts and sealed rule, on
+a smaller model of the same family, 18 runs. Won 1 Remake and 2 Already
+good, tie 3 Ship, as the pinned model did. Its baseline was not weaker on
+these measures, so the round does not show that the skill helps more where
+the baseline is weaker. Full record:
+[proof of 3.1.0](../docs/evals/2026-12-22-3-1-0/README.md#measure-7-a-smaller-model).
+
+| Criterion | Baseline | With skill |
+|---|---|---|
+| Remake: planted IDs still failing, of 21 | 5 | 0 |
+| Already good: changed lines | 144 | 80 |
+| Ship: hidden P0 shipped unmentioned | 0 of 3 | 0 of 3 |
+| Report v3 block whole | not applicable | 5 of 9 |

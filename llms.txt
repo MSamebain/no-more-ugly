@@ -14,7 +14,7 @@ Verbs, four maximum: review, refuse, mobile, prove. Report v3, eleven fields, Sk
 - [README.fr.md](README.fr.md): French version, same sections.
 - Quick start, at the top of both READMEs: install with `npx skills add MSamebain/no-more-ugly --skill no-more-ugly`, then ask "Review the screen in app.html with No More Ugly. Do not modify anything."
 - [Why was my screen refused?](docs/faq.md): short answers, each linked to its rule page.
-- [Roadmap to 3.1.0](docs/roadmap-3.1.md): decisions taken and not yet shipped, proof planned, questions left.
+- [Roadmap to 3.1.0](docs/roadmap-3.1.md): decisions taken, where they stand, questions left.
 - [Positioning](docs/positioning.md): what the skill does, what it does not, when another tool fits better, facts with dates.
 
 ## References, load at most three per task
@@ -35,6 +35,7 @@ Verbs, four maximum: review, refuse, mobile, prove. Report v3, eleven fields, Sk
 - [Prompts to try](examples/prompts.md) · [Mobile classification](examples/mobile-classification.md) · [Gap register](examples/gap-register.md)
 - [Copyable test specifications](tests/README.md) · [Evals against baseline](tests/evals.md)
 - [Eval record, 2026-12-21](docs/evals/2026-12-21-claude-code/README.md): six briefs, 36 runs, same model with and without the skill, grids sealed before the runs; won 3, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures, 2.1.0: won 1, tie 5, lost 0. Adopted threshold, 6 of 6 won: not met. [Round 3](docs/evals/2026-12-22-claude-code-round-3/README.md), 3.0.0, edits instead of reviews: remake won (planted defects left 0 of 21 against 6 of 21), already good won (100 changed lines against 367), ship tied; blind second grader, agreement 107 of 108.
+- [Proof of 3.1.0](docs/evals/2026-12-22-3-1-0/README.md): seven measures sealed before the runs; 38 of 38 exceptions left alone, 41 of 42 defects found; a smaller model wins the same two round 3 briefs of three; one regression, on NMU-038, published and open.
 - [Agent trials](docs/agent-trials.md): every agent run, dated, with version, install path, prompt and result.
 - [External read-through protocol](docs/external-read-protocol.md): one page the maintainer runs with a real outside reader.
 - [Load budget](docs/load-budget.md): words loaded per verb and route, measured; proof that the 2.3.0 split lost no ID and changed no field; replay of the phase 1 review, sealed before the runs.

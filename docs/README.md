@@ -26,6 +26,8 @@ the references it routes to.
   defeats published, round 3 re-graded blind; then a
   [check of the v3 block](evals/2026-12-22-v3-block-check/README.md) on
   3.0.2, nine runs.
+- [Proof of 3.1.0](evals/2026-12-22-3-1-0/README.md): seven measures
+  sealed before the runs, a smaller model, a regression found.
 - [Terrain cases](cases/README.md): a sealed fictional review for each of
   the five terrains.
 - [Load budget](load-budget.md): words loaded per verb and route.
@@ -41,8 +43,8 @@ the references it routes to.
 - [Security](../SECURITY.md) and [code of conduct](../CODE_OF_CONDUCT.md):
   what to report, where, and what to expect.
 - [CITATION.cff](../CITATION.cff): how to cite a version.
-- [Roadmap to 3.1.0](roadmap-3.1.md): what was decided and not yet shipped,
-  how it will be proved, questions left.
+- [Roadmap to 3.1.0](roadmap-3.1.md): what was decided, where it stands,
+  questions left.
 - [Known gaps](known-gaps.md): the register, open gaps, waivers, history.
 - [Release notes](releases/), one file per version from 1.2.0, plus
   1.0.0.

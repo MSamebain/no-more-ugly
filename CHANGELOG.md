@@ -2,6 +2,45 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.1.0 — 2026-12-22
+
+Minor: when some rules apply changes, decided by the maintainer on
+2026-12-22 and applied by Claude on branch `reference/claude-3-1-0`. No
+threshold, severity or report field changes; the report stays v3.
+
+- **Exceptions of the standards, written and bounded** in "Does not apply
+  when" of NMU-001, 003, 013, 037, 039, 042 and 045, after a second,
+  word-by-word reading of each WCAG 2.2 criterion. Why: the cards refused
+  what their own source lets through, such as a link inside a sentence.
+- **NMU-042, spacing for dense secondary targets only.** The wording first
+  proposed would have excused any isolated primary button under its
+  threshold.
+- **NMU-044:** a name without a letter or a digit is not a name; the card
+  said "empty". **NMU-027:** figures in generated answers count, unless
+  marked as generated.
+- **Landscape** is required on the mobile route when a bar is fixed or a
+  drawer opens; it may no longer stay under Not reviewed there.
+- **Applicability on the index:** each of the 45 lines carries its card's
+  "Applies when" and "Does not apply when", equality proved by script.
+- **Browser specification:** measured once finite animations have ended;
+  optional `NMU_READY` selector and `NMU_POINTER_ONLY` declaration. Five
+  fixtures added, run 7.
+- **Proof:** [seven measures](docs/evals/2026-12-22-3-1-0/README.md) sealed
+  before the runs, 53 runs, 17.69 USD. 38 of 38 exceptions left alone, 41
+  of 42 defects found, so that bar is missed by one; 0 compliant element
+  newly refused; the generated figure and the unreachable landscape setting
+  each found in 3 of 3. A smaller model wins the same two round 3 briefs of
+  three; its baseline is not weaker, so nothing shows that the skill helps
+  a weaker model more.
+- **Regression, open:** NMU-038 on a submit that can be sent twice is a
+  finding in 6 runs of 6 on 3.0.2 and in 0 of 6 on 3.1.0, where it becomes
+  a hypothesis. A one-line candidate restores it; it waits for the
+  maintainer, and so should a release.
+- **Loaded words:** rule index 2,197, 1,005 more on every route, against
+  570 announced; mobile.md 1,425, 138 more; review checklist 833, 21 more;
+  SKILL.md unchanged at 1,036. Routes grow by 23 % to 30 % and stay under
+  2.2.0. See the [load budget](docs/load-budget.md#310-applicability-on-the-index).
+
 ## 3.0.2 — 2026-12-22
 
 Patch: decided by the maintainer on 2026-12-22 on Claude's

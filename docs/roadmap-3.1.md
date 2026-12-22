@@ -1,10 +1,14 @@
 # Roadmap to 3.1.0
 
-What the next version holds, how it will be proved, and what still needs
-the maintainer. Decisions below were taken by the maintainer on
-2026-12-22; none is applied yet, and a report written with 3.0.x is judged
-by the 3.0.x cards. The [register](known-gaps.md) keeps the state of each
-row.
+**State, 2026-12-22: applied and measured on branch
+`reference/claude-3-1-0`, not merged.** Results, bars missed included:
+[proof of 3.1.0](evals/2026-12-22-3-1-0/README.md). Two card texts shipped
+differ from the table below, for reasons given in the
+[grids](evals/2026-12-22-3-1-0/grids.md#the-wording-under-test): spacing in
+NMU-042 covers dense targets only, and a figure marked as generated is
+outside NMU-027. One regression was found, first question below. The rest
+of this page is the plan as decided, kept as written; the
+[register](known-gaps.md) keeps the state of each row.
 
 3.1.0 is a minor version: it changes when some rules apply, so it is
 announced and motivated. No threshold and no severity changes. The report
@@ -76,12 +80,19 @@ first three need the maintainer or a person.
 | Works elsewhere: an outside reader | None | One session with the [protocol](external-read-protocol.md) |
 | Works elsewhere: a second agent | Codex lists the skill; no triggering run on this branch | One recorded review in Codex, then one in Cursor |
 | Can be pinned | No tag, no release | Merge, tag and release, values in the [showcase](repository-showcase.md#release) |
-| Beats no skill, measured | Review: 6 of 6 won, not reached in two rounds. Edits: 2 won, 1 tie | The smaller model, then a round with a grader outside the family |
+| Beats no skill, measured | Review: 6 of 6 won, not reached in two rounds. Edits: 2 won, 1 tie, on the pinned model and on a smaller one | A round with a grader outside the family |
 | Terrains covered by lived cases | Mobile only; waiver W2 expires on 2027-01-31 | One anonymised form or dashboard, before that date |
 | Governed in public | Decision log, templates, labels | Discussions on; the first outside proposal answered with a reason |
 
 ## Questions for the maintainer
 
+- **NMU-038, before any release of 3.1.0.** Recommended: change its
+  "Applies when" to "Repeated submission sends a second request, or hidden
+  button is only guard." With applicability on the index, the present text,
+  "Duplicate created", turned a P0 finding into a hypothesis in 6 runs of
+  6; the candidate restored it in 6 of 6
+  ([measured](evals/2026-12-22-3-1-0/README.md#a-regression-found)). It
+  also refuses a delete button that can be pressed twice.
 - **Merge.** Recommended: merge the tip of the stacked review branches
   into `main` in one pull request, then tag its version. The stack is
   linear, so one merge carries every commit and keeps the hashes that prove

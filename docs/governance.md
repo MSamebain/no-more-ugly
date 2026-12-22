@@ -143,16 +143,17 @@ exist on review branches, `reference/claude-phase-*`,
 | 2026-12-22 | none | Desktop case: the strict reading is kept, threshold not met; a tolerance for token lines is written into the next grids before their seal | A tolerance chosen after a result is not a measure | [Desktop case](cases/2026-12-21-desktop-product/README.md) |
 | 2026-12-22 | none | Git history is not rewritten to remove a model name from old commits; the pinned model stays out of repository files | The seals are proved by those commit hashes | [Agent trials](agent-trials.md) |
 | 2026-12-22 | none | Evals: the sealed rule and the 6 of 6 threshold stay; next, a smaller model and a second agent | Changing the rule after two misses would weaken the measure | [Roadmap](roadmap-3.1.md) |
-| 2026-12-22 | 3.1.0, planned | Bounded exceptions in NMU-001, 003, 013, 037, 039, 042 and 045; NMU-044 on names without a letter or digit; NMU-027 on generated figures; landscape pass on the mobile route; applicability on each index line; browser specification waiting for a ready state | One minor for every behaviour change, so a reader checks once | [Roadmap](roadmap-3.1.md) |
+| 2026-12-22 | 3.1.0, proposed | Bounded exceptions in NMU-001, 003, 013, 037, 039, 042 and 045; NMU-044 on names without a letter or digit; NMU-027 on generated figures; landscape pass on the mobile route; applicability on each index line; browser specification measuring at rest, with a ready selector and a pointer-only option | One minor for every behaviour change, so a reader checks once | [Proof](evals/2026-12-22-3-1-0/README.md) |
+| 2026-12-22 | 3.1.0, proposed | Two texts narrowed or completed by Claude while applying that decision, to be confirmed with the merge: spacing in NMU-042 for dense targets only; a figure marked as generated outside NMU-027 | As first worded, the one undid the primary threshold, the other refused a compliant figure of a sealed grid | [Wording, with reasons](evals/2026-12-22-3-1-0/grids.md#the-wording-under-test) |
 
 ### Waiting for a decision
 
-Four questions, each with a recommendation in the
-[roadmap](roadmap-3.1.md#questions-for-the-maintainer): the merge of the
-review branches, a second grader outside the model family, the rule
-that scores edits in future rounds, and the verdict word when a P0 waits
-for a product decision. No rule waits for a decision; what was
-decided and not yet shipped is planned for 3.1.0.
+Five questions, each with a recommendation in the
+[roadmap](roadmap-3.1.md#questions-for-the-maintainer): the applicability
+text of NMU-038, which 3.1.0 made visible and which now turns a P0 into a
+hypothesis; the merge of the review branches; a second grader outside the
+model family; the rule that scores edits in future rounds; and the verdict
+word when a P0 waits for a product decision.
 
 ## Issue templates
 
