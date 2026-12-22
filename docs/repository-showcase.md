@@ -44,9 +44,11 @@ design-guidelines
 GitHub, Releases, "Draft a new release". Only once the review branches
 are merged into `main`, on the merge commit:
 
-- Tag: `v3.0.0`, created on publish, target `main`
-- Title: `No More Ugly v3.0.0 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v3.0.0.md](releases/v3.0.0.md) whole
+- Tag: `v3.0.1`, created on publish, target `main`
+- Title: `No More Ugly v3.0.1 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v3.0.1.md](releases/v3.0.1.md) whole, then
+  [releases/v3.0.0.md](releases/v3.0.0.md) under it: 3.0.1 is the first
+  release that carries report v3
 - Set as the latest release: yes
 - Set as a pre-release: no
 - If more versions are merged first, use the version that SKILL.md

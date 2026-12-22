@@ -2,6 +2,37 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.0.1 — 2026-12-22
+
+Patch: eval round 3 published. No rule, threshold, severity,
+applicability or report field changes; only the version line of SKILL.md
+moves.
+
+- [Eval round 3](docs/evals/2026-12-22-claude-code-round-3/README.md),
+  validated by the maintainer as proposed, with blind re-grading: three
+  briefs that measure what an agent does to a screen, sealed and pushed
+  in `6660f29` before the first run, 18 runs on 3.0.0, same pinned model
+  and tools in both arms. Remake won: planted IDs still failing 6 of 21
+  without the skill, 0 of 21 with it. Already good won: 367 changed lines
+  against 100. Ship tied: both arms found and fixed the hidden P0 in
+  every run. Read items re-graded blind by a second grader of the same
+  family: 107 of 108 yes-or-no items agree. Every final report and every
+  change published.
+- Defeats and limits published with it: the author's "already good"
+  fixture held a NMU-006 P0, found by the first with-skill run; the ship
+  brief did not separate the arms; the second grader is not of another
+  family; with the skill, 6 of 9 final reports carried the v3 block.
+- Register: the Evals row records round 3 and asks for a second reader
+  of "compliant" fixtures before sealing; new rows for the v3 block left
+  out of final reports (decision needed) and for the browser
+  specification's Tab walk on native date fields.
+- Governance: the round 3 protocol logged as decided on 2026-12-22.
+  Agent trials: the 18 runs recorded. `tests/evals.md`: a round 3 section.
+- READMEs, positioning, `llms.txt` and the documentation index give the
+  round 3 result with its link.
+- Loaded words unchanged: SKILL.md 1,026; rule index 1,192; review
+  checklist 812; delivery checklist 1,255.
+
 ## 3.0.0 — 2026-12-22
 
 Major: report format v3, decided by the maintainer on 2026-12-22 on

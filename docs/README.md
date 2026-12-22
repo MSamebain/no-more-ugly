@@ -21,8 +21,9 @@ the references it routes to.
 
 - [Agent trials](agent-trials.md): every agent run, dated.
 - [Evals](evals/2026-12-21-claude-code/README.md), [round 2](evals/2026-12-21-claude-code-round-2/README.md)
-  and a [round 3 proposal](evals/round-3-proposal.md): with and without
-  the skill, defeats published.
+  and [round 3](evals/2026-12-22-claude-code-round-3/README.md), from its
+  [proposal](evals/round-3-proposal.md): with and without the skill,
+  defeats published, round 3 re-graded blind.
 - [Terrain cases](cases/README.md): a sealed fictional review for each of
   the five terrains.
 - [Load budget](load-budget.md): words loaded per verb and route.

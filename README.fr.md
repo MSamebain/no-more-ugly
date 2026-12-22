@@ -3,7 +3,7 @@
 **Un skill product design UI et UX pour agents IA. Refuse l'interface et l'expérience produit non prouvées.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 3.0.0](https://img.shields.io/badge/version-3.0.0-black.svg)](CHANGELOG.md)
+[![Version 3.0.1](https://img.shields.io/badge/version-3.0.1-black.svg)](CHANGELOG.md)
 [![Markdown seulement](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#installation)
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -14,7 +14,7 @@ No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou
 
 Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
 
-Les skills de design conseillent bien. Le conseil n'est pas la livraison : le jour où ce skill est né, l'humain est repassé au moins quatre fois derrière l'agent. Mesuré depuis, avec le même modèle : une revue sans le skill trouve presque les mêmes défauts plantés ; avec lui, les rapports portent des gestes de retest humain dans 18 exécutions sur 18 contre 0 sur 18, et des mesures navigateur dans 15 sur 18 contre 1 sur 18, pour environ trois fois le temps et quatre fois le coût par exécution ([tour 2 des évals](docs/evals/2026-12-21-claude-code-round-2/results.md), en anglais). Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
+Les skills de design conseillent bien. Le conseil n'est pas la livraison : le jour où ce skill est né, l'humain est repassé au moins quatre fois derrière l'agent. Mesuré depuis, avec le même modèle : une revue sans le skill trouve presque les mêmes défauts plantés ; avec lui, les rapports portent des gestes de retest humain dans 18 exécutions sur 18 contre 0 sur 18, et des mesures navigateur dans 15 sur 18 contre 1 sur 18, pour environ trois fois le temps et quatre fois le coût par exécution ([tour 2 des évals](docs/evals/2026-12-21-claude-code-round-2/results.md), en anglais). Quand l'agent modifie un écran, défauts plantés encore en échec après l'exécution : 0 sur 21 avec le skill contre 6 sur 21 sans ; sur un écran qui n'a rien à refaire, 100 lignes modifiées contre 367 ([tour 3 des évals](docs/evals/2026-12-22-claude-code-round-3/results.md), en anglais). Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
 
 Par Mathieu Delahousse, directeur créatif à Bordeaux.
 
@@ -95,7 +95,7 @@ Cas réels anonymisés, même écran, même brief, même état, chiffres avant e
 
 Ce qui a été mesuré sur le skill lui-même, défaites comprises. Les exécutions sont datées et leurs rapports finaux publiés mot pour mot ; quand une grille les note, elle a été commitée avant qu'elles ne tournent.
 
-1. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre.
+1. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre. Le [tour 3](docs/evals/2026-12-22-claude-code-round-3/README.md) mesure les modifications, pas les revues : écran à refaire et écran déjà bon gagnés, livraison nulle, les items lus renotés à l'aveugle par un second correcteur.
 2. [Budget de chargement et rejeu](docs/load-budget.md) — les mots que charge un agent, par verbe et par route : l'index des règles et les fiches par ID de la 2.3.0 chargent 41 % à 50 % de moins sans fiche lue ; un rejeu de la revue de la phase 1, scellé avant les exécutions, garde la même qualité (en anglais).
 3. [Cas par terrain](docs/cases/README.md) — chaque terrain, mobile, produit desktop, formulaires et dashboards denses, landing et marque, sortie d'IA conversationnelle, a une revue sur écran fictif contre une grille scellée avant elle, chaque contrôle mesuré ; desktop et IA conversationnelle ajoutés en 2.3.1, une exécution à l'aveugle chacun, rapports mot pour mot. Les cas vécus hors mobile attendent du matériau réel (en anglais).
 4. [Spécification du rapport](docs/report-spec.md) et [gouvernance](docs/governance.md) — le rapport v3 champ par champ, valeurs permises, un exemple valide et un invalide, la migration depuis la v2, la règle de compatibilité et ce que la v3 laisse ouvert ; le cycle de vie d'une règle, les procédures de proposition et de faux refus, le journal des décisions. Ajoutées en 2.3.2 (en anglais).
@@ -142,7 +142,7 @@ L'état honnête vit en un seul endroit : [docs/known-gaps.md](docs/known-gaps.m
 - **Tout autre agent :** le pointer sur [SKILL.md](SKILL.md) avant tout travail d'interface. Références à la demande.
 - **Sans agent :** utiliser [checklists/review.md](checklists/review.md) comme grille de revue humaine.
 
-Version actuelle : 3.0.0, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v3.0.0](docs/releases/v3.0.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
+Version actuelle : 3.0.1, voir [CHANGELOG.md](CHANGELOG.md) et les [notes de version v3.0.1](docs/releases/v3.0.1.md), avec le passage au rapport v3 dans les [notes v3.0.0](docs/releases/v3.0.0.md). Une release GitHub taguée est une action mainteneur en attente, listée dans [docs/known-gaps.md](docs/known-gaps.md) ; en attendant, épinglez le commit exact que vous avez relu plutôt qu'une branche qui bouge.
 
 Vérification de confiance : le skill est en Markdown seulement ; le dépôt ajoute ces illustrations du README et deux fichiers de données que rien n'exécute, la configuration des issues GitHub et [CITATION.cff](CITATION.cff). Signaler une faille : [SECURITY.md](SECURITY.md). Lisez le point d'entrée d'abord, les références à la demande. Aucun script d'installation ne tourne, aucun hook n'est enregistré, aucune télémétrie n'est envoyée, aucun appel réseau n'est fait par le skill lui-même.
 
@@ -202,4 +202,4 @@ Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
 
-Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 3.0.0.
+Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 3.0.1.

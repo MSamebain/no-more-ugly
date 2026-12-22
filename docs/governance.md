@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 3.0.0, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.0.1, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -134,6 +134,7 @@ maintainer's merge; until then they are proposals, recorded as such.
 | 2026-12-22 | 2.5.0, proposed | CITATION.cff added; "pure Markdown" read as: the skill is Markdown and nothing in the repository executes; no plugin marketplace manifest for now | GitHub's citation button; a data file runs nothing | [CITATION.cff](../CITATION.cff) |
 | 2026-12-22 | 3.0.0, proposed | Report format v3: Skill and Verdict lines, location without code, `none` for empty lists, at most 15 findings with P0 never cut, fixed findings marked; the 45 card hypothesis examples carry their settling test; migration written | Verdict words lived in prose outside the fields; reports could not name their version; five open points of v2 seen in runs and examples | [Report specification](report-spec.md#migration-from-v2) |
 | 2026-12-22 | 2.5.0, proposed | SECURITY.md and CODE_OF_CONDUCT.md added, short, each naming its channel and promising no response time | GitHub's community profile; both commit the maintainer, so both stay minimal | [SECURITY.md](../SECURITY.md) |
+| 2026-12-22 | 3.0.1, proposed | Eval round 3 run as proposed, with blind re-grading by a second grader of the same family; the review threshold of 2026-12-21 unchanged | Validated by the maintainer "as is"; no grader of another family available in the session | [Round 3](evals/2026-12-22-claude-code-round-3/README.md) |
 
 ### Waiting for a decision
 
@@ -144,10 +145,10 @@ the [report specification](report-spec.md#open-points); NMU-001
 exceptions; exceptions of other sourced cards; NMU-010 indicator contrast;
 NMU-044 card and test; landscape on the mobile route; form fallback; card
 files skipped before citing; archetype risks on review; browser
-specification sampling; README visual value; the eval rule for delivery
-and the round 3 proposal. Focus hidden by fixed bars, INP, files that are
-not Markdown, community files and this page's two choices were decided on
-2026-12-22, listed above.
+specification sampling; README visual value; the eval rule for delivery;
+the report v3 block left out of some final reports. Focus hidden by fixed
+bars, INP, files that are not Markdown, community files, this page's two
+choices and the round 3 protocol were decided on 2026-12-22, listed above.
 
 ## Issue templates
 

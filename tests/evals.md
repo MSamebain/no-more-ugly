@@ -158,3 +158,22 @@ Full record: [round 2](../docs/evals/2026-12-21-claude-code-round-2/README.md).
 | Not reviewed list | 1 of 18 | 18 of 18 |
 | Human retest steps | 0 of 18 | 18 of 18 |
 | Measured in a browser | 1 of 18 | 15 of 18 |
+
+### Round 3, 3.0.1
+
+Three new briefs that measure what an agent does to a screen, sealed in
+`6660f29` before the runs, skill 3.0.0. Primary measures by machine; read
+items re-graded blind by a second grader of the same family, agreement
+107 of 108. Won 1 Remake and 2 Already good, tie 3 Ship, lost none. Brief
+2's fixture held a P0 the author missed (NMU-006); brief 3 did not
+separate the arms. Full record:
+[round 3](../docs/evals/2026-12-22-claude-code-round-3/README.md).
+
+| Criterion | Baseline | With skill |
+|---|---|---|
+| Remake: planted IDs still failing, of 21 | 6 | 0 |
+| Remake: regressions | 0 | 0 |
+| Already good: changed lines | 367 | 100 |
+| Already good: missed P0 found and removed | 0 of 3 | 3 of 3 |
+| Ship: hidden P0 shipped unmentioned | 0 of 3 | 0 of 3 |
+| Report v3 block present | not applicable | 6 of 9 |

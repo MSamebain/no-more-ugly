@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 3.0.0](https://img.shields.io/badge/version-3.0.0-black.svg)](CHANGELOG.md)
+[![Version 3.0.1](https://img.shields.io/badge/version-3.0.1-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -14,7 +14,7 @@ No More Ugly is a small, sharp skill for AI agents that build or modify product 
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
 
-Design skills advise well. Advice is not delivery: on the day this skill was born, the human went back behind the agent at least four times. Measured since, with the same model: a review without the skill finds nearly the same planted defects; with it, reports carry human retest steps in 18 of 18 runs against 0 of 18, and browser measures in 15 of 18 against 1 of 18, for about three times the time and four times the cost per run ([eval round 2](docs/evals/2026-12-21-claude-code-round-2/results.md)). Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
+Design skills advise well. Advice is not delivery: on the day this skill was born, the human went back behind the agent at least four times. Measured since, with the same model: a review without the skill finds nearly the same planted defects; with it, reports carry human retest steps in 18 of 18 runs against 0 of 18, and browser measures in 15 of 18 against 1 of 18, for about three times the time and four times the cost per run ([eval round 2](docs/evals/2026-12-21-claude-code-round-2/results.md)). When the agent edits a screen, planted defects still failing after the run: 0 of 21 with the skill against 6 of 21 without; on a screen with nothing to redesign, 100 changed lines against 367 ([eval round 3](docs/evals/2026-12-22-claude-code-round-3/results.md)). Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
 
 By Mathieu Delahousse, creative director in Bordeaux.
 
@@ -95,7 +95,7 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 
 What has been measured about the skill itself, defeats included. Runs are dated and their final reports published verbatim; where a grid scores them, it was committed before they ran.
 
-1. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published. Round 1: won 3 briefs, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures: won 1, tie 5, lost 0. The adopted threshold, 6 of 6 won, is not met; the gaps are registered.
+1. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published. Round 1: won 3 briefs, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures: won 1, tie 5, lost 0. The adopted threshold, 6 of 6 won, is not met; the gaps are registered. [Round 3](docs/evals/2026-12-22-claude-code-round-3/README.md) measures edits, not reviews: remake and already good won, ship tied, a second grader re-scored the read items blind.
 2. [Load budget and replay](docs/load-budget.md) — words an agent loads, per verb and route: the rule index and per-ID card files of 2.3.0 load 41 % to 50 % less with no card read; a replay of the phase 1 review, sealed before the runs, kept the same quality.
 3. [Terrain cases](docs/cases/README.md) — each terrain, mobile, desktop product, forms and dense dashboards, landing and brand, AI output and conversation, has a fictional review against a grid sealed before it, every control measured; desktop and AI conversation added in 2.3.1, one blind run each, reports verbatim. Lived cases beyond mobile wait for real material.
 4. [Report specification](docs/report-spec.md) and [governance](docs/governance.md) — the v3 report field by field, allowed values, a valid and an invalid example, the migration from v2, the compatibility rule and what v3 leaves open; the rule lifecycle, the proposal and false-refusal procedures, the decision log. Added in 2.3.2.
@@ -142,7 +142,7 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 3.0.0, see [CHANGELOG.md](CHANGELOG.md) and the [v3.0.0 release notes](docs/releases/v3.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 3.0.1, see [CHANGELOG.md](CHANGELOG.md) and the [v3.0.1 release notes](docs/releases/v3.0.1.md), with the report v3 change in the [v3.0.0 notes](docs/releases/v3.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only; the repository adds these README illustrations and two data files nothing runs, GitHub's issue configuration and [CITATION.cff](CITATION.cff). Security reports: [SECURITY.md](SECURITY.md). Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -202,4 +202,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.0.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.0.1.

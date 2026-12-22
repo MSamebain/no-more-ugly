@@ -51,8 +51,11 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
   won 4, tied 7 and lost 1; the adopted threshold, 6 briefs won out of 6
   in a round, is not met. The
   measured difference lies in delivery: severity, hypotheses, Not
-  reviewed, retest, measures. Read: [evals, round 1](evals/2026-12-21-claude-code/README.md),
-  [round 2](evals/2026-12-21-claude-code-round-2/README.md), [register](known-gaps.md).
+  reviewed, retest, measures. When the agent edits a screen, round 3
+  measured a difference in the result: planted defects left 0 of 21
+  against 6 of 21, 100 changed lines against 367 on an already-good
+  screen, a tie on a hidden P0 before release. Read: [evals, round 1](evals/2026-12-21-claude-code/README.md),
+  [round 2](evals/2026-12-21-claude-code-round-2/README.md), [round 3](evals/2026-12-22-claude-code-round-3/README.md), [register](known-gaps.md).
 - Agent triggering is recorded in Claude Code; Codex lists the skill; a
   triggering run in a second agent and an outside reader are still open
   blockers: [agent trials](agent-trials.md), [register](known-gaps.md).
