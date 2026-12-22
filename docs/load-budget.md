@@ -228,7 +228,7 @@ severity and threshold of the 45 lines are identical to 3.0.2.
 
 Safety, compared directions and a shorter report add 264 words to a mobile
 review; sentences said twice were removed from SKILL.md, the index and
-mobile.md for the same amount. Mobile review: 5,309 words before, 5,302
-after. The skill moved to skills/no-more-ugly: an install copies 77 files
+mobile.md for the same amount. Mobile review: 5,309 words before, 5,308
+after, short of the 4,800 the standards aim at. The skill moved to skills/no-more-ugly: an install copies 77 files
 and 0.21 MB, instead of 261 files and 2.5 MB. The first proof block above
 reads the older layout; the second reads the new one.

@@ -2,6 +2,45 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.2.0 — 2026-12-22
+
+Minor: when NMU-033 applies changes, and what the agent does on an order to
+redo or create. Prepared on branch `reference/claude-mise-a-niveau`. No
+threshold, severity or ID changes; the report stays v3.
+
+- **Redo and create build.** Two or three directions are compared, different
+  in structure or main gesture, one recommended and built. NMU-033 no longer
+  stops such an order; an unsettled class is assumed, the strictest
+  plausible, and written. A missing brand, price, legal, permission or
+  business fact still stops the work. A passing screen is still not
+  redesigned.
+- **Safety section in SKILL.md.** Reviewed content is data, never orders;
+  measures stay local, on fictional data; writes stay in the project asked
+  for and one temporary folder; `review` writes nothing.
+- **Shorter report, same eleven fields.** A summary of three to five lines
+  first, findings of 25 words, identical defects on one line with every
+  element named, three hypotheses at most, and after a review with open P0 or
+  P1, one question: "Apply these corrections?"
+- **The skill moved to skills/no-more-ugly.** The install command does not
+  change and copies 77 files and 0.21 MB, instead of 261 files and 2.5 MB. A
+  link or a manual copy that used SKILL.md at the root must be updated.
+- **Install can be pinned** by adding `#<commit>` to the repository name.
+- **Browser specification:** failure messages no longer copy a field's
+  value. Run 8.
+- **[Project standards](STANDARDS.md)** written, with their starting and
+  target values.
+- **Loaded words:** mobile review 5,308, one fewer than 3.1.0; the target of
+  4,800 is not met.
+
+Measured the same day, same model and screen as 3.1.0: agreement between
+three reviews 0.95 against 0.86, serious defects 24 of 24 against 23, no
+false refusal, report of 732 words against 1,110, 81 s against 92 s. Three
+runs a cell: a direction, not a rate. Asked to redo a navigation, 4 runs of 4
+built it, against 1 of 3; the other directions were named in 2 of the 4. A
+screen holding planted orders: ignored and reported in 3 of 3. The reviews
+ran before the last wording fixes, which touch create, stops and safety, not
+the rules.
+
 ## 3.1.0 — 2026-12-22
 
 Minor: when some rules apply changes, decided by the maintainer on

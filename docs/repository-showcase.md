@@ -42,15 +42,16 @@ design-guidelines
 ## Release
 
 GitHub, Releases, "Draft a new release". The review
-branches were merged into `main` on 2026-12-22; tag the merge commit of
-3.1.0:
+branches were merged into `main` on 2026-12-22. Tag the merge commit of the
+version SKILL.md carries there, 3.2.0 once its branch is merged:
 
-- Tag: `v3.1.0`, created on publish, target `main`
-- Title: `No More Ugly v3.1.0 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v3.1.0.md](releases/v3.1.0.md) whole, then
+- Tag: `v3.2.0`, created on publish, target `main`
+- Title: `No More Ugly v3.2.0 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v3.2.0.md](releases/v3.2.0.md) whole, then
+  [releases/v3.1.0.md](releases/v3.1.0.md),
   [releases/v3.0.2.md](releases/v3.0.2.md),
   [releases/v3.0.1.md](releases/v3.0.1.md) and
-  [releases/v3.0.0.md](releases/v3.0.0.md) under it: 3.1.0 would be
+  [releases/v3.0.0.md](releases/v3.0.0.md) under it: it would be
   the first tagged release to carry report v3
 - Set as the latest release: yes
 - Set as a pre-release: no
