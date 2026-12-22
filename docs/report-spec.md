@@ -7,8 +7,8 @@ without reading the skill.
 | | |
 |---|---|
 | Contract | Report format v3, fixed in 3.0.0 (2026-12-22). Format v2 ran from 2.0.0 to 2.5.0 |
-| This specification | Revision 4, 2026-12-22, written for skill 3.1.0; revision 3 was written for 3.0.2, revision 2 described the same v3, revision 1 described v2 |
-| Normative text | [SKILL.md](../SKILL.md) lines 86 to 104, the operating rules of the [rule index](../references/rejection.md) lines 57 to 62 and its Waivers section, line 74, and the last line of the [review checklist](../checklists/review.md) |
+| This specification | Revision 5, 2026-12-22, written for skill 3.2.0; revision 4 was written for 3.1.0, revision 3 was written for 3.0.2, revision 2 described the same v3, revision 1 described v2 |
+| Normative text | [SKILL.md](../skills/no-more-ugly/SKILL.md) lines 91 to 109, the operating rules of the [rule index](../skills/no-more-ugly/references/rejection.md) lines 57 to 62 and its Waivers section, line 74, and the last line of the [review checklist](../skills/no-more-ugly/checklists/review.md) |
 | Precedence | Where this page and the normative text differ, the normative text holds and this page is the bug, as rule pages are for their cards |
 | Skill loads it | No. Agents read SKILL.md; this page is for people and tools |
 
@@ -20,7 +20,7 @@ not hold under [Additions refused](#additions-refused). How to read or convert a
 ## Terms
 
 - **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 from 1.4.0 to
-  3.1.0. The [rule index](../references/rejection.md#card-index) gives
+  3.2.0. The [rule index](../skills/no-more-ugly/references/rejection.md#card-index) gives
   each one its title, severity, threshold and, since 3.1.0, applicability;
   its card file gives source, method and examples; its [page](rules/README.md)
   explains it.
@@ -107,12 +107,12 @@ The separator inside a Findings or Hypotheses line is a space, an em dash
 - **Holds:** the verb, then the references read.
 - **Allowed values:** verb `review`, `refuse`, `mobile` or `prove`, the
   four verbs and no other. References: the names used in the route table
-  and the Surface rules list of SKILL.md, lines 39 to 46 and 77 to 82
+  and the Surface rules list of SKILL.md, lines 46 to 53 and 80 to 87
   (`rejection`, a surface such as `mobile`, `desktop`, `forms-dashboards`,
   `landing-brand`, then `states`, `loading`, `animation`,
   `design-context`, `product-archetypes`, `delivery checklist`, `review
   checklist`), at most three. A fourth needs a stated reason (SKILL.md
-  line 48). Host product context and card files do not count.
+  line 55). Host product context and card files do not count.
 - **Valid:** `Route: review; references: rejection, desktop, states`
 - **Invalid:** `Route: audit; references: everything` (no such verb; the
   references are not named or counted).

@@ -382,7 +382,7 @@ announced here.
   this ambiguity; the card's "Applies when" never listed the missing beat,
   its "Does not apply when" named the beat as the compliant case, and a P0
   for a missing 380 ms beat would be a false refusal. The beat stays in
-  [references/loading.md](references/loading.md) as guidance. A 100%
+  [references/loading.md](skills/no-more-ugly/references/loading.md) as guidance. A 100%
   shown before the real end is still a P0.
 - Eval round 2: fixtures, grids, prompts and run script sealed before the
   runs in
@@ -406,7 +406,7 @@ added, no report field added, no skill instruction changed: patch.
 
 - Eval record:
   [docs/evals/2026-12-21-claude-code](docs/evals/2026-12-21-claude-code/README.md).
-  The six briefs of [tests/evals.md](tests/evals.md), three runs without
+  The six briefs of [tests/evals.md](skills/no-more-ugly/tests/evals.md), three runs without
   and three with the skill, Claude Code 2.1.353 headless, one pinned
   model, a clean folder per run. Fixtures, grids, prompts and run script
   sealed by SHA-256 in `f2ce2e8` before the first run; all 36 reports

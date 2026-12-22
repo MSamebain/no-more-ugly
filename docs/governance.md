@@ -18,17 +18,17 @@ questions with a recommendation, the implication and the options.
 ## Rule lifecycle
 
 Four states. A rule ID is stable: a retired rule keeps its ID
-([rule index](../references/rejection.md) line 62), and IDs are never
+([rule index](../skills/no-more-ugly/references/rejection.md) line 62), and IDs are never
 renumbered (1.4.0 changelog).
 
 | State | Where it lives | Can a report cite it as a finding? |
 |---|---|---|
 | Proposed | An issue or a branch, never the index | No |
-| Active | A line in the [rule index](../references/rejection.md#card-index) with its threshold, a card file in references/cards, a [rule page](rules/README.md) | Yes |
+| Active | A line in the [rule index](../skills/no-more-ugly/references/rejection.md#card-index) with its threshold, a card file in references/cards, a [rule page](rules/README.md) | Yes |
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 3.1.0, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.2.0, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -135,9 +135,9 @@ the record of how they arrived.
 | 2026-12-22 | 3.0.0, proposed | Report format v3: Skill and Verdict lines, location without code, `none` for empty lists, at most 15 findings with P0 never cut, fixed findings marked; the 45 card hypothesis examples carry their settling test; migration written | Verdict words lived in prose outside the fields; reports could not name their version; five open points of v2 seen in runs and examples | [Report specification](report-spec.md#migration-from-v2) |
 | 2026-12-22 | 2.5.0, proposed | SECURITY.md and CODE_OF_CONDUCT.md added, short, each naming its channel and promising no response time | GitHub's community profile; both commit the maintainer, so both stay minimal | [SECURITY.md](../SECURITY.md) |
 | 2026-12-22 | 3.0.1, proposed | Eval round 3 run as proposed, with blind re-grading by a second grader of the same family; the review threshold of 2026-12-21 unchanged | Validated by the maintainer "as is"; no grader of another family available in the session | [Round 3](evals/2026-12-22-claude-code-round-3/README.md) |
-| 2026-12-22 | 3.0.2, proposed | Every final report carries the whole v3 block, and SKILL.md carries its version in the body; the Tab walk counts the parts of a date field as one stop | 6 of 9 final reports carried the block in round 3; a date field placed first let later controls pass unmeasured | [Block check](evals/2026-12-22-v3-block-check/README.md), [browser specification](../tests/browser.md) |
+| 2026-12-22 | 3.0.2, proposed | Every final report carries the whole v3 block, and SKILL.md carries its version in the body; the Tab walk counts the parts of a date field as one stop | 6 of 9 final reports carried the block in round 3; a date field placed first let later controls pass unmeasured | [Block check](evals/2026-12-22-v3-block-check/README.md), [browser specification](../skills/no-more-ugly/tests/browser.md) |
 | 2026-12-22 | 3.0.2, proposed | loading.md stops citing NMU-003 for a graphic; no contrast number is given to NMU-010 | NMU-003 covers text only; no measured case asks for a number | [NMU-010](rules/NMU-010.md) |
-| 2026-12-22 | 3.0.2, proposed | What a form sends when its script fails is out of scope, written under Not reviewed | A security question, outside the product promise | [Forms reference](../references/forms-dashboards.md) |
+| 2026-12-22 | 3.0.2, proposed | What a form sends when its script fails is out of scope, written under Not reviewed | A security question, outside the product promise | [Forms reference](../skills/no-more-ugly/references/forms-dashboards.md) |
 | 2026-12-22 | 3.0.2, proposed | Report points O3, O5, O8 and O9 settled without changing what conforms; lab or field marker and named retester refused | Each has a place already, or adds personal data | [Report specification](report-spec.md#points-settled) |
 | 2026-12-22 | none | The 2.0.3 patch, which added two producer rules to the block, keeps its number | Written before the compatibility rule of 2.3.2; renumbering would break the records that cite it. Since then such a change is a major | [Compatibility rule](report-spec.md#compatibility-rule) |
 | 2026-12-22 | none | Desktop case: the strict reading is kept, threshold not met; a tolerance for token lines is written into the next grids before their seal | A tolerance chosen after a result is not a measure | [Desktop case](cases/2026-12-21-desktop-product/README.md) |
@@ -147,6 +147,8 @@ the record of how they arrived.
 | 2026-12-22 | 3.1.0, proposed | Two texts narrowed or completed by Claude while applying that decision, shown to the maintainer before the merge: spacing in NMU-042 for dense targets only; a figure marked as generated outside NMU-027 | As first worded, the one undid the primary threshold, the other refused a compliant figure of a sealed grid | [Wording, with reasons](evals/2026-12-22-3-1-0/grids.md#the-wording-under-test) |
 | 2026-12-22 | 3.1.0 | NMU-038 applies when "Repeated submission sends a second request", no longer when "Duplicate created" | On the index, the old text turned a P0 into a hypothesis in 6 runs of 6; the new one restores it in 6 of 6 | [Control](evals/2026-12-22-3-1-0/control.md) |
 | 2026-12-22 | 3.1.0 | Review branches merged into `main` with a merge commit, no squash | The hashes prove the seals | [Changelog](../CHANGELOG.md) |
+| 2026-12-22 | 3.2.0, proposed | An order to redo or create is its own go-ahead once two or three directions are compared: NMU-033 narrowed, class assumed and written | Two of three runs asked to redo a navigation built nothing | [Standards](../STANDARDS.md), Q3 and Q4 |
+| 2026-12-22 | 3.2.0, proposed | Safety section in SKILL.md; the skill moves to skills/no-more-ugly; project standards written | An agent that applies more needs bounds; an install carried 2.5 MB of proof | [Standards](../STANDARDS.md) |
 
 ### Waiting for a decision
 

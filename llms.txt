@@ -2,14 +2,14 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-Pure Markdown skill, version 3.1.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+Pure Markdown skill, version 3.2.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
 
 Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis, a suspicion never raises severity; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures within 300 ms (NMU-007), feedback at the gesture and never an early success, loading honest; no measured report, no delivery, Not reviewed written.
 
 Verbs, four maximum: review, refuse, mobile, prove. Report v3, eleven fields, Skill and Verdict first (PASS, REVISE, ESCALATE). Findings: `location — NMU-000 — P0/P1/P2/P3 — evidence — correction`, at most 15, P0 never cut; empty lists read `none`. Severity mapping: P0 blocker, P1 major, P2 minor, P3 polish.
 
 ## Start here
-- [SKILL.md](SKILL.md): ten rules, router, intent gate, thresholds, report format. Travels with its folder.
+- [SKILL.md](skills/no-more-ugly/SKILL.md): ten rules, router, intent gate, thresholds, report format. Travels with its folder.
 - [README.md](README.md): positioning, refusals, install, troubleshooting, non-promises.
 - [README.fr.md](README.fr.md): French version, same sections.
 - Quick start, at the top of both READMEs: install with `npx skills add MSamebain/no-more-ugly --skill no-more-ugly`, then ask "Review the screen in app.html with No More Ugly. Do not modify anything."
@@ -18,22 +18,22 @@ Verbs, four maximum: review, refuse, mobile, prove. Report v3, eleven fields, Sk
 - [Positioning](docs/positioning.md): what the skill does, what it does not, when another tool fits better, facts with dates.
 
 ## References, load at most three per task
-- [Rejection](references/rejection.md): index of rule IDs NMU-001 to NMU-045, each with severity, threshold, when it applies and when it does not, loaded at every route; operating rules, triple proof, same-state proof, waivers, gap register. One card file per rule in references/cards (for example [NMU-001](references/cards/NMU-001.md)), read before citing the ID: source, measuring method, applicability, examples, waiver template, test.
-- [Mobile](references/mobile.md): A, B, C, primitives, safe areas, counted taps, budgets, installed web app, viewport-audit.
-- [Desktop](references/desktop.md): density, keyboard, panels, selection, drag alternatives.
-- [Forms and dense dashboards](references/forms-dashboards.md): labels, repairable errors, natural input, tables, named failures.
-- [Landing and brand](references/landing-brand.md): brand rules, direction five lines, hero proof, no dark patterns.
-- [Design context](references/design-context.md): product and design context template from the user's own product, known limits, lessons from corrections.
-- [Product archetypes](references/product-archetypes.md): thirteen archetypes, dominant risks, mandatory states.
-- [Animation](references/animation.md), [Colour](references/color.md), [Loading](references/loading.md), [States](references/states.md): durations and origins, small touches and contrast, honest progress, complete states and stress protocols break, state-machine, viewport-audit.
+- [Rejection](skills/no-more-ugly/references/rejection.md): index of rule IDs NMU-001 to NMU-045, each with severity, threshold, when it applies and when it does not, loaded at every route; operating rules, triple proof, same-state proof, waivers, gap register. One card file per rule in references/cards (for example [NMU-001](skills/no-more-ugly/references/cards/NMU-001.md)), read before citing the ID: source, measuring method, applicability, examples, waiver template, test.
+- [Mobile](skills/no-more-ugly/references/mobile.md): A, B, C, primitives, safe areas, counted taps, budgets, installed web app, viewport-audit.
+- [Desktop](skills/no-more-ugly/references/desktop.md): density, keyboard, panels, selection, drag alternatives.
+- [Forms and dense dashboards](skills/no-more-ugly/references/forms-dashboards.md): labels, repairable errors, natural input, tables, named failures.
+- [Landing and brand](skills/no-more-ugly/references/landing-brand.md): brand rules, direction five lines, hero proof, no dark patterns.
+- [Design context](skills/no-more-ugly/references/design-context.md): product and design context template from the user's own product, known limits, lessons from corrections.
+- [Product archetypes](skills/no-more-ugly/references/product-archetypes.md): thirteen archetypes, dominant risks, mandatory states.
+- [Animation](skills/no-more-ugly/references/animation.md), [Colour](skills/no-more-ugly/references/color.md), [Loading](skills/no-more-ugly/references/loading.md), [States](skills/no-more-ugly/references/states.md): durations and origins, small touches and contrast, honest progress, complete states and stress protocols break, state-machine, viewport-audit.
 
 ## Proof
-- [Prove report: mobile navigation](examples/prove-mobile-navigation.md): complete prove run, maintainer finger retest closed 2026-12-18, global OK.
-- [Located audit example](examples/audit-file-line.md): rule IDs, triple proof, waiver, Not reviewed.
-- [Fictional app review test](examples/review-fictional-app.md): sealed grid, 11 of 11 planted found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps as hypotheses; the seal hash was kept outside the repository, so it cannot be checked from it.
-- [Delivery checklist](checklists/delivery.md) · [Review checklist](checklists/review.md)
-- [Prompts to try](examples/prompts.md) · [Mobile classification](examples/mobile-classification.md) · [Gap register](examples/gap-register.md)
-- [Copyable test specifications](tests/README.md) · [Evals against baseline](tests/evals.md)
+- [Prove report: mobile navigation](skills/no-more-ugly/examples/prove-mobile-navigation.md): complete prove run, maintainer finger retest closed 2026-12-18, global OK.
+- [Located audit example](skills/no-more-ugly/examples/audit-file-line.md): rule IDs, triple proof, waiver, Not reviewed.
+- [Fictional app review test](skills/no-more-ugly/examples/review-fictional-app.md): sealed grid, 11 of 11 planted found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps as hypotheses; the seal hash was kept outside the repository, so it cannot be checked from it.
+- [Delivery checklist](skills/no-more-ugly/checklists/delivery.md) · [Review checklist](skills/no-more-ugly/checklists/review.md)
+- [Prompts to try](skills/no-more-ugly/examples/prompts.md) · [Mobile classification](skills/no-more-ugly/examples/mobile-classification.md) · [Gap register](skills/no-more-ugly/examples/gap-register.md)
+- [Copyable test specifications](skills/no-more-ugly/tests/README.md) · [Evals against baseline](skills/no-more-ugly/tests/evals.md)
 - [Eval record, 2026-12-21](docs/evals/2026-12-21-claude-code/README.md): six briefs, 36 runs, same model with and without the skill, grids sealed before the runs; won 3, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures, 2.1.0: won 1, tie 5, lost 0. Adopted threshold, 6 of 6 won: not met. [Round 3](docs/evals/2026-12-22-claude-code-round-3/README.md), 3.0.0, edits instead of reviews: remake won (planted defects left 0 of 21 against 6 of 21), already good won (100 changed lines against 367), ship tied; blind second grader, agreement 107 of 108.
 - [Proof of 3.1.0](docs/evals/2026-12-22-3-1-0/README.md): seven measures sealed before the runs; 38 of 38 exceptions left alone, 41 of 42 defects found; a smaller model wins the same two round 3 briefs of three; one regression, on NMU-038, found, fixed and measured again.
 - [Agent trials](docs/agent-trials.md): every agent run, dated, with version, install path, prompt and result.
@@ -51,4 +51,4 @@ Verbs, four maximum: review, refuse, mobile, prove. Report v3, eleven fields, Sk
 
 ## Limits
 Not a component library, style generator, detector, hook or CLI. Not a brand-identity generator. Proof breadth today: one product, one day, stated plainly; desktop, forms, dashboards and landing references ship without a worked prove case yet. Install and triggering state: see docs/known-gaps.md, the single source; not recopied here.
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.1.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.2.0.

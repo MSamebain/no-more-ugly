@@ -13,7 +13,7 @@ without reading the skill.
 |---|---|
 | Contract | Report format v2, fixed in 2.0.0 (2026-12-18) |
 | This specification | Revision 1, 2026-12-21, written for skill 2.3.2 |
-| Normative text | [SKILL.md](../SKILL.md) lines 86 to 102, the operating rules of the [rule index](../references/rejection.md) lines 57 to 62 and its Waivers section, line 74, and the last line of the [review checklist](../checklists/review.md) |
+| Normative text | [SKILL.md](../skills/no-more-ugly/SKILL.md) lines 86 to 102, the operating rules of the [rule index](../skills/no-more-ugly/references/rejection.md) lines 57 to 62 and its Waivers section, line 74, and the last line of the [review checklist](../skills/no-more-ugly/checklists/review.md) |
 | Precedence | Where this page and the normative text differ, the normative text holds and this page is the bug, as rule pages are for their cards |
 | Skill loads it | No. Agents read SKILL.md; this page is for people and tools |
 
@@ -25,7 +25,7 @@ waiting for a maintainer decision under
 ## Terms
 
 - **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 from 1.4.0 to 2.5.0. The
-  [rule index](../references/rejection.md#card-index) gives each one its
+  [rule index](../skills/no-more-ugly/references/rejection.md#card-index) gives each one its
   title, severity and threshold; its card file gives source, method,
   applicability and examples; its [page](rules/README.md) explains it.
 - **Severity.** P0 blocker: the screen is remade, not shipped. P1 major:
@@ -287,8 +287,8 @@ change if settled by a new rule rather than by an example.
 | ID | What v2 does not say | Seen |
 |---|---|---|
 | O1 | How to write an empty Findings, Hypotheses or Not reviewed | A with-skill eval run wrote `Hypotheses: none` ([round 1, brief 5](evals/2026-12-21-claude-code/runs/brief-5.md)) |
-| O2 | The location when no code exists, or for a range of lines | [Prove example](../examples/prove-mobile-navigation.md) writes `mobile navigation`; the review checklist asks for file:line "where code exists" |
-| O3 | Whether a line may wrap, and whether free text may contain the separator | [Located audit example](../examples/audit-file-line.md) wraps lines |
+| O2 | The location when no code exists, or for a range of lines | [Prove example](../skills/no-more-ugly/examples/prove-mobile-navigation.md) writes `mobile navigation`; the review checklist asks for file:line "where code exists" |
+| O3 | Whether a line may wrap, and whether free text may contain the separator | [Located audit example](../skills/no-more-ugly/examples/audit-file-line.md) wraps lines |
 | O4 | The cap on the number of findings | SKILL.md line 102 says "capped" with no number |
 | O5 | Text outside the nine fields | REVISE in prose and "What passes" blocks in phase 1 and 5 runs and in eval runs, see the [register](known-gaps.md) |
 | O6 | Hypothesis segments | Five in SKILL.md line 96; four, without the settling test, in the hypothesis example of all 45 card files |
