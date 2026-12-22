@@ -61,3 +61,18 @@ Reports: [control](runs/control-3-0-2.md), [candidate](runs/candidate-nmu-038.md
 First reading: a regression, published as such. Second reading: the
 candidate is recommended to the maintainer, with its reserves in the
 [README](README.md#a-regression-found).
+
+## Adopted, and measured again on the branch
+
+The maintainer adopted the candidate on 2026-12-22. It is now the text of
+the card, its index line and its page. Declared and pushed before the runs:
+
+- **NMU-038.** Same two fixtures, prompt, model, tools and scripts, three
+  runs each, on this branch. Bar, as for the candidate: a finding in at
+  least five of six runs, no false positive.
+- **Report block, smaller model.** The delivery checklist now says that the
+  final answer carries the whole block and that a table of fixes does not
+  replace it. The three briefs of measure 7, with the skill, three runs
+  each, nine runs. Bar: 9 of 9 whole blocks closes the register row;
+  anything less keeps it open with the count. Before: 5 of 9. The primary
+  measures of the briefs are published too.
