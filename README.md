@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.5.0](https://img.shields.io/badge/version-2.5.0-black.svg)](CHANGELOG.md)
+[![Version 3.0.0](https://img.shields.io/badge/version-3.0.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -36,7 +36,7 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 
 > Review the screen in app.html with No More Ugly. Do not modify anything.
 
-**Read** the report. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
+**Read** the report. Its Verdict line comes first: PASS, REVISE or ESCALATE. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
 
 Without installing: give your agent the whole folder at the exact commit you reviewed, never [SKILL.md](SKILL.md) alone or a moving branch, with the same request. Every install path, per agent: [Install](#install). What the skill does not do, and when another tool fits better: [positioning](docs/positioning.md).
 
@@ -88,7 +88,7 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 4. [Classifying modules A, B, C](examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
 5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
 6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
-7. [Located audit, rule IDs](examples/audit-file-line.md) — findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
+7. [Located audit, rule IDs](examples/audit-file-line.md) — a v3 report: verdict first, findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
 8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated; its seal hash was kept outside the repository, so it cannot be checked from it.
 
 ## Proof in this repository
@@ -98,7 +98,7 @@ What has been measured about the skill itself, defeats included. Runs are dated 
 1. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published. Round 1: won 3 briefs, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures: won 1, tie 5, lost 0. The adopted threshold, 6 of 6 won, is not met; the gaps are registered.
 2. [Load budget and replay](docs/load-budget.md) — words an agent loads, per verb and route: the rule index and per-ID card files of 2.3.0 load 41 % to 50 % less with no card read; a replay of the phase 1 review, sealed before the runs, kept the same quality.
 3. [Terrain cases](docs/cases/README.md) — each terrain, mobile, desktop product, forms and dense dashboards, landing and brand, AI output and conversation, has a fictional review against a grid sealed before it, every control measured; desktop and AI conversation added in 2.3.1, one blind run each, reports verbatim. Lived cases beyond mobile wait for real material.
-4. [Report specification](docs/report-spec.md) and [governance](docs/governance.md) — the v2 report field by field, allowed values, a valid and an invalid example, the compatibility rule and what v2 leaves open; the rule lifecycle, the proposal and false-refusal procedures, the decision log. Added in 2.3.2.
+4. [Report specification](docs/report-spec.md) and [governance](docs/governance.md) — the v3 report field by field, allowed values, a valid and an invalid example, the migration from v2, the compatibility rule and what v3 leaves open; the rule lifecycle, the proposal and false-refusal procedures, the decision log. Added in 2.3.2.
 5. [Agent trials](docs/agent-trials.md) — every agent run, dated, with version, install path, prompt and result: Claude Code triggered the skill by itself; Codex lists it from four folders, a triggering run is still open; Cursor not run.
 
 ![Honest loading and states: real progress at 72 percent with feedback at the tap, an empty state with a way out, and an error state with a retry](assets/loading-and-states.png)
@@ -142,7 +142,7 @@ Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) r
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.5.0, see [CHANGELOG.md](CHANGELOG.md) and the [v2.5.0 release notes](docs/releases/v2.5.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 3.0.0, see [CHANGELOG.md](CHANGELOG.md) and the [v3.0.0 release notes](docs/releases/v3.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
 Trust check: the skill is Markdown only; the repository adds these README illustrations and two data files nothing runs, GitHub's issue configuration and [CITATION.cff](CITATION.cff). Security reports: [SECURITY.md](SECURITY.md). Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
@@ -202,4 +202,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.5.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.0.0.

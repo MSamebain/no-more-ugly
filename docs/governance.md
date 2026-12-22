@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 2.5.0, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.0.0, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -40,7 +40,7 @@ None is deprecated or retired.
 | Active to deprecated | Minor, announced, with the reason and the replacement | None yet |
 | Deprecated to retired | Minor, at the earliest one released minor version after deprecation; delay confirmed by the maintainer on 2026-12-22 | None yet |
 | Card or page reworded, same meaning | Patch; a minor when it restructures what the agent loads or the rule pages | 2.0.1, a patch: sentences where an ID had replaced a number reworded; 2.3.0 card split, a minor |
-| Report format changed | Major, with a written migration, see the [report specification](report-spec.md#compatibility-rule) | 2.0.0 |
+| Report format changed | Major, with a written migration, see the [report specification](report-spec.md#compatibility-rule) | 2.0.0, v2; 3.0.0, v3 |
 
 Every change of state ships in the same commit across the index line,
 the card file, the rule page and its history row, the changelog and the
@@ -113,8 +113,8 @@ so old reports and links still resolve.
 
 Decisions read from the changelog and the register. Versions after 2.0.2
 exist on review branches, `reference/claude-phase-*`,
-`reference/claude-improvements` and `reference/claude-decisions`, and wait
-for the
+`reference/claude-improvements`, `reference/claude-decisions` and
+`reference/claude-report-v3`, and wait for the
 maintainer's merge; until then they are proposals, recorded as such.
 
 | Date | Version | Decision | Motivation | Where |
@@ -132,13 +132,15 @@ maintainer's merge; until then they are proposals, recorded as such.
 | 2026-12-22 | 2.5.0, proposed | NMU-023 also refuses a keyboard-focused control entirely hidden by a fixed or sticky element, citing WCAG 2.4.11 AA | The skill recommends fixed bars; 2.4.11 names sticky headers and footers | [NMU-023](rules/NMU-023.md) |
 | 2026-12-22 | none | Interaction to Next Paint not adopted in NMU-041 | Measured on real interactions; an agent reviewing a folder has none to read | [NMU-041](rules/NMU-041.md) |
 | 2026-12-22 | 2.5.0, proposed | CITATION.cff added; "pure Markdown" read as: the skill is Markdown and nothing in the repository executes; no plugin marketplace manifest for now | GitHub's citation button; a data file runs nothing | [CITATION.cff](../CITATION.cff) |
+| 2026-12-22 | 3.0.0, proposed | Report format v3: Skill and Verdict lines, location without code, `none` for empty lists, at most 15 findings with P0 never cut, fixed findings marked; the 45 card hypothesis examples carry their settling test; migration written | Verdict words lived in prose outside the fields; reports could not name their version; five open points of v2 seen in runs and examples | [Report specification](report-spec.md#migration-from-v2) |
 | 2026-12-22 | 2.5.0, proposed | SECURITY.md and CODE_OF_CONDUCT.md added, short, each naming its channel and promising no response time | GitHub's community profile; both commit the maintainer, so both stay minimal | [SECURITY.md](../SECURITY.md) |
 
 ### Waiting for a decision
 
 Each of these is a row of the [register](known-gaps.md) marked "decision
-needed"; none is decided here: report contract additions and the open
-points of the [report specification](report-spec.md#open-points); NMU-001
+needed"; none is decided here: the two pending report additions, a lab or
+field marker and a named retester, and open points O3, O5, O8 and O9 of
+the [report specification](report-spec.md#open-points); NMU-001
 exceptions; exceptions of other sourced cards; NMU-010 indicator contrast;
 NMU-044 card and test; landscape on the mobile route; form fallback; card
 files skipped before citing; archetype risks on review; browser

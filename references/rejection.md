@@ -58,7 +58,7 @@ One line per rule: ID, title, severity, threshold, card file. Read the card file
 - **Triple proof.** Missing a leg, write a hypothesis with what would settle it. Hypotheses never block delivery; verdicts do. A finding takes the severity of the rule it proves; a rule only suspected on the same element is a separate hypothesis line.
 - **Applicability is what the user meets.** A value that fails its threshold but is not rendered on the reviewed surface, a token no visible text uses, a style for a state that cannot be reached, is a hypothesis or registered debt, never a verdict.
 - **Methods.** A number measured another way than the card's method is reported with its method. Lab numbers are labelled lab; field numbers name their percentile.
-- **Verdict words.** PASS, REVISE, ESCALATE to the human, each with evidence and the smallest useful correction. A REVISE carrying a P0 is a refusal: the screen does not ship.
+- **Verdict words.** PASS, REVISE, ESCALATE to the human, each with evidence and the smallest useful correction; the report's Verdict line holds one. A REVISE carrying a P0 is a refusal: the screen does not ship.
 - **IDs are stable.** A retired rule keeps its ID and is marked retired.
 
 ## Living gap register

@@ -15,7 +15,8 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
   surface, and one correction; otherwise it is a hypothesis.
 - **Four verbs**: review, refuse, mobile, prove, routed to at most three
   references. Read: [SKILL.md](../SKILL.md).
-- **One report format**, v2, nine fields, specified for people and tools:
+- **One report format**, v3, eleven fields, verdict first, specified for
+  people and tools:
   [report specification](report-spec.md).
 - **Covers five terrains** with a fictional case each, and one lived
   case for mobile: [terrain cases](cases/README.md).

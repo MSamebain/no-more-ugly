@@ -69,6 +69,6 @@ Blockers first, then majors, then polish. Measure, threshold, user consequence, 
 - [ ] Same-state evidence: before and after same data, filters, selection, viewport, theme; useful density counted.
 - [ ] Waivers read before judging: expired or useless waiver reported as failure, P0 waived still shown P0 with its expiry.
 
-## Report v2
+## Report v3
 
-Use the fixed fields from SKILL.md, in order: Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Review changes nothing, so Baseline after repeats Baseline before.
+Use the fixed fields from SKILL.md, in order: Skill, Verdict, Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Empty lists say `none`. Review changes nothing, so Baseline after repeats Baseline before.

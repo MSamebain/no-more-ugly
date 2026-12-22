@@ -2,11 +2,11 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-Pure Markdown skill, version 2.5.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+Pure Markdown skill, version 3.0.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
 
 Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis, a suspicion never raises severity; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures within 300 ms (NMU-007), feedback at the gesture and never an early success, loading honest; no measured report, no delivery, Not reviewed written.
 
-Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU-000 — P0/P1/P2/P3 — evidence — correction`. Severity mapping: P0 blocker, P1 major, P2 minor, P3 polish.
+Verbs, four maximum: review, refuse, mobile, prove. Report v3, eleven fields, Skill and Verdict first (PASS, REVISE, ESCALATE). Findings: `location — NMU-000 — P0/P1/P2/P3 — evidence — correction`, at most 15, P0 never cut; empty lists read `none`. Severity mapping: P0 blocker, P1 major, P2 minor, P3 polish.
 
 ## Start here
 - [SKILL.md](SKILL.md): ten rules, router, intent gate, thresholds, report format. Travels with its folder.
@@ -38,7 +38,7 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 - [External read-through protocol](docs/external-read-protocol.md): one page the maintainer runs with a real outside reader.
 - [Load budget](docs/load-budget.md): words loaded per verb and route, measured; proof that the 2.3.0 split lost no ID and changed no field; replay of the phase 1 review, sealed before the runs.
 - [Terrain cases](docs/cases/README.md): the five terrains, each with a fictional review against a grid sealed before it, measures and reports published; lived cases beyond mobile await real material, waiver W2.
-- [Report specification](docs/report-spec.md): the v2 report field by field, allowed values, valid and invalid examples, conformance checks, compatibility rule, open points; lets a person or a tool write and read a report without the skill.
+- [Report specification](docs/report-spec.md): the v3 report field by field, allowed values, valid and invalid examples, conformance checks, migration from v2, compatibility rule, open points; lets a person or a tool write and read a report without the skill.
 - [Governance](docs/governance.md): rule lifecycle proposed, active, deprecated, retired; proposal and false-refusal procedures; decision log.
 - [Rule pages](docs/rules/README.md): one page per rule for human readers, not loaded by the skill; source checked against the published standard, reason, fictional cases that pass, fail and do not apply, exceptions, test, history.
 - [Eval round 3 proposal](docs/evals/round-3-proposal.md): proposed, not sealed, not run; would measure remake, already good and ship against the absence of the skill, with blind re-grading.
@@ -49,4 +49,4 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 
 ## Limits
 Not a component library, style generator, detector, hook or CLI. Not a brand-identity generator. Proof breadth today: one product, one day, stated plainly; desktop, forms, dashboards and landing references ship without a worked prove case yet. Install and triggering state: see docs/known-gaps.md, the single source; not recopied here.
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.5.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.0.0.

@@ -2,7 +2,7 @@
 
 Short answers to the refusals people meet first. Each one gives the
 threshold as the [rule index](../references/rejection.md#card-index)
-holds it in 2.5.0, when the rule does not apply, and the rule's page,
+holds it in 3.0.0, when the rule does not apply, and the rule's page,
 where its source, reason and fictional cases live. Where an answer and the
 index differ, the index holds.
 
@@ -13,6 +13,12 @@ does not ship. P1 major: fixed in the same lot as the work that touched
 it. P2 minor: fixed when the surface is touched, otherwise registered. P3
 polish: only after the rest is clean. The fields of a report are described
 in the [report specification](report-spec.md).
+
+**What do PASS, REVISE and ESCALATE mean?** The Verdict line judges the
+screen after the work: PASS when no P0 or P1 finding stays open, REVISE
+when one does, ESCALATE when a decision only you can take is missing. An
+open P0 means the screen does not ship. Hypotheses never change the
+verdict.
 
 **Is a hypothesis a refusal?** No. A hypothesis lacks one of the three
 proofs, the rule, its applicability here, one correction, and says what

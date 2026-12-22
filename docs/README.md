@@ -11,8 +11,9 @@ the references it routes to.
 - [Rule pages](rules/README.md): one page per rule, NMU-001 to NMU-045,
   source checked, reason, fictional cases that pass, fail and do not
   apply, exceptions, test, history.
-- [Report specification](report-spec.md): the v2 report field by field,
-  so a person or a tool can write and check one.
+- [Report specification](report-spec.md): the v3 report field by field,
+  so a person or a tool can write and check one, with the migration from
+  v2; the [v2 specification](report-spec-v2.md) is kept for older reports.
 - [Positioning](positioning.md): what the skill does, what it does not,
   and when another tool fits better.
 

@@ -2,6 +2,39 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.0.0 — 2026-12-22
+
+Major: report format v3, decided by the maintainer on 2026-12-22 on
+Claude's recommendation, applied by Claude on branch
+`reference/claude-report-v3`. No rule, threshold, severity or
+applicability changes.
+
+- Report v3, eleven fields: a Skill line first (version, `report v3`,
+  commit or `not known`) and a Verdict line second (PASS only when no P0
+  or P1 finding stays open; REVISE; ESCALATE on a missing decision).
+  Locations without code read `screen <name>, <element>`; ranges
+  `file:line-line`; empty lists `none`; at most 15 findings, P0 never
+  cut, one `more` line past the cap; fixed findings end with `fixed,
+  <measure after>`.
+- Migration from v2, written in the
+  [specification](docs/report-spec.md#migration-from-v2) and the release
+  notes: add the Skill and Verdict lines, name screens without code, mark
+  fixed findings, write `none`, cut past 15 keeping every P0. v2 reports
+  stay readable against the [v2 specification](docs/report-spec-v2.md),
+  kept unchanged; published runs, trials and cases stay v2 as records.
+- Cards: the hypothesis example of all 45 gains its settling test, the
+  fifth segment SKILL.md always asked for; NMU-015's verdict example asks
+  for the v3 report. Each rule page gets a 3.0.0 history row.
+- Examples: the located audit, the prove example and the second-domain
+  template restated in v3, one line per item; the 2.0.0 fictional review
+  kept as written, annotated.
+- Specification revision 2: settles open points O1, O2, O4, O6 and O7;
+  O3, O5, O8, O9 and two additions, a lab or field marker and a named
+  retester, stay open.
+- Loaded words, `LC_ALL=C wc -w`: SKILL.md 913 to 1,026; rule index 1,186
+  to 1,192; review checklist 806 to 812; delivery checklist 1,249 to
+  1,255.
+
 ## 2.5.0 — 2026-12-22
 
 Decisions of the maintainer on 2026-12-22, on Claude's recommendations,

@@ -15,7 +15,13 @@ touch enabled, Node v24.22.1, Playwright 1.66.1. Autonomous loading from the
 words "with No More Ugly" alone: **not verified** in this run; the reviewing
 agent already held the skill.
 
-## Report v2
+## Report v2, as written in 2.0.0
+
+Kept as the record of that run. Report v3, from 3.0.0, would add two
+lines before Route, `Skill: no-more-ugly 2.0.0; report v3; commit not
+known` and `Verdict: REVISE; six P0 open, the screen does not ship`; the
+[report specification](../docs/report-spec.md#migration-from-v2) gives the
+migration.
 
 Route: review; references: rejection, mobile, states
 Classification: A review/search/create daily on phone; B settings; C none in fixture
