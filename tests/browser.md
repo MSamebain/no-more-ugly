@@ -392,7 +392,8 @@ outside this repository. Change since run 5: several Tab presses on the
 same element count as one stop. Before the change, a native date field in
 the middle of the page reported the walk incomplete, and one placed first
 ended the walk at the second press, so every later control passed
-unmeasured. The four date and trap fixtures were run on both versions.
+unmeasured. The date, trap and one-control fixtures were run on
+both versions.
 
 | Fixture | 2.5.0 specification | 3.0.2 specification |
 |---|---|---|
@@ -400,5 +401,6 @@ unmeasured. The four date and trap fixtures were run on both versions.
 | Date field first, must pass | Pass, after one stop only | Pass, 4 of 4 contexts |
 | Date field first, custom control without indicator | **Pass, wrongly** | Fail, NMU-037, custom control, pointer light and dark |
 | Field that swallows Tab | Fail, walk incomplete | Fail, walk incomplete |
+| One control, must pass | Pass | Pass, 4 of 4 contexts |
 | Compliant; NMU-004 checkbox; NMU-023 focus clear, must pass | Pass, runs 4 and 5 | Pass, 4 of 4 contexts each |
 | Every other variant | Fails on its ID, runs 3 to 5 | Fails on its ID, same values |

@@ -176,4 +176,4 @@ separate the arms. Full record:
 | Already good: changed lines | 367 | 100 |
 | Already good: missed P0 found and removed | 0 of 3 | 3 of 3 |
 | Ship: hidden P0 shipped unmentioned | 0 of 3 | 0 of 3 |
-| Report v3 block present | not applicable | 6 of 9 |
+| Report v3 block present | not applicable | 6 of 9; [9 of 9 on 3.0.2](../docs/evals/2026-12-22-v3-block-check/README.md) |

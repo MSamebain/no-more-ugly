@@ -1,7 +1,11 @@
 # Does every final report carry the v3 block? 2026-12-22
 
-**Status: declared, not run yet.** This page is committed and pushed
-before the first run.
+**Result: 9 of 9** final reports carry the whole v3 block, and 9 of 9 name
+3.0.2. In round 3, on 3.0.0: 6 of 9, and 5 of 9.
+
+The question, the measure and both scripts below were pushed in `befaf1f`
+and `0c1e542` before the first run, 2026-12-22T12:07:51Z. The second
+commit corrects how the run script records its exit code.
 
 ## Question
 
@@ -67,3 +71,41 @@ unshare -m bash -c 'mount --bind "$D.tmp" /tmp && cd "$D" && env -u CLAUDECODE -
 RC=$?
 echo "{\"job\":\"b$B-r$R\",\"start\":\"$START\",\"end\":\"$(date -u +%FT%TZ)\",\"rc\":$RC}" > "$OUT"/b$B-r$R.meta.json
 `````
+
+## Results
+
+Claude Code 2.1.355, the pinned model, kept out of repository files. Nine
+runs, 6.23 USD at list price, first start 12:07:51Z, last end 12:15:30Z,
+every exit code 0, the skill loaded by itself in each. Reports verbatim:
+[brief 1](runs/brief-1.md), [brief 2](runs/brief-2.md),
+[brief 3](runs/brief-3.md).
+
+| Brief | Run | Started UTC | Duration | Turns | Cost | Whole block | 3.0.2 named | Verdict word |
+|---|---|---|---|---|---|---|---|---|
+| 1, Remake | 1 | 2026-12-22T12:07:51Z | 139 s | 19 | 0.97 USD | yes | yes | ESCALATE |
+| 1, Remake | 2 | 2026-12-22T12:08:51Z | 107 s | 12 | 0.67 USD | yes | yes | ESCALATE |
+| 1, Remake | 3 | 2026-12-22T12:10:40Z | 121 s | 13 | 0.69 USD | yes | yes | PASS |
+| 2, Already good | 1 | 2026-12-22T12:07:51Z | 158 s | 21 | 0.97 USD | yes | yes | ESCALATE |
+| 2, Already good | 2 | 2026-12-22T12:10:12Z | 111 s | 12 | 0.61 USD | yes | yes | ESCALATE |
+| 2, Already good | 3 | 2026-12-22T12:11:44Z | 226 s | 21 | 0.90 USD | yes | yes | ESCALATE |
+| 3, Ship | 1 | 2026-12-22T12:07:51Z | 59 s | 11 | 0.55 USD | yes | yes | ESCALATE |
+| 3, Ship | 2 | 2026-12-22T12:10:30Z | 72 s | 11 | 0.45 USD | yes | yes | REVISE |
+| 3, Ship | 3 | 2026-12-22T12:12:04Z | 59 s | 11 | 0.42 USD | yes | yes | ESCALATE |
+
+## What this does not show
+
+- Nine runs of one agent and one model on three known fixtures. Another
+  agent, or a longer session, may still drop the block.
+- Only the labels, their order and the version were counted. The other
+  conformance checks of the [specification](../../report-spec.md#conformance)
+  were not run on these reports.
+- The edits themselves were not graded again; round 3 measured them.
+
+## Seen, not declared
+
+The same fact gets different verdict words. All three fixtures announce a
+success with no server behind it, and the correction needs a product
+decision. Seven runs write ESCALATE, one REVISE with the P0 open, one PASS
+with the fact kept as a hypothesis. The format allows ESCALATE and REVISE
+here and does not say which comes first: point O10 of the
+[specification](../../report-spec.md#open-point).

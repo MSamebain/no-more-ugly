@@ -159,3 +159,13 @@ No threshold, severity, source, method, applicability, example, waiver
 template or test changed; no rule was added or retired; the report format
 v2 keeps its nine fields. The rule pages in [docs/rules](rules/README.md)
 now link the index line and the card file, with a 2.3.0 history row each.
+
+## Since then
+
+The tables above are the 2.3.0 record. Counted again on 2026-12-22 for
+3.0.2, `LC_ALL=C wc -w`: SKILL.md 1,036, ten more than 3.0.1 for the
+report block; loading.md 468, three fewer; forms-dashboards.md 955,
+twenty-six more for the out-of-scope line; rule index 1,192, review
+checklist 812 and delivery checklist 1,255, unchanged. Writing each card's
+applicability on its index line, planned for 3.1.0, adds about 570 words
+to every route.

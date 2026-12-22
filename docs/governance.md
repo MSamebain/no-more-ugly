@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 3.0.1, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.0.2, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -113,9 +113,9 @@ so old reports and links still resolve.
 
 Decisions read from the changelog and the register. Versions after 2.0.2
 exist on review branches, `reference/claude-phase-*`,
-`reference/claude-improvements`, `reference/claude-decisions` and
-`reference/claude-report-v3`, and wait for the
-maintainer's merge; until then they are proposals, recorded as such.
+`reference/claude-improvements`, `reference/claude-decisions`,
+`reference/claude-report-v3`, `reference/claude-eval-round-3` and
+`reference/claude-3-0-2-decisions`, and wait for the maintainer's merge; until then they are proposals, recorded as such.
 
 | Date | Version | Decision | Motivation | Where |
 |---|---|---|---|---|
@@ -135,20 +135,24 @@ maintainer's merge; until then they are proposals, recorded as such.
 | 2026-12-22 | 3.0.0, proposed | Report format v3: Skill and Verdict lines, location without code, `none` for empty lists, at most 15 findings with P0 never cut, fixed findings marked; the 45 card hypothesis examples carry their settling test; migration written | Verdict words lived in prose outside the fields; reports could not name their version; five open points of v2 seen in runs and examples | [Report specification](report-spec.md#migration-from-v2) |
 | 2026-12-22 | 2.5.0, proposed | SECURITY.md and CODE_OF_CONDUCT.md added, short, each naming its channel and promising no response time | GitHub's community profile; both commit the maintainer, so both stay minimal | [SECURITY.md](../SECURITY.md) |
 | 2026-12-22 | 3.0.1, proposed | Eval round 3 run as proposed, with blind re-grading by a second grader of the same family; the review threshold of 2026-12-21 unchanged | Validated by the maintainer "as is"; no grader of another family available in the session | [Round 3](evals/2026-12-22-claude-code-round-3/README.md) |
+| 2026-12-22 | 3.0.2, proposed | Every final report carries the whole v3 block, and SKILL.md carries its version in the body; the Tab walk counts the parts of a date field as one stop | 6 of 9 final reports carried the block in round 3; a date field placed first let later controls pass unmeasured | [Block check](evals/2026-12-22-v3-block-check/README.md), [browser specification](../tests/browser.md) |
+| 2026-12-22 | 3.0.2, proposed | loading.md stops citing NMU-003 for a graphic; no contrast number is given to NMU-010 | NMU-003 covers text only; no measured case asks for a number | [NMU-010](rules/NMU-010.md) |
+| 2026-12-22 | 3.0.2, proposed | What a form sends when its script fails is out of scope, written under Not reviewed | A security question, outside the product promise | [Forms reference](../references/forms-dashboards.md) |
+| 2026-12-22 | 3.0.2, proposed | Report points O3, O5, O8 and O9 settled without changing what conforms; lab or field marker and named retester refused | Each has a place already, or adds personal data | [Report specification](report-spec.md#points-settled) |
+| 2026-12-22 | none | The 2.0.3 patch, which added two producer rules to the block, keeps its number | Written before the compatibility rule of 2.3.2; renumbering would break the records that cite it. Since then such a change is a major | [Compatibility rule](report-spec.md#compatibility-rule) |
+| 2026-12-22 | none | Desktop case: the strict reading is kept, threshold not met; a tolerance for token lines is written into the next grids before their seal | A tolerance chosen after a result is not a measure | [Desktop case](cases/2026-12-21-desktop-product/README.md) |
+| 2026-12-22 | none | Git history is not rewritten to remove a model name from old commits; the pinned model stays out of repository files | The seals are proved by those commit hashes | [Agent trials](agent-trials.md) |
+| 2026-12-22 | none | Evals: the sealed rule and the 6 of 6 threshold stay; next, a smaller model and a second agent | Changing the rule after two misses would weaken the measure | [Roadmap](roadmap-3.1.md) |
+| 2026-12-22 | 3.1.0, planned | Bounded exceptions in NMU-001, 003, 013, 037, 039, 042 and 045; NMU-044 on names without a letter or digit; NMU-027 on generated figures; landscape pass on the mobile route; applicability on each index line; browser specification waiting for a ready state | One minor for every behaviour change, so a reader checks once | [Roadmap](roadmap-3.1.md) |
 
 ### Waiting for a decision
 
-Each of these is a row of the [register](known-gaps.md) marked "decision
-needed"; none is decided here: the two pending report additions, a lab or
-field marker and a named retester, and open points O3, O5, O8 and O9 of
-the [report specification](report-spec.md#open-points); NMU-001
-exceptions; exceptions of other sourced cards; NMU-010 indicator contrast;
-NMU-044 card and test; landscape on the mobile route; form fallback; card
-files skipped before citing; archetype risks on review; browser
-specification sampling; README visual value; the eval rule for delivery;
-the report v3 block left out of some final reports. Focus hidden by fixed
-bars, INP, files that are not Markdown, community files, this page's two
-choices and the round 3 protocol were decided on 2026-12-22, listed above.
+Four questions, each with a recommendation in the
+[roadmap](roadmap-3.1.md#questions-for-the-maintainer): the merge of the
+review branches, a second grader outside the model family, the rule
+that scores edits in future rounds, and the verdict word when a P0 waits
+for a product decision. No rule waits for a decision; what was
+decided and not yet shipped is planned for 3.1.0.
 
 ## Issue templates
 
@@ -159,5 +163,4 @@ included; [false refusal](../.github/ISSUE_TEMPLATE/false-refusal.md) asks
 for what "Reporting a false refusal" lists. The YAML form
 `rejection-criterion.yml`, which asked neither for applicability nor for
 false refusals, is retired. Each template sets a label, `rule-proposal` or
-`false-refusal`; the maintainer creates both labels, a gesture listed in
-[repository-showcase.md](repository-showcase.md#labels).
+`false-refusal`; both labels exist since 2026-12-22.

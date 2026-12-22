@@ -7,15 +7,14 @@ without reading the skill.
 | | |
 |---|---|
 | Contract | Report format v3, fixed in 3.0.0 (2026-12-22). Format v2 ran from 2.0.0 to 2.5.0 |
-| This specification | Revision 2, 2026-12-22, written for skill 3.0.0; revision 1 described v2 |
+| This specification | Revision 3, 2026-12-22, written for skill 3.0.2; revision 2 described the same v3, revision 1 described v2 |
 | Normative text | [SKILL.md](../SKILL.md) lines 86 to 104, the operating rules of the [rule index](../references/rejection.md) lines 57 to 62 and its Waivers section, line 74, and the last line of the [review checklist](../checklists/review.md) |
 | Precedence | Where this page and the normative text differ, the normative text holds and this page is the bug, as rule pages are for their cards |
 | Skill loads it | No. Agents read SKILL.md; this page is for people and tools |
 
-This page describes the contract. What v3 does not settle is listed under
-[Open points](#open-points), and the additions still waiting for a
-maintainer decision under [Pending additions](#pending-additions);
-neither is decided here. How to read or convert a v2 report:
+This page describes the contract. One [point](#open-point) is
+open. What earlier versions left open is listed under [Points settled](#points-settled), and what the contract will
+not hold under [Additions refused](#additions-refused). How to read or convert a v2 report:
 [Migration from v2](#migration-from-v2).
 
 ## Terms
@@ -80,8 +79,9 @@ The separator inside a Findings or Hypotheses line is a space, an em dash
 
 - **Holds:** the skill and version that wrote the report, the report
   format version, the skill commit when known.
-- **Allowed values:** `no-more-ugly`, a space and the version of the
-  SKILL.md frontmatter; `report v3`; `commit` followed by a hash of 7 to
+- **Allowed values:** `no-more-ugly`, a space and the version of
+  SKILL.md, in its front matter and, since 3.0.2, on the Skill line of its
+  block; `report v3`; `commit` followed by a hash of 7 to
   40 hexadecimal characters, or `commit not known`. An installed copy
   usually holds no git history: `commit not known` is the honest value
   there.
@@ -363,19 +363,24 @@ segments and values.
   A block without one is v2 or older; a reader checks it against the index
   of the skill version named next to it, or the commit reviewed.
 
-## Open points
-
-What v3 does not settle, seen in the repository or in runs. None is
-decided here; each waits for the maintainer and would be a contract
-change if settled by a new rule rather than by an example. IDs are kept
-from revision 1.
+## Open point
 
 | ID | What v3 does not say | Seen |
 |---|---|---|
-| O3 | Whether a line may wrap, and whether free text may contain the separator | The located audit example wrapped lines until 3.0.0; every example in the repository now writes one line per item |
-| O5 | Text outside the eleven fields | "What passes" blocks in phase 1 and 5 runs and in eval runs, see the [register](known-gaps.md); the verdict word now has its field |
-| O8 | Where the reason for a fourth reference is written | SKILL.md line 48 asks for a stated reason, the Route line has no place for it |
-| O9 | Classification for surfaces outside A, B and C | Landing reviews in eval brief 6, both rounds, write "landing; A/B/C not applicable" in their own words ([round 2, brief 6](evals/2026-12-21-claude-code-round-2/runs/brief-6.md)); SKILL.md line 90 says "surface per screen" without a vocabulary |
+| O10 | Which word comes first when a P0 stays open and its correction needs a product decision: REVISE or ESCALATE | [Block check, 2026-12-22](evals/2026-12-22-v3-block-check/README.md#seen-not-declared): on such screens, seven runs write ESCALATE, one REVISE. Both conform today |
+
+## Points settled
+
+Settled without changing what conforms, so v3 stays v3.
+
+Settled in 3.0.2, by the maintainer's decision of 2026-12-22:
+
+| ID | Settled as |
+|---|---|
+| O3 | Advice to the writer, not a check: one line per item, and no em dash between spaces inside the free text of a finding or a hypothesis, since a reader splits the line on it |
+| O5 | Prose may stand before or after the block, never between its fields. Only the block is the report: a defect named in prose alone is not a finding |
+| O8 | The reason for a fourth reference is written in the prose around the block; the Route line keeps its three names |
+| O9 | No fourth class. A, B and C say what must work on a phone, a question a landing page answers too. "Not applicable" does not conform; when the class is unsettled, the agent asks |
 
 Settled in 3.0.0, by the maintainer's decision of 2026-12-22:
 
@@ -387,15 +392,17 @@ Settled in 3.0.0, by the maintainer's decision of 2026-12-22:
 | O6 | Five segments, as SKILL.md always asked; the 45 card examples now carry the settling test |
 | O7 | The Skill line names the skill version and `report v3` |
 
-## Pending additions
+## Additions refused
 
-The [register](known-gaps.md) row "Report contract additions" listed three
-additions. The verdict field entered v3. Two wait for a maintainer
-decision and are not part of v3:
+The two additions still pending were refused by the maintainer on
+2026-12-22; each would have been a major version.
 
-- a lab or field marker on measured numbers, which the operating rules ask
-  for (rejection.md line 60) and the block does not hold;
-- a named human retester in Human retest.
+- **A lab or field marker.** The operating rules already ask for the label
+  (rejection.md line 60), and it has a place: the measure itself, as in
+  `LCP 2.9 s lab, median of 3` or `INP 240 ms field, 75th percentile`.
+- **A named human retester.** Human retest holds gestures to make. A name
+  would put personal data in a report and prove nothing about the
+  gesture.
 
 ## History
 
@@ -405,3 +412,4 @@ decision and are not part of v3:
 | 2.0.3 | Two producer rules added under the block, in a patch: one rule ID per line, a remark no card covers is left out |
 | 2.3.2 | This specification, revision 1; the contract is unchanged |
 | 3.0.0 | Report format v3: Skill and Verdict lines; location without code and line ranges; `none` for empty lists; cap of 15 findings; `fixed, <measure after>` on findings fixed in the lot. Revision 2 of this page, with the migration from v2 |
+| 3.0.2 | What conforms is unchanged. SKILL.md asks for the block in every final report and carries its version on the Skill line; O3, O5, O8 and O9 settled, two additions refused. Revision 3 of this page |

@@ -2,6 +2,45 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.0.2 — 2026-12-22
+
+Patch: decided by the maintainer on 2026-12-22 on Claude's
+recommendations, applied by Claude on branch
+`reference/claude-3-0-2-decisions`. No rule, threshold, severity,
+applicability or report field changes.
+
+- SKILL.md: every final report carries the whole v3 block, whatever prose
+  goes around it, and the block's Skill line holds the version, which an
+  agent may not see in the front matter. Checked on nine runs,
+  measure pushed first: [9 of 9](docs/evals/2026-12-22-v3-block-check/README.md)
+  final reports carry the block and name the version, against 6 and 5 of 9
+  in round 3.
+- Browser specification: several Tab presses on the same element count as
+  one stop, up to ten. A native date field used to make the walk report
+  itself incomplete; placed first, it ended the walk after one stop, and a
+  later control without focus indicator passed unmeasured. Five fixtures
+  added; run 6 covers all 22. Its load-time limits are written in "What it
+  cannot prove".
+- loading.md stops citing NMU-003, a text rule, for the arc of a loading
+  ring; it still asks for a contrasted arc.
+- Forms reference: what a form sends when its script fails is out of
+  scope, a security review, and goes to Not reviewed.
+- Report specification, revision 3: O3, O5, O8 and O9 settled and two
+  additions refused, without changing what conforms.
+- README illustration and both alternative texts: the NMU-001 threshold
+  reads 44 px, as its card says, not 48.
+- CONTRIBUTING: AI output and conversation joins the terrain list,
+  fictional case only so far.
+- Governance: nine decisions logged; no rule waits for one any more.
+  Desktop case: strict reading kept, threshold not met. Register: six
+  rows closed, seven planned for 3.1.0, one opened: which verdict word
+  comes first when a P0 waits for a product decision. New [roadmap](docs/roadmap-3.1.md).
+- GitHub: labels `rule-proposal` and `false-refusal` created. Four topics,
+  Discussions and private vulnerability reporting still wait for the
+  maintainer.
+- Loaded words: SKILL.md 1,036, ten more; loading.md three fewer;
+  forms-dashboards.md twenty-six more; rule index and checklists unchanged.
+
 ## 3.0.1 — 2026-12-22
 
 Patch: eval round 3 published. No rule, threshold, severity,

@@ -13,8 +13,8 @@ No More Ugly — a UI and UX product design skill for AI agents. Refuse unproven
 ## Topics
 
 About, the gear icon, Topics. Twenty, the most GitHub allows; the last
-four are added to the list of 2.0.2. Topics were empty at the last check,
-2026-12-18:
+four are added to the list of 2.0.2. Read on 2026-12-22: the first sixteen
+are present, the last four are missing:
 
 ```text
 ui
@@ -44,10 +44,11 @@ design-guidelines
 GitHub, Releases, "Draft a new release". Only once the review branches
 are merged into `main`, on the merge commit:
 
-- Tag: `v3.0.1`, created on publish, target `main`
-- Title: `No More Ugly v3.0.1 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v3.0.1.md](releases/v3.0.1.md) whole, then
-  [releases/v3.0.0.md](releases/v3.0.0.md) under it: 3.0.1 is the first
+- Tag: `v3.0.2`, created on publish, target `main`
+- Title: `No More Ugly v3.0.2 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v3.0.2.md](releases/v3.0.2.md) whole, then
+  [releases/v3.0.1.md](releases/v3.0.1.md) and
+  [releases/v3.0.0.md](releases/v3.0.0.md) under it: 3.0.2 is the first
   release that carries report v3
 - Set as the latest release: yes
 - Set as a pre-release: no
@@ -87,9 +88,8 @@ because each needs a decision recorded in the log.
 
 ## Labels
 
-Issues, Labels, "New label", twice. The issue templates of 2.5.0 apply
-them; GitHub's documentation does not say what a template does with a
-label that does not exist, so create both first:
+Done on 2026-12-22, created and read back through the GitHub API. The issue
+templates of 2.5.0 apply them:
 
 | Name | Description |
 |---|---|

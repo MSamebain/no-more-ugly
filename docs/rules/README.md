@@ -38,14 +38,15 @@ history by version.
   and references/landing-brand.md is fixed in 2.2.0; the NMU-041 value is
   unchanged and stricter at the boundary.
 - Exceptions a standard grants and a card does not write are listed on each
-  page and registered in [docs/known-gaps.md](../known-gaps.md) for a
-  maintainer decision. No applicability changed in this lot.
+  page. The maintainer decided on 2026-12-22 to write them, bounded, in
+  3.1.0: [roadmap](../roadmap-3.1.md#cards). No applicability has changed
+  yet.
 
 ## Index
 
 | ID | Title | Severity | Source as the card writes it | Source check |
 |---|---|---|---|---|
-| [NMU-001](NMU-001.md) | Touch target | P0 | WCAG 2.5.5 AAA; Apple HIG | Matches WCAG 2.5.5 and Apple HIG Buttons; WCAG exceptions not written, decision open |
+| [NMU-001](NMU-001.md) | Touch target | P0 | WCAG 2.5.5 AAA; Apple HIG | Matches WCAG 2.5.5 and Apple HIG Buttons; WCAG exceptions to be written in 3.1.0 |
 | [NMU-002](NMU-002.md) | Home-indicator zone | P0 | NMU, assumed | NMU, assumed; Apple HIG safe-area guidance related |
 | [NMU-003](NMU-003.md) | Text contrast | P0 | WCAG 1.4.3 AA; stricter large text | Matches WCAG 1.4.3, stricter for large text as written; incidental and logotype exceptions not written |
 | [NMU-004](NMU-004.md) | Touch input font | P0 | NMU, assumed | NMU, assumed; observed iOS Safari behaviour, no standard |
@@ -88,7 +89,7 @@ history by version.
 | [NMU-041](NMU-041.md) | Preview budgets | P1 | NMU, assumed; Core Web Vitals | NMU plus Core Web Vitals, as written; layout shift stricter at 0.1 |
 | [NMU-042](NMU-042.md) | Pointer target | P1 | NMU, assumed; at least WCAG 2.5.8 AA | NMU plus WCAG 2.5.8 floor, as written; WCAG exceptions not written |
 | [NMU-043](NMU-043.md) | Fictional data | P1 | NMU, assumed | NMU, assumed |
-| [NMU-044](NMU-044.md) | Icon-only name | P1 | WCAG 4.1.2 A | Matches WCAG 4.1.2; card and browser test disagree on a glyph, decision open |
+| [NMU-044](NMU-044.md) | Icon-only name | P1 | WCAG 4.1.2 A | Matches WCAG 4.1.2; card and browser test disagree on a glyph, to be aligned in 3.1.0 |
 | [NMU-045](NMU-045.md) | Autonomous motion | P1 | WCAG 2.2.2 A | Matches WCAG 2.2.2; essential exception not written |
 
 ## Keeping pages in step
