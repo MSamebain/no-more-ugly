@@ -14,7 +14,9 @@ light and dark:
   text included, colour alpha and effective `opacity` of the element and
   its ancestors composited on the effective background: at least 4.5:1
   (NMU-003);
-- computed font of touch fields: at least 16 px (NMU-004);
+- computed font of touch fields that take typed text, `select` and
+  `textarea` included, checkboxes, radios, ranges, colour and file pickers
+  and input buttons excluded: at least 16 px (NMU-004);
 - duration plus delay of every transition and animation cycle on the page,
   not only controls: at most 300 ms (NMU-007), except selectors listed in
   `WAIVED_MOTION`, each tied to a waiver ID and cap from the gap register;
@@ -26,7 +28,22 @@ light and dark:
   viewport until it returns to the first stop or ends, custom controls
   included, indicator present and at least 3:1 against its surroundings
   (NMU-037);
-- `viewport-fit=cover` in the viewport meta: NMU-023.
+- `viewport-fit=cover` in the viewport meta, and, along that Tab walk, no
+  focused control entirely hidden behind a fixed or sticky element: five
+  points of its box, centre and corners, all topped by such an element
+  (NMU-023, WCAG 2.4.11).
+
+Two options, both off by default, set by the host:
+
+- `NMU_READY`, a CSS selector: the page is measured once an element
+  matching it is visible, for example the first table row. If none shows
+  within 10 s, the test fails and measures nothing.
+- `NMU_POINTER_ONLY=1`, for a screen the product keeps off touch in
+  writing, class C: the touch contexts are skipped, and `viewport-fit`,
+  a phone setting, is not checked.
+
+With or without them, the page is measured after its finite animations
+end, 5 s at most, so an entry fade is read at rest.
 
 Every check is soft: one run lists every failure, not only the first.
 Threshold values are canonical in
@@ -41,10 +58,14 @@ const BASE_URL = process.env.NMU_BASE_URL || 'http://localhost:3000';
 // gap register. Empty by default.
 // Example: { selector: '.celebrate', waiver: 'W3', capMs: 600 }
 const WAIVED_MOTION = [];
+// Optional: a selector that is visible once the page is ready to measure.
+const READY = process.env.NMU_READY || '';
+// Optional: '1' for a screen the product keeps off touch, in writing.
+const POINTER_ONLY = process.env.NMU_POINTER_ONLY === '1';
 const VIEWPORTS = [
   { name: 'touch', width: 390, height: 844, hasTouch: true },
   { name: 'pointer', width: 1280, height: 800, hasTouch: false },
-];
+].filter((vp) => !(POINTER_ONLY && vp.hasTouch));
 const luminance = ([r, g, b]) => {
   const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
@@ -123,6 +144,15 @@ for (const vp of VIEWPORTS) {
       await ctx.addInitScript(HELPERS);
       const page = await ctx.newPage();
       await page.goto(BASE_URL);
+      if (READY) await page.locator(READY).first().waitFor({ state: 'visible', timeout: 10000 });
+      // Measure at rest: finite animations and transitions end first. An
+      // endless or paused one never ends, so it is not waited for.
+      await page.evaluate(() => Promise.race([
+        Promise.all(document.getAnimations()
+          .filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime))
+          .map((a) => a.finished.catch(() => {}))),
+        new Promise((r) => setTimeout(r, 5000)),
+      ]).then(() => {}));
       const data = await page.evaluate((waived) => {
         const N = window.__nmu;
         const visible = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
@@ -153,6 +183,9 @@ for (const vp of VIEWPORTS) {
               iconOnly: el.matches('a,button,[role="button"],[role="checkbox"],[role="switch"],[role="radio"],[role="tab"],[role="menuitem"],[role="option"],[role="link"]')
                 && !/[\p{L}\p{N}]/u.test(el.innerText || ''),
               primary: el.matches('button,[role="button"],input[type=submit]'),
+              // NMU-004 covers fields that take typed text, not checkboxes,
+              // radios, ranges, colour or file pickers, or input buttons.
+              textEntry: el.matches('select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image])'),
             };
           }),
           texts: [
@@ -163,12 +196,12 @@ for (const vp of VIEWPORTS) {
           moving,
         };
       }, WAIVED_MOTION);
-      expect.soft(data.meta, 'NMU-023 viewport-fit=cover').toContain('viewport-fit=cover');
+      if (!POINTER_ONLY) expect.soft(data.meta, 'NMU-023 viewport-fit=cover').toContain('viewport-fit=cover');
       for (const c of data.controls) {
         const min = vp.hasTouch ? 44 : (c.primary ? 32 : 24);
         const id = vp.hasTouch ? 'NMU-001' : 'NMU-042';
         expect.soft(Math.min(c.w, c.h), `${id} target ${c.label}`).toBeGreaterThanOrEqual(min);
-        if (vp.hasTouch && ['INPUT', 'SELECT', 'TEXTAREA'].includes(c.tag)) {
+        if (vp.hasTouch && c.textEntry) {
           expect.soft(c.fontSize, `NMU-004 input font ${c.label}`).toBeGreaterThanOrEqual(16);
         }
         if (c.iconOnly) expect.soft(c.named, `NMU-044 accessible name with a letter or digit ${c.label}`).toBe(true);
@@ -186,9 +219,14 @@ for (const vp of VIEWPORTS) {
       if (!vp.hasTouch && data.controls.length) {
         // NMU-037: walk the real Tab sequence, custom controls included,
         // until it returns to the first stop or leaves the page. A stop
-        // that cannot be read is counted, never silently skipped.
+        // that cannot be read is counted, never silently skipped. A native
+        // date or time field keeps the focus while Tab moves between its
+        // parts: up to MAX_PARTS presses in a row on the same element are
+        // one stop. Past that, the element holds the focus: a keyboard trap,
+        // reported incomplete.
+        const MAX_PARTS = 10;
         const seen = new Set();
-        let first = null, unmeasured = 0, completed = false;
+        let first = null, last = null, parts = 0, unmeasured = 0, completed = false;
         for (let i = 0; i < 500; i++) {
           await page.keyboard.press('Tab');
           const f = await page.evaluate(() => {
@@ -196,8 +234,15 @@ for (const vp of VIEWPORTS) {
             if (!el || el === document.body) return null;
             const cs = getComputedStyle(el);
             const signature = N.signature(el);
+            // NMU-023, WCAG 2.4.11: entirely hidden when the centre and the
+            // four inner corners of the focused box are all topped by a
+            // fixed or sticky element that is neither it nor its ancestor.
+            const r = el.getBoundingClientRect();
+            const bar = (o) => { for (let n = o; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
+            const hidden = r.width > 0 && r.height > 0 && [[0.5, 0.5], [0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]]
+              .every(([a, b]) => { const top = document.elementFromPoint(r.left + a * r.width, r.top + b * r.height); return !!top && !el.contains(top) && !top.contains(el) && bar(top); });
             // 'auto' is the browser's own two-tone ring: visible on light and dark.
-            if (cs.outlineStyle === 'auto') return { label: N.label(el), signature, auto: true };
+            if (cs.outlineStyle === 'auto') return { label: N.label(el), signature, hidden, auto: true };
             let color = null;
             if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) color = N.parse(cs.outlineColor);
             else if (cs.boxShadow !== 'none') color = N.parseAll(cs.boxShadow).at(-1) || null;
@@ -206,12 +251,15 @@ for (const vp of VIEWPORTS) {
               const a = color.a * N.opacity(el);
               return v * a + around[j] * (1 - a);
             }) : null;
-            return { label: N.label(el), signature, color: rendered, around };
+            return { label: N.label(el), signature, hidden, color: rendered, around };
           });
           if (!f) { if (seen.size) { completed = true; break; } unmeasured++; continue; }
+          if (f.signature === last) { if (++parts >= MAX_PARTS) break; continue; }
+          last = f.signature; parts = 0;
           if (seen.has(f.signature)) { completed = f.signature === first; break; }
           if (!first) first = f.signature;
           seen.add(f.signature);
+          expect.soft(f.hidden, `NMU-023 focus entirely hidden by a fixed or sticky element ${f.label}`).toBe(false);
           if (f.auto) continue;
           expect.soft(f.color, `NMU-037 focus indicator visible ${f.label}`).not.toBeNull();
           if (f.color) expect.soft(ratio(f.color, f.around), `NMU-037 focus contrast ${f.label}`).toBeGreaterThanOrEqual(3);
@@ -232,11 +280,23 @@ Static specifications ([targets](targets.md), [contrast](contrast.md),
 [motion](motion.md)) prove only what their text reads. This one proves
 rendered measures at two viewports and nothing more:
 
+- **One sample, once ready.** Everything but the Tab walk is measured
+  once, after the load event, the ready selector if the host gives one, and
+  the end of finite animations. Without a ready selector, rows that arrive
+  later are missed. No state behind a tap, a question, a failure or a timer
+  is reached: open it in your own test before measuring it.
+- **Every rule, everywhere.** Unless the host declares a pointer-only
+  screen, it measures touch and `viewport-fit`, the latter even with no
+  fixed bar. It also measures NMU-007 and NMU-045 on a loading indicator
+  still shown when it samples.
+- **The exceptions of the cards.** Since 3.1.0 the cards set aside links
+  inside a sentence, controls at the browser's own size, equivalent and
+  essential targets, dense targets with room, text of inactive controls,
+  decoration, logotypes and essential motion. The specification recognises
+  none of them and lists each as a failure. A failure where the card does
+  not apply is not a finding: read "Does not apply when" first.
 - **Frequency.** It cannot tell a daily gesture from a rare one, so every
   motion over the cap fails until a waiver lists its selector.
-- **Inline links.** Links inside a sentence are measured like any target
-  and fail under the threshold; WCAG 2.5.8 exempts them, the NMU cards do
-  not. Fix or waive, never skip in silence.
 - **Browser focus ring.** `outline-style: auto` is the browser's own
   two-tone ring and counts as visible; check it once by eye.
 - **Backgrounds.** Images and gradients behind text are not composited;
@@ -256,12 +316,18 @@ rendered measures at two viewports and nothing more:
   control works, the human retest does.
 - **Focus walk.** The real Tab sequence is followed for at most 500 stops;
   a longer sequence, a focus trap that never returns, or stops inside
-  shadow roots and iframes are reported incomplete, not passed. A
+  shadow roots and iframes are reported incomplete, not passed. The parts
+  of a native date or time field count as one stop, up to ten presses in a
+  row; its picker is not opened. A
   `box-shadow` indicator is read from its last colour layer; multi-layer
   decorative shadows need an eye check.
 - **Names.** The accessible name is approximated from `aria-label`,
   `aria-labelledby`, labels, text, image `alt` and `title`; a screen reader
   retest settles it.
+- **Hidden focus.** NMU-023 focus is checked on the pointer viewport only,
+  where the Tab walk runs, at five points of the focused box; a control
+  hidden between those points, or behind a non-modal dialog that is not
+  fixed or sticky, needs a keyboard retest by eye.
 - Installed-app safe areas, real finger taps, announcements and human
   perception stay human retest.
 
@@ -295,7 +361,7 @@ accepted a glyph as a name. On the review example app it reported only
 `viewport-fit`; with that fixed, only the burger target on touch. Both
 limits are fixed above.
 
-**Run 3, 2026-12-18, 2.0.2 specification (above):** Node v24.22.1,
+**Run 3, 2026-12-18, 2.0.2 specification:** Node v24.22.1,
 Playwright 1.66.1, Chromium, fixtures from
 [fixtures/README.md](fixtures/README.md), copied into a host project
 outside this repository.
@@ -316,3 +382,76 @@ outside this repository.
 | NMU-042 variant | Fail, NMU-042 at 31 px pointer, and NMU-001 on touch |
 | NMU-044 variant | Fail, NMU-044, name empty |
 | NMU-045 variant | Fail, NMU-045, infinite 200 ms cycle, autonomous over 5 s |
+
+**Run 4, 2026-12-21, 2.0.3 specification:** Node v22.23.5,
+Playwright 1.63.0, Chromium 158.0.8127.88, fixtures from
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository. Change since run 3: NMU-004 measures only fields
+that take typed text, as its card says; 2.0.2 also failed checkboxes.
+
+| Fixture | Result, 2.0.3 specification |
+|---|---|
+| Compliant | Pass, 4 of 4 contexts |
+| NMU-004 checkbox, must pass | Pass, 4 of 4 contexts |
+| NMU-001, NMU-003 with opacity and placeholder, NMU-004, NMU-007, NMU-023, NMU-037 three variants, NMU-042, NMU-044, NMU-045 | Each fails on its ID, values identical to run 3 where run 3 recorded one |
+| Review example app | Fail, same rule and element pairs as run 2 |
+| Agent trial app, [2026-12-21](../docs/trials/2026-12-21-claude-code/README.md) | Fail on NMU-001, NMU-003, NMU-004 on the quantity field only, NMU-007, NMU-023, NMU-044; the 2.0.2 specification also failed NMU-004 on its two checkboxes |
+
+**Run 5, 2026-12-22, 2.5.0 specification:** Node v22.23.5,
+Playwright 1.63.0, Chromium 158.0.8127.88, fixtures from
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository. Change since run 4: along the Tab walk, a focused
+control whose five sampled points are all topped by a fixed or sticky
+element fails NMU-023, WCAG 2.4.11. Only the fixtures that reach the
+changed code were run.
+
+| Fixture | Result, 2.5.0 specification |
+|---|---|
+| Compliant | Pass, 4 of 4 contexts |
+| NMU-023, focus hidden | Fail, NMU-023, all four Tab stops entirely hidden, pointer light and dark |
+| NMU-023, focus clear, must pass | Pass, 4 of 4 contexts |
+| NMU-023, `viewport-fit` absent | Fail, NMU-023, 4 of 4 contexts, as run 4 |
+| NMU-037 outline removed, faint ring, custom control | Each fails on NMU-037 as in run 4: no indicator on three stops; 1.36:1, light only; custom checkbox without indicator |
+
+**Run 6, 2026-12-22, 3.0.2 specification:** Node v22.23.5,
+Playwright 1.63.0, Chromium 158.0.8127.88, every fixture of
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository. Change since run 5: several Tab presses on the
+same element count as one stop. Before the change, a native date field in
+the middle of the page reported the walk incomplete, and one placed first
+ended the walk at the second press, so every later control passed
+unmeasured. The date, trap and one-control fixtures were run on
+both versions.
+
+| Fixture | 2.5.0 specification | 3.0.2 specification |
+|---|---|---|
+| Date and date-time fields in the page, must pass | Fail, walk incomplete | Pass, 4 of 4 contexts |
+| Date field first, must pass | Pass, after one stop only | Pass, 4 of 4 contexts |
+| Date field first, custom control without indicator | **Pass, wrongly** | Fail, NMU-037, custom control, pointer light and dark |
+| Field that swallows Tab | Fail, walk incomplete | Fail, walk incomplete |
+| One control, must pass | Pass | Pass, 4 of 4 contexts |
+| Compliant; NMU-004 checkbox; NMU-023 focus clear, must pass | Pass, runs 4 and 5 | Pass, 4 of 4 contexts each |
+| Every other variant | Fails on its ID, runs 3 to 5 | Fails on its ID, same values |
+
+**Run 7, 2026-12-22, 3.1.0 specification (above):** Node v22.24.0,
+Playwright 1.63.0, Chromium 159.0.8154.112, every fixture of
+[fixtures/README.md](fixtures/README.md) and the two
+[terrain case](../docs/cases/README.md) screens, on both versions, in a
+host project outside this repository. Change since run 6: the page is
+measured once its finite animations have ended, and the host may give a
+ready selector or declare a pointer-only screen.
+
+| Fixture | 3.0.2 specification | 3.1.0, no option | 3.1.0 with the option |
+|---|---|---|---|
+| The 22 fixtures of run 6 | As run 6 | Same failures, same values | Not run |
+| Entry fade, must pass | Fail, NMU-003, first frame read at 1:1 | Pass, 4 of 4 contexts | Not needed |
+| Late row | Pass, row missed | Pass, row missed | `NMU_READY`: fail, NMU-003, 4.48:1, 4 of 4 |
+| Ready selector absent | No such option | No such option | `NMU_READY`: fail after 10 s, 4 of 4 |
+| Pointer only, 36 px targets, no `viewport-fit` | Fail, NMU-001 and NMU-023 | Same | `NMU_POINTER_ONLY`: pass, 2 of 2 |
+| Long finite pulse, 7 s | Fail, NMU-007 and NMU-045 | Same | Not needed |
+| AI conversation screen | Fail, suggestion button at 1:1 on NMU-003, and NMU-037 | Pass, 4 of 4 contexts | Not needed |
+| Desktop product screen | Fail; among others NMU-001 on touch, NMU-023, and NMU-007 and NMU-045 on the 800 ms spinner cycle; table rows missed | Same | Both options: those four gone; NMU-003, NMU-037, NMU-042 and NMU-044 stay, all in that case's grid; the 20 rows measured |
+
+The AI screen passes because its eight expected defects live in states
+this specification does not reach; a pass here is not a pass of the
+screen.

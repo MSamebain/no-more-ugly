@@ -3,7 +3,7 @@
 **A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.**
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
-[![Version 2.0.2](https://img.shields.io/badge/version-2.0.2-black.svg)](CHANGELOG.md)
+[![Version 3.1.0](https://img.shields.io/badge/version-3.1.0-black.svg)](CHANGELOG.md)
 [![Markdown only](https://img.shields.io/badge/skill-Markdown%20only-black.svg)](#install)
 [![No script, hook or telemetry](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#install)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
@@ -14,7 +14,7 @@ No More Ugly is a small, sharp skill for AI agents that build or modify product 
 
 Born on 2026-12-18, after a full day of shipping a real product interface with an AI: a rejected illustration, an invisible toast, an unclickable mobile menu, a ghost loading ring. Every refusal produced a better screen. This skill turns those refusals into a method.
 
-Design skills advise well. Advice is not delivery: the human still ends up redoing the work behind the agent. Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
+Design skills advise well. Advice is not delivery: on the day this skill was born, the human went back behind the agent at least four times. Measured since, with the same model: a review without the skill finds nearly the same planted defects; with it, reports carry human retest steps in 18 of 18 runs against 0 of 18, and browser measures in 15 of 18 against 1 of 18, for about three times the time and four times the cost per run ([eval round 2](docs/evals/2026-12-21-claude-code-round-2/results.md)). When the agent edits a screen, planted defects still failing after the run: 0 of 21 with the skill against 6 of 21 without; on a screen with nothing to redesign, 100 changed lines against 367 ([eval round 3](docs/evals/2026-12-22-claude-code-round-3/results.md)). Other skills help design; No More Ugly refuses to deliver until it is proven. Paid lessons become rules: every real failure becomes a written threshold, a test, or a register entry.
 
 By Mathieu Delahousse, creative director in Bordeaux.
 
@@ -22,15 +22,23 @@ Français : [README.fr.md](README.fr.md)
 
 Keywords: UI, UX, product design, mobile UX, installed web app, desktop product, forms, dashboards, landing pages, brand surfaces, accessibility, design review, AI agents.
 
-> **Try it now, no install:** give your agent the whole folder at the exact commit you reviewed, pin that commit, never [SKILL.md](SKILL.md) alone or a moving branch, and say: “Review this screen with No More Ugly. Count taps, measure targets and contrast. One finding per line: file:line, rule ID, P0 to P3, evidence, correction. Write Not reviewed for what you did not cover. Do not modify anything.”
+## Quick start
 
-**Install in one command:**
+Three gestures, aimed at 60 seconds for someone new to the skill. That target is not yet measured with an outside reader; the install step took 2.9 s and 3.3 s in an empty folder on 2026-12-21 (installer 1.12.1, Node 22, a cloud container).
+
+**Install** it in your project:
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-Prefer to read before you install? Copy the folder manually, or start from [SKILL.md](SKILL.md). Full options are in [Install](#install).
+**Ask** your agent, naming the skill and the file:
+
+> Review the screen in app.html with No More Ugly. Do not modify anything.
+
+**Read** the report. Its Verdict line comes first: PASS, REVISE or ESCALATE. A P0 line means the screen does not ship; its rule ID opens a [rule page](docs/rules/README.md) that says why. Not reviewed lists what was not checked; Human retest gives the gestures that settle the rest. Refused and you disagree: [why was my screen refused?](docs/faq.md)
+
+Without installing: give your agent the whole folder at the exact commit you reviewed, never [SKILL.md](SKILL.md) alone or a moving branch, with the same request. Every install path, per agent: [Install](#install). What the skill does not do, and when another tool fits better: [positioning](docs/positioning.md).
 
 ## The enemy
 
@@ -55,7 +63,7 @@ No More Ugly does not promise beauty. It promises refusal: below the threshold, 
 | Empty state without action | error without repair |
 | Delivery without a measured report | no numbers, no delivery |
 
-Full criteria, severities and reasoning: [references/rejection.md](references/rejection.md)
+Full criteria: the [rule index](references/rejection.md), loaded at every route, holds every threshold and severity; one card file per rule in [references/cards](references/cards/NMU-001.md), read before its ID is cited, holds source, method, applicability, examples and test. One page per rule, for human readers, with its source checked against the published standard: [docs/rules](docs/rules/README.md)
 
 ![Targets and contrast, measured on the screen: a refused 32 px target with ghost text at 1.34:1 contrast, next to a proven 48 px target with real text at 7:1](assets/targets-and-contrast.png)
 
@@ -80,8 +88,19 @@ Real cases, anonymised, same screen, same brief, same state, numbers before and 
 4. [Classifying modules A, B, C](examples/mobile-classification.md) — fully mobile, degraded consultation, or desktop assumed, decided in writing before coding.
 5. [The living gap register](examples/gap-register.md) — known gaps in one place, severity, chosen fix, exceptions bounded, history with commits.
 6. [Prove report: mobile navigation](examples/prove-mobile-navigation.md) — a complete `prove` run on a real screen: classification A, B, C, baseline taps, refusal gate, correction, counted after, gap register, precise human retest.
-7. [Located audit, rule IDs](examples/audit-file-line.md) — findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
-8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated.
+7. [Located audit, rule IDs](examples/audit-file-line.md) — a v3 report: verdict first, findings one per line, `file:line — NMU-000 — P0 to P3 — evidence — correction`, triple proof, Not reviewed written.
+8. [Fictional app review test](examples/review-fictional-app.md) — grid sealed before review, 11 of 11 planted defects found, 2 unplanted targets missed then caught on recheck, 0 false positives, traps kept as hypotheses, bias stated; its seal hash was kept outside the repository, so it cannot be checked from it.
+
+## Proof in this repository
+
+What has been measured about the skill itself, defeats included. Runs are dated and their final reports published verbatim; where a grid scores them, it was committed before they ran.
+
+1. [Evals against baseline](docs/evals/2026-12-21-claude-code/README.md) — six fictional briefs, 36 runs with the same model, with and without the skill, grids sealed before the runs, every report published. Round 1: won 3 briefs, tie 2, lost 1. [Round 2](docs/evals/2026-12-21-claude-code-round-2/README.md), harder fixtures: won 1, tie 5, lost 0. The adopted threshold, 6 of 6 won, is not met; the gaps are registered. [Round 3](docs/evals/2026-12-22-claude-code-round-3/README.md) measures edits, not reviews: remake and already good won, ship tied, a second grader re-scored the read items blind.
+2. [Load budget and replay](docs/load-budget.md) — words an agent loads, per verb and route: the rule index and per-ID card files of 2.3.0 load 41 % to 50 % less with no card read; a replay of the phase 1 review, sealed before the runs, kept the same quality.
+3. [Terrain cases](docs/cases/README.md) — each terrain, mobile, desktop product, forms and dense dashboards, landing and brand, AI output and conversation, has a fictional review against a grid sealed before it, every control measured; desktop and AI conversation added in 2.3.1, one blind run each, reports verbatim. Lived cases beyond mobile wait for real material.
+4. [Report specification](docs/report-spec.md) and [governance](docs/governance.md) — the v3 report field by field, allowed values, a valid and an invalid example, the migration from v2, the compatibility rule and what v3 leaves open; the rule lifecycle, the proposal and false-refusal procedures, the decision log. Added in 2.3.2.
+5. [Proof of 3.1.0](docs/evals/2026-12-22-3-1-0/README.md) — seven measures sealed before the runs: 38 of 38 exceptions left alone and 41 of 42 defects found, an unreachable setting in landscape reported in 3 runs of 3, a smaller model winning the same two round 3 briefs of three. It also found a regression, a submit that can be sent twice no longer refused, fixed and measured again the same day.
+6. [Agent trials](docs/agent-trials.md) — every agent run, dated, with version, install path, prompt and result: Claude Code triggered the skill by itself; Codex lists it from four folders, a triggering run is still open; Cursor not run.
 
 ![Honest loading and states: real progress at 72 percent with feedback at the tap, an empty state with a way out, and an error state with a retry](assets/loading-and-states.png)
 
@@ -97,7 +116,7 @@ Use the big ones for what they do best. No More Ugly is deliberately narrower.
 | Animation taste and polish | Emil Kowalski skills |
 | Daily product UI and UX, installed mobile web app, desktop product, forms and dense dashboards, landing under the brand's direction, counted taps, safe areas, toast at the gesture, honest loading, measured delivery report | **No More Ugly** |
 
-The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. The illustrations in this README are static images; nothing executes.
+The difference is not more rules. It is a refusal gate for product screens people use every day, as a pure-Markdown skill, with no script, hook, telemetry or network call. The illustrations in this README are static images; nothing executes. Facts, licences and dates behind this table, and what the skill does not do: [positioning](docs/positioning.md).
 
 ## Install
 
@@ -109,21 +128,29 @@ npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 
 Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) records install and triggering proof, open blockers and waivers; this README does not recopy that state. The installer is a third-party tool with its own policies; this repository sends nothing.
 
+- **What the one command creates, in a project:** the whole folder in `.agents/skills/no-more-ugly/`, a link to it for each agent the installer detects (for Claude Code, `.claude/skills/no-more-ugly/`), and `skills-lock.json` with the installed commit. Agents checked, with versions and dates: [docs/agent-trials.md](docs/agent-trials.md).
 - **Manual copy, the whole folder travels, never SKILL.md alone** (its links point to `references/`, `checklists/` and `examples/` next to it):
   - Claude Code: `~/.claude/skills/no-more-ugly/` for every project, or `.claude/skills/no-more-ugly/` inside one project.
-  - Codex: `~/.codex/skills/no-more-ugly/`, or `.codex/skills/no-more-ugly/` inside one project.
-  - Cursor: `.cursor/skills/no-more-ugly/` inside the project, or point a project rule at `SKILL.md` in the copied folder.
+  - Codex: `~/.agents/skills/no-more-ugly/` or `~/.codex/skills/no-more-ugly/` for every project; `.agents/skills/no-more-ugly/` or `.codex/skills/no-more-ugly/` inside one project.
+  - Cursor: `.agents/skills/no-more-ugly/` or `.cursor/skills/no-more-ugly/` inside the project, or point a project rule at `SKILL.md` in the copied folder.
   - Copilot, Gemini and equivalents: copy the folder into the agent's skills or instructions directory; where only a single instruction file is read, point it at the copied `SKILL.md` and keep the folder beside it so references resolve.
+- **Agents that read an AGENTS.md file but no skills folder:** after installing or copying the folder, add these lines to the project's AGENTS.md. Not verified in a recorded trial.
+
+  ```markdown
+  ## Interface work
+  Before building, changing or reviewing any product screen, read `.agents/skills/no-more-ugly/SKILL.md` and follow it, with the references it routes to.
+  ```
 - **Any other agent:** point it at [SKILL.md](SKILL.md) before interface work. References are read on demand.
 - **No agent:** use [checklists/review.md](checklists/review.md) as a human review grid.
 
-Current version: 2.0.2, see [CHANGELOG.md](CHANGELOG.md) and the [v2.0.2 release notes](docs/releases/v2.0.2.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
+Current version: 3.1.0, see [CHANGELOG.md](CHANGELOG.md) and the [v3.1.0 release notes](docs/releases/v3.1.0.md), with the report v3 change in the [v3.0.0 notes](docs/releases/v3.0.0.md). A tagged GitHub release is a pending maintainer action, listed in [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed rather than a moving branch.
 
-Trust check: the skill is Markdown only, plus these README illustrations. Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
+Trust check: the skill is Markdown only; the repository adds these README illustrations and two data files nothing runs, GitHub's issue configuration and [CITATION.cff](CITATION.cff). Security reports: [SECURITY.md](SECURITY.md). Read the entry point first, references on demand. No install script runs, no hook is registered, no telemetry is sent, no network call is made by the skill itself.
 
 ### Installation troubleshooting
 
 - **The agent does not trigger the skill.** Name it: "with No More Ugly", and point at the copied `SKILL.md` once. Check the folder name is exactly `no-more-ugly` and the frontmatter `name` matches.
+- **Installed, but the agent does not list the skill.** The one command put the folder in `.agents/skills/` and your agent reads another folder: copy or link the whole folder to that agent's path above. In Codex, the skill can also be named `$no-more-ugly`.
 - **Reference links do not resolve.** SKILL.md was copied alone. Copy the whole folder; references, checklists and examples travel beside it.
 - **The one command says "No valid skills found".** The frontmatter does not parse: check that the `description` line of `SKILL.md` is quoted. Otherwise fall back to the manual copy above and report the exact error in an issue.
 - **The agent loads everything and dilutes the thresholds.** It ignored the router: restate "route first, three references maximum, state the route".
@@ -141,7 +168,7 @@ Trust check: the skill is Markdown only, plus these README illustrations. Read t
 
 Every delivery reports: classification per screen, baseline before and after, rules applied with numbers, gaps found and fixed, register state with bounded exceptions, honest limits, and a precise human retest in gestures. A case that cannot be verified is marked not verified, never ticked by optimism.
 
-![Refused, with numbers: a screen review report listing P0 NMU-001 target 32 px against a 48 px threshold, P0 NMU-003 contrast 1.34:1 against 4.5:1, P1 NMU-016 three taps counted to one, and Not reviewed written](assets/report-with-numbers.png)
+![Refused, with numbers: a screen review report listing P0 NMU-001 target 32 px against a 44 px threshold, P0 NMU-003 contrast 1.34:1 against 4.5:1, P1 NMU-016 three taps counted to one, and Not reviewed written](assets/report-with-numbers.png)
 
 The loop is forced, not suggested: intention routed to one verb and at most three references, intent gate before building, modules classified A, B or C before coding, baseline recorded and never worsened, typecheck and tests and lint compared to that baseline, the refusal tested as much as the success, budgets measured on the deployed preview, known gaps in one living register, waivers with reason, scope and expiry. Findings carry stable rule IDs and triple proof, or they are hypotheses. Before-and-after is same-state, density counted. Stress protocols are named: break, state-machine, viewport-audit, with Not reviewed written for every domain not covered. A missing decision is a STOP plus a question, never an invention. An open direction is shown as comparable proposals, direction in five lines, before anything is corrected. Already good is a valid verdict; no compulsive redesign.
 
@@ -151,7 +178,8 @@ Tests you can copy into your project: [tests/README.md](tests/README.md)
 
 ## References
 
-- [Rejection](references/rejection.md) — thresholds, severities, gap register, bounded exceptions
+- [Rejection](references/rejection.md) — rule index with thresholds and severities, operating rules, gap register, waivers; one [card file](references/cards/NMU-001.md) per rule, read before citing it
+- [Rule pages](docs/rules/README.md) — one page per rule for human readers, not loaded by the skill: source checked, reason, fictional cases, exceptions, test, history
 - [Mobile](references/mobile.md) — A, B, C classification, canonical primitives, navigation, safe areas, counted taps, measured budgets, installed web app manifest and update
 - [Animation](references/animation.md) — frequency, durations, origins, toast, interruption
 - [Colour](references/color.md) — small touches, contrast, light and dark
@@ -175,4 +203,4 @@ MIT licence. See [LICENSE](LICENSE).
 
 <small>Credit: Ergot Studio.</small>
 
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, version 2.0.2.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 3.1.0.

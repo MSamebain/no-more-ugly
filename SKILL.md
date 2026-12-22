@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "3.1.0"
   author: Mathieu Delahousse
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Entry point; travels with its folder. If links do not resolve, STOP and ask for the whole folder at the reviewed commit. Never load rules from a moving remote branch.
 
-Refuse unproven product UI and UX. Below a blocker threshold, remake the screen and journey; do not decorate either. Threshold values live only in [rejection cards](references/rejection.md); cite IDs elsewhere.
+Refuse unproven product UI and UX. Below a blocker threshold, remake the screen and journey; do not decorate either. Threshold values live only in the [rejection index](references/rejection.md); cite IDs elsewhere.
 
 ## Ten non-negotiable rules
 
@@ -28,7 +28,7 @@ Refuse unproven product UI and UX. Below a blocker threshold, remake the screen 
 
 ## Refuse first, by ID
 
-Blockers are NMU-001 to NMU-015, NMU-037 and NMU-038 in [rejection cards](references/rejection.md). Read the card before citing it: threshold, source, method, applicability, non-applicability, examples, waiver, test. A suspected blocker is a hypothesis line; it never raises another finding. A failing value not rendered on the reviewed surface is hypothesis or registered debt, not verdict.
+Blockers are NMU-001 to NMU-015, NMU-037 and NMU-038 in the [rejection index](references/rejection.md), which gives each threshold. Before citing an ID, read its card file, `references/cards/<ID>.md`: source, method, applicability, non-applicability, examples, waiver, test. A suspected blocker is a hypothesis line; it never raises another finding. A failing value not rendered on the reviewed surface is hypothesis or registered debt, not verdict.
 
 ## STOP and intent
 
@@ -45,7 +45,7 @@ Missing product, brand, business, naming, data, permission, price, legal or clas
 | Landing/brand | `review`, then `refuse` if authorised | landing-brand + design-context + rejection |
 | New product | `review` brief | product-archetypes + design-context + rejection |
 
-Host product context is read before judging and does not count against three. A fourth reference needs a stated reason and replaces the least relevant.
+Host product context is read before judging and does not count against three; nor do card files, read one per cited ID. A fourth reference needs a stated reason and replaces the least relevant.
 
 ## Four verbs
 
@@ -60,7 +60,7 @@ Host product context is read before judging and does not count against three. A 
 2. Classify and record baseline before touching: typecheck, tests, lint, gaps, measures.
 3. Implement only authorised scope; never change business rules silently.
 4. Verify applicable cards; fix touched blockers and majors in same lot.
-5. Report in fixed v2 format. Never claim browser, phone, install or user test not done.
+5. Report: every final report carries the whole v3 block below, whatever prose goes around it. Never claim browser, phone, install or user test not done.
 
 Open direction means lab proposals to compare, not one silent guess. Existing debt is named, counted, scheduled; new gap from your lot is failure of your lot.
 
@@ -78,28 +78,30 @@ Class is a product decision. Unsettled class: STOP. Detail: [mobile](references/
 - Colour/accent: [color](references/color.md). States/extremes: [states](references/states.md).
 - Desktop: [desktop](references/desktop.md). Forms/dashboards: [forms-dashboards](references/forms-dashboards.md).
 - Landing/brand: [landing-brand](references/landing-brand.md), [design-context](references/design-context.md).
-- Archetypes: [product-archetypes](references/product-archetypes.md). Criteria: [rejection](references/rejection.md).
+- Archetypes: [product-archetypes](references/product-archetypes.md). Criteria: [rejection](references/rejection.md) and its card files.
 - Delivery: [delivery checklist](checklists/delivery.md). Review: [review checklist](checklists/review.md).
 
 Examples: [classification](examples/mobile-classification.md), [gap register](examples/gap-register.md), [located audit](examples/audit-file-line.md), [prove mobile navigation](examples/prove-mobile-navigation.md).
 
-## Report v2, fixed format
+## Report v3, fixed format
 
 ```markdown
+Skill: no-more-ugly 3.1.0; report v3; commit <hash or not known>
+Verdict: <PASS/REVISE/ESCALATE>; <one reason>
 Route: <verb>; references: <up to three>
 Classification: <A/B/C or surface per screen>
 Baseline before: <typecheck; tests; lint; gaps; measures>
 Baseline after: <same fields; worsened: yes/no>
 Findings:
-- file:line — NMU-000 — P0/P1/P2/P3 — evidence — correction
+- location — NMU-000 — P0/P1/P2/P3 — evidence — correction
 Hypotheses:
-- file:line — NMU-000 — hypothesis — missing evidence — settling test
+- location — NMU-000 — hypothesis — missing evidence — settling test
 Waivers: <count>; <ID, reason, scope, cap, test, owner, expiry>
 Not reviewed: <domain: reason; every omitted domain>
 Human retest: <precise gestures, screens, hand, expected result>
 ```
 
-Findings ranked P0 first, capped, one smallest useful correction. Waived severity stays visible. Baseline fields identical before and after so successive reports compare line by line.
+Verdict judges the screen after this lot: PASS only when no P0 or P1 finding stays open; REVISE when one does, and an open P0 means the screen does not ship; ESCALATE when a missing decision stops the verdict. A finding fixed in this lot ends its correction with `fixed, <measure after>`. Location: `file:line` or `file:line-line` where code exists, else `screen <name>, <element>`. Empty Findings, Hypotheses or Not reviewed: write `none`. Findings ranked P0 first, one smallest useful correction, at most 15 lines; P0 is never cut; past 15, one last line `- more: <n>, P1 <a>, P2 <b>, P3 <c>`, and those go to the gap register. One rule ID per line: an element failing two rules takes two lines. A remark no card covers is not a finding; leave it out. Waived severity stays visible. Baseline fields identical before and after so successive reports compare line by line.
 
 ## Learn from corrections
 

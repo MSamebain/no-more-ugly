@@ -1,18 +1,24 @@
 # Prove report — Mobile navigation that could not be tapped
 
+Skill: no-more-ugly 1.1.0; report v3; commit not known
+Verdict: PASS; both P0 and the P1 fixed in this lot; installed landscape stays a hypothesis
 Route: prove; references: rejection, mobile, states
 Classification: A home/overview/my tasks/create/review/search; B clients/projects/settings; C folder/team administration
 Baseline before: home 2 taps; review 3; search 3; project 2 to 4; settings 3; labels about 6 px from edge
 Baseline after: home 1 tap; create 1; review 2; search 1; project 2; settings 2; targets 46 px; labels 11 px
 Findings:
-- mobile navigation — NMU-002 — P0 — labels about 6 px from edge, inset reported 0 — real safe-area inset
-- mobile navigation — NMU-005 — P0 — class A screens behind side menu — bottom bar and More
-- mobile navigation — NMU-022 — P1 — draggable rows captured finger — disable drag on touch
+- screen Mobile navigation, bottom-bar labels — NMU-002 — P0 — labels about 6 px from edge, inset reported 0 — real safe-area inset; fixed, labels 11 px above an inset of about 34 px
+- screen Mobile navigation, side menu — NMU-005 — P0 — class A screens behind side menu — bottom bar and More; fixed, home 1 tap, review 2, search 1
+- screen Mobile navigation, client and project rows — NMU-022 — P1 — draggable rows captured finger — disable drag on touch; fixed, maintainer finger retest 2026-12-18, global OK, no gesture detail
 Hypotheses:
-- installed landscape and keyboard — NMU-023 — hypothesis — not verified on real phone — human retest
+- screen Mobile navigation, installed landscape and keyboard — NMU-023 — hypothesis — not verified on real phone — human retest
 Waivers: 0; W1 closed 2026-12-18 by maintainer finger retest, global result OK
 Not reviewed: landscape; keyboard, not separately reported
 Human retest: six gestures at end of this report; maintainer reported global OK on 2026-12-18, no gesture-by-gesture detail supplied
+
+The block was restated in report v2 in 2.0.0 and in report v3 in 3.0.0,
+measures unchanged: v3 adds the Skill and Verdict lines, names the screen
+where no code is cited, and ends each fixed finding with its measure after.
 
 
 A complete `prove` report, run retrospectively with No More Ugly 1.1.0 on a real

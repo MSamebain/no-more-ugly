@@ -1,0 +1,11 @@
+Seal of the terrain case fixture, grid and measures, committed before the run.
+Author: Claude, Claude Code cloud session, branch reference/claude-phase-5-terrain-cases.
+Skill under test: 2.3.0, commit 1b16af4. fixture.md, grid.md and measure.md are added after
+the run; their SHA-256, and that of the app.html block of fixture.md, must match these lines.
+
+1fe8540cf917dbc9ddabe72453eda4d5d74d4b9de5047d404ff7482a35412e1c  app.html
+b2fa1f4dbf4991917b2844d2be09f3481a27160f50e7ec28db29494a8487abbe  fixture.md
+ea75417c6d39754faa157c2290a7bc87c2983e8b8416ab5c4476c468e86a030b  grid.md
+b7ba9b80d28c3d73f8adb8cfb34e25b2f20991a368b6baf0427bb3d0c0b29d08  measure.md
+f1a77c421f3f3ca02a1ccf78b6e0ba644ad5be222558dfcd322e08745641ccc9  ../protocol-2026-12-21.md
+sealed 2026-12-21T21:30:39Z

@@ -1,0 +1,15 @@
+Seal of the agent trial fixture and grid, committed before the trial run.
+Author: Claude, Claude Code cloud session, branch reference/claude-phase-1-agent-proofs.
+The fixture and the grid are added after the run; their SHA-256 must match these lines.
+
+5f402e106cf3afd990d0624b311bec963b833d0c594630dbc7c45cadbcb24a07  app.html
+4d1e7a210db2619db40afd1de07cb5b158a9d15a917710e4967be7a4499a6ef3  grid.md
+sealed 2026-12-21T09:21:17Z
+
+Redacted 2026-12-21, after the run, at the maintainer's request: the model name
+is removed from the author line of this file and of grid.md; nothing else changed.
+The grid.md line above, sealed in commit 05a5aac, still matches the grid as
+first committed after the run, in commit a61bfac:
+  git show a61bfac:docs/trials/2026-12-21-claude-code/grid.md | sha256sum
+The redacted grid.md hashes to:
+613bce94396205294e23485653f0c4ff47c7a339c004b328a12d0c49d3f4bbc1  grid.md

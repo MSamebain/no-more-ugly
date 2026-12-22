@@ -27,7 +27,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 ## Mobile and installed web app
 
-- [ ] `viewport-fit=cover` present. Safe areas top, bottom, sides on every fixed bar.
+- [ ] `viewport-fit=cover` present. Safe areas top, bottom, sides on every fixed bar. No focused control entirely under a fixed or sticky bar.
 - [ ] Bottom bar compact, buttons fully above the home indicator, labels at least 11 px (NMU-021), badges legible.
 - [ ] Main screens and creation in one tap. Taps counted before and after, reported.
 - [ ] Visible back, permanent screen title, readable active state.
@@ -82,11 +82,11 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 - [ ] Classification stated per screen, A, B or C, or desktop, form, dashboard, landing surface named.
 - [ ] Baseline before and after with numbers: typecheck, tests, lint, known gaps, taps or measures. Nothing worsened, or the new gap named as a failure of the lot.
-- [ ] Rules applied with numbers. Findings one per line, `file:line — NMU-000 — P0/P1/P2/P3 — evidence — correction`, triple proof or hypothesis labelled. Before-and-after same-state, density counted.
+- [ ] Rules applied with numbers. Findings one per line, `location — NMU-000 — P0/P1/P2/P3 — evidence — correction`, triple proof or hypothesis labelled. Before-and-after same-state, density counted.
 - [ ] Register updated: gaps remaining, severity, chosen fix; exceptions assumed with written reasons, caps and tests, bounded.
 - [ ] Limits stated plainly, Not reviewed per domain. No browser, phone, install or user test claimed that did not happen.
 - [ ] Human retest in precise gestures, one hand where relevant.
 
-## Report v2
+## Report v3
 
-Use the fixed fields from SKILL.md, in order: Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Baseline fields identical before and after.
+The final answer carries this whole block, whatever prose goes around it; a table of fixes does not replace it. Use the fixed fields from SKILL.md, in order: Skill, Verdict, Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Empty lists say `none`. Baseline fields identical before and after.

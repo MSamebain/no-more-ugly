@@ -50,6 +50,8 @@ reader. Same gate: below the threshold, remake, do not decorate.
   that rule is stated in the interface.
 - Double submission guarded, retry idempotent where the action allows it,
   creation never replayed blindly after a transient failure.
+- Out of scope: what a form sends when its script fails, method and URL
+  included, belongs to a security review; write it under Not reviewed.
 
 ## Tables, dense and honest
 

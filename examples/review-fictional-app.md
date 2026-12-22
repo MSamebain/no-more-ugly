@@ -6,12 +6,22 @@ maintainer's request. The fixture and its answer grid were written and sealed
 defects, 3 traps that must stay hypotheses, 4 compliant elements that must not
 be flagged. Bias, stated plainly: the fixture author knows the rules, so this
 tests detection and discipline, not surprise. Fictional data only, no real name,
-no capture. Measures taken in Chromium through Playwright, viewport 390 × 844,
+no capture. Note added 2026-12-21: the SHA-256 was recorded outside the
+repository, and the fixture, the grid and this result entered the repository
+together in commit `59319e7`, so the seal cannot be checked from the
+repository; later tests commit and push the grid and its hash before the
+run. Measures taken in Chromium through Playwright, viewport 390 × 844,
 touch enabled, Node v24.22.1, Playwright 1.66.1. Autonomous loading from the
 words "with No More Ugly" alone: **not verified** in this run; the reviewing
 agent already held the skill.
 
-## Report v2
+## Report v2, as written in 2.0.0
+
+Kept as the record of that run. Report v3, from 3.0.0, would add two
+lines before Route, `Skill: no-more-ugly 2.0.0; report v3; commit not
+known` and `Verdict: REVISE; six P0 open, the screen does not ship`; the
+[report specification](../docs/report-spec.md#migration-from-v2) gives the
+migration.
 
 Route: review; references: rejection, mobile, states
 Classification: A review/search/create daily on phone; B settings; C none in fixture

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite No More Ugly, cite the version you used, as below."
+type: software
+title: "No More Ugly"
+abstract: "A Markdown skill for AI agents that refuses product UI and UX that cannot prove itself: 45 rules with a threshold, a severity and a source each, a fixed report format, and test specifications to copy into a host project. Nothing in it executes."
+authors:
+  - family-names: "Delahousse"
+    given-names: "Mathieu"
+version: "3.1.0"
+license: MIT
+repository-code: "https://github.com/MSamebain/no-more-ugly"
+keywords:
+  - ui
+  - ux
+  - product-design
+  - accessibility
+  - agent-skills

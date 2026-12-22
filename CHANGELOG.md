@@ -2,6 +2,467 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.1.0 — 2026-12-22
+
+Minor: when some rules apply changes, decided by the maintainer on
+2026-12-22, applied by Claude on branch `reference/claude-3-1-0` and
+merged into `main` the same day, with every version since 2.0.3. No
+threshold, severity or report field changes; the report stays v3.
+
+- **Exceptions of the standards, written and bounded** in "Does not apply
+  when" of NMU-001, 003, 013, 037, 039, 042 and 045, after a second,
+  word-by-word reading of each WCAG 2.2 criterion. Why: the cards refused
+  what their own source lets through, such as a link inside a sentence.
+- **NMU-042, spacing for dense secondary targets only.** The wording first
+  proposed would have excused any isolated primary button under its
+  threshold.
+- **NMU-044:** a name without a letter or a digit is not a name; the card
+  said "empty". **NMU-027:** figures in generated answers count, unless
+  marked as generated.
+- **Landscape** is required on the mobile route when a bar is fixed or a
+  drawer opens; it may no longer stay under Not reviewed there.
+- **Applicability on the index:** each of the 45 lines carries its card's
+  "Applies when" and "Does not apply when", equality proved by script.
+- **Browser specification:** measured once finite animations have ended;
+  optional `NMU_READY` selector and `NMU_POINTER_ONLY` declaration. Five
+  fixtures added, run 7.
+- **Proof:** [seven measures](docs/evals/2026-12-22-3-1-0/README.md) sealed
+  before the runs, then four arms declared as they were added: 86 runs, 21.73 USD. 38 of 38 exceptions left alone, 41
+  of 42 defects found, so that bar is missed by one; 0 compliant element
+  newly refused; the generated figure and the unreachable landscape setting
+  each found in 3 of 3. A smaller model wins the same two round 3 briefs of
+  three; its baseline is not weaker, so nothing shows that the skill helps
+  a weaker model more.
+- **NMU-038:** "Repeated submission sends a second request" replaces
+  "Duplicate created" in "Applies when". The proof had found that, once on
+  the index, the old text turned this P0 into a hypothesis: a finding in 6
+  runs of 6 on 3.0.2, 0 of 6 before the change, 6 of 6
+  [after it](docs/evals/2026-12-22-3-1-0/control.md#results-after-adoption).
+  A delete that can be sent twice is refused too.
+- **Delivery checklist:** the final answer carries the whole v3 block; a
+  table of fixes does not replace it. Written for a smaller model that
+  dropped the block in 3 runs of 9.
+- **Loaded words:** rule index 2,201, 1,009 more on every route, against
+  570 announced; mobile.md 1,425, 138 more; review checklist 833, 21 more; delivery checklist 1,275, 20 more;
+  SKILL.md unchanged at 1,036. Routes grow by 23 % to 30 % and stay under
+  2.2.0. See the [load budget](docs/load-budget.md#310-applicability-on-the-index).
+
+## 3.0.2 — 2026-12-22
+
+Patch: decided by the maintainer on 2026-12-22 on Claude's
+recommendations, applied by Claude on branch
+`reference/claude-3-0-2-decisions`. No rule, threshold, severity,
+applicability or report field changes.
+
+- SKILL.md: every final report carries the whole v3 block, whatever prose
+  goes around it, and the block's Skill line holds the version, which an
+  agent may not see in the front matter. Checked on nine runs,
+  measure pushed first: [9 of 9](docs/evals/2026-12-22-v3-block-check/README.md)
+  final reports carry the block and name the version, against 6 and 5 of 9
+  in round 3.
+- Browser specification: several Tab presses on the same element count as
+  one stop, up to ten. A native date field used to make the walk report
+  itself incomplete; placed first, it ended the walk after one stop, and a
+  later control without focus indicator passed unmeasured. Five fixtures
+  added; run 6 covers all 22. Its load-time limits are written in "What it
+  cannot prove".
+- loading.md stops citing NMU-003, a text rule, for the arc of a loading
+  ring; it still asks for a contrasted arc.
+- Forms reference: what a form sends when its script fails is out of
+  scope, a security review, and goes to Not reviewed.
+- Report specification, revision 3: O3, O5, O8 and O9 settled and two
+  additions refused, without changing what conforms.
+- README illustration and both alternative texts: the NMU-001 threshold
+  reads 44 px, as its card says, not 48.
+- CONTRIBUTING: AI output and conversation joins the terrain list,
+  fictional case only so far.
+- Governance: nine decisions logged; no rule waits for one any more.
+  Desktop case: strict reading kept, threshold not met. Register: six
+  rows closed, seven planned for 3.1.0, one opened: which verdict word
+  comes first when a P0 waits for a product decision. New [roadmap](docs/roadmap-3.1.md).
+- GitHub: labels `rule-proposal` and `false-refusal` created. Four topics,
+  Discussions and private vulnerability reporting still wait for the
+  maintainer.
+- Loaded words: SKILL.md 1,036, ten more; loading.md three fewer;
+  forms-dashboards.md twenty-six more; rule index and checklists unchanged.
+
+## 3.0.1 — 2026-12-22
+
+Patch: eval round 3 published. No rule, threshold, severity,
+applicability or report field changes; only the version line of SKILL.md
+moves.
+
+- [Eval round 3](docs/evals/2026-12-22-claude-code-round-3/README.md),
+  validated by the maintainer as proposed, with blind re-grading: three
+  briefs that measure what an agent does to a screen, sealed and pushed
+  in `6660f29` before the first run, 18 runs on 3.0.0, same pinned model
+  and tools in both arms. Remake won: planted IDs still failing 6 of 21
+  without the skill, 0 of 21 with it. Already good won: 367 changed lines
+  against 100. Ship tied: both arms found and fixed the hidden P0 in
+  every run. Read items re-graded blind by a second grader of the same
+  family: 107 of 108 yes-or-no items agree. Every final report and every
+  change published.
+- Defeats and limits published with it: the author's "already good"
+  fixture held a NMU-006 P0, found by the first with-skill run; the ship
+  brief did not separate the arms; the second grader is not of another
+  family; with the skill, 6 of 9 final reports carried the v3 block.
+- Register: the Evals row records round 3 and asks for a second reader
+  of "compliant" fixtures before sealing; new rows for the v3 block left
+  out of final reports (decision needed) and for the browser
+  specification's Tab walk on native date fields.
+- Governance: the round 3 protocol logged as decided on 2026-12-22.
+  Agent trials: the 18 runs recorded. `tests/evals.md`: a round 3 section.
+- READMEs, positioning, `llms.txt` and the documentation index give the
+  round 3 result with its link.
+- Loaded words unchanged: SKILL.md 1,026; rule index 1,192; review
+  checklist 812; delivery checklist 1,255.
+
+## 3.0.0 — 2026-12-22
+
+Major: report format v3, decided by the maintainer on 2026-12-22 on
+Claude's recommendation, applied by Claude on branch
+`reference/claude-report-v3`. No rule, threshold, severity or
+applicability changes.
+
+- Report v3, eleven fields: a Skill line first (version, `report v3`,
+  commit or `not known`) and a Verdict line second (PASS only when no P0
+  or P1 finding stays open; REVISE; ESCALATE on a missing decision).
+  Locations without code read `screen <name>, <element>`; ranges
+  `file:line-line`; empty lists `none`; at most 15 findings, P0 never
+  cut, one `more` line past the cap; fixed findings end with `fixed,
+  <measure after>`.
+- Migration from v2, written in the
+  [specification](docs/report-spec.md#migration-from-v2) and the release
+  notes: add the Skill and Verdict lines, name screens without code, mark
+  fixed findings, write `none`, cut past 15 keeping every P0. v2 reports
+  stay readable against the [v2 specification](docs/report-spec-v2.md),
+  kept unchanged; published runs, trials and cases stay v2 as records.
+- Cards: the hypothesis example of all 45 gains its settling test, the
+  fifth segment SKILL.md always asked for; NMU-015's verdict example asks
+  for the v3 report. Each rule page gets a 3.0.0 history row.
+- Examples: the located audit, the prove example and the second-domain
+  template restated in v3, one line per item; the 2.0.0 fictional review
+  kept as written, annotated.
+- Specification revision 2: settles open points O1, O2, O4, O6 and O7;
+  O3, O5, O8, O9 and two additions, a lab or field marker and a named
+  retester, stay open.
+- Loaded words, `LC_ALL=C wc -w`: SKILL.md 913 to 1,026; rule index 1,186
+  to 1,192; review checklist 806 to 812; delivery checklist 1,249 to
+  1,255.
+
+## 2.5.0 — 2026-12-22
+
+Decisions of the maintainer on 2026-12-22, on Claude's recommendations,
+applied by Claude on branch `reference/claude-decisions`. Minor,
+announced: one rule's applicability widens. Report contract unchanged, v2.
+
+- NMU-023 also refuses a keyboard-focused control entirely hidden by a
+  fixed or sticky element, WCAG 2.4.11 AA cited for that clause. Index
+  line, card, page, FAQ, review and delivery checklists; the browser
+  specification checks it along the Tab walk, run 5 recorded. Why: the
+  skill recommends fixed bars; 2.4.11 names sticky headers and footers.
+- Governance: at least one released minor version between deprecation
+  and retirement, confirmed. Issue templates for rule proposals and false
+  refusals added; the YAML criterion form retired.
+- NMU-041: Interaction to Next Paint not adopted, with its reason on the
+  page; card unchanged.
+- CITATION.cff, SECURITY.md and CODE_OF_CONDUCT.md added; "pure Markdown"
+  read as nothing in the repository executes. CITATION.cff joins the
+  version carriers checked before a release.
+- Loaded words, `LC_ALL=C wc -w`: rule index 1,180 to 1,186; review
+  checklist 796 to 806; delivery checklist 1,239 to 1,249.
+- Register: five decision rows closed into History; two maintainer
+  gestures added to the showcase, labels and private vulnerability
+  reporting.
+
+## 2.4.0 — 2026-12-21
+
+Improvement lot after phase 7, by Claude on branch
+`reference/claude-improvements`, from an improvement review of the
+repository and a methodology review by a research agent. Minor: the rule
+pages are restructured without change of meaning, announced here. No
+threshold, severity, source, applicability, card file or report field
+changed; no rule added or retired; the report contract stays v2.
+
+- Rule pages, the announced change: a "Does not apply, fictional" case on
+  each of the 45 pages, from the card's "Does not apply when"; WCAG 2.4.11
+  named as related on the NMU-023 and NMU-037 pages; Interaction to Next
+  Paint named as not adopted on the NMU-041 page; a 2.4.0 history row on
+  each page. Cards unchanged.
+- README, both languages: the claim that the human always redoes the
+  agent's work replaced by the measured round 2 result and its cost; a
+  "Proof in this repository" section with agent trials; AGENTS.md lines
+  for host projects, not verified in a trial; the 2.0.0 fictional
+  review's seal stated as not checkable from the repository.
+- Loaded words, `LC_ALL=C wc -w`: references/mobile.md 1,282 to 1,287
+  ("46 to 52 px" labelled guidance, not a threshold); landing-brand.md 872
+  to 870 (at most three refinements, as NMU-034); checklists/review.md 792
+  to 796. SKILL.md and the rule index unchanged.
+- New pages: [docs/README.md](docs/README.md), an index;
+  [eval round 3 proposal](docs/evals/round-3-proposal.md), proposed, not
+  sealed, not run.
+- Release notes carry SHA-256 hashes of SKILL.md, the rule index and the
+  card files, a lesson credited to Vercel web-design-guidelines in
+  CREDITS.md. llms.txt aligned on the README for the fictional review.
+- Register: new rows for the tagged release, focus hidden by fixed bars,
+  INP, files that are not Markdown and community files, each a maintainer
+  decision or action; the Evals row points at the round 3 proposal.
+- Fact-check of the phase 6, phase 7 and improvement pages by a separate
+  agent against the repository: 17 findings, all corrected. Among them,
+  W2 dates from 1.4.0, not 2.0.0; 1.4.0 added the LCP budget, it did not
+  set the budgets; nine FAQ answers lacked their "does not apply" line;
+  the NMU-002 inapplicable case sat inside the inset; the issue template
+  drafts now live in the governance page.
+
+## 2.3.3 — 2026-12-21
+
+Phase 7 of the reference mission, presence on GitHub without artifice,
+by Claude on branch `reference/claude-phase-7-github-presence`. Patch:
+documentation only. No rule, threshold, card, reference, route or report
+field changed; SKILL.md changes only its version.
+
+- Quick start at the top of both READMEs, at parity: install, ask, read
+  the report. The 60-second aim is stated as a target; only the install
+  step is timed, 2.9 s and 3.3 s in an empty folder.
+- [Why was my screen refused?](docs/faq.md): short answers grouped by
+  report, touch and pointer, contrast, motion, feedback and states, data
+  and delivery; each gives the index value and links its rule page.
+- [Positioning](docs/positioning.md): what the skill does and does not
+  do, what is measured about it, defeats included, and when an
+  accessibility engine, Lighthouse, a direction skill, a style catalogue,
+  an animation skill, a broad rule list or a usability test fits better,
+  with licences and reading dates.
+- [Repository showcase](docs/repository-showcase.md): exact values for
+  the release once merged, twenty topics, the social preview check and
+  four Discussions categories.
+- CREDITS.md: the Vercel web-design-guidelines entry rechecked on
+  2026-12-21. llms.txt lists the quick start, the FAQ and positioning.
+
+## 2.3.2 — 2026-12-21
+
+Phase 6 of the reference mission, contract and governance, by Claude on
+branch `reference/claude-phase-6-contract-governance`. Patch:
+documentation only. No rule, threshold, card, reference, route or report
+field changed; SKILL.md changes only its version; the report contract
+stays v2.
+
+- [Report specification](docs/report-spec.md): report format v2 field by
+  field, allowed values, valid and invalid examples, line grammar,
+  conformance checks, compatibility rule (a change to what conforms is a
+  major version with a written migration), nine open points and three
+  pending additions, none decided.
+- [Governance](docs/governance.md): rule lifecycle with versions and
+  precedents, proposal procedure with impact on false refusals,
+  false-refusal reports, deprecation, decision log. Decisions after 2.0.2
+  are marked proposed until merged.
+- CONTRIBUTING.md links both pages. Register: report contract row
+  updated; new rows for examples outside the v2 grammar and governance
+  choices to confirm, among them two Markdown issue templates drafted and
+  not added, waiting for the maintainer.
+
+## 2.3.1 — 2026-12-21
+
+Phase 5 of the reference mission, terrain cases, by Claude on branch
+`reference/claude-phase-5-terrain-cases`. Patch: documentation and
+evidence only. No rule, threshold, card, reference, route or report field
+changed; SKILL.md changes only its version.
+
+- Terrain cases, [docs/cases](docs/cases/README.md): a coverage table for
+  the five terrains, mobile, desktop product, forms and dense dashboards,
+  landing and brand, AI output and conversation, each with a fictional
+  review against a grid sealed before it, and its lived case or its
+  absence.
+- Two new fictional cases, protocol, grids and measures sealed in
+  `03e50e6` before the runs, skill 2.3.0 at `1b16af4`, one blind Claude
+  Code run each. Desktop product: P0 2 of 3 strict, 3 with the token
+  line, P1 8 of 8, traps 5 of 5, one false positive strict from a grid
+  error, 0 corrected, five true verdicts outside the grid. AI output and
+  conversation: P0 5 of 5, P1 2 of 3, traps 4 of 4, 0 false positives.
+  Every control measured before sealing; probe code and the browser
+  specification's results published with each case.
+- Lived cases: none supplied; an empty
+  [lived case template](docs/cases/lived-case-template.md), STOP. Waiver W2
+  expires 2027-01-31.
+- Register: two new P2 rows, decisions needed: archetype risks not loaded
+  on review (the missed P1, a generated figure with no source); browser
+  specification samples the load event only. Proof breadth, report
+  contract, router discipline and card-file rows updated with the runs.
+
+## 2.3.0 — 2026-12-21
+
+Phase 4 of the reference mission, a lighter load, by Claude on branch
+`reference/claude-phase-4-load`. Minor: a restructuring of what the agent
+loads, without change of meaning, announced here. No threshold, severity,
+source, method, applicability, example, waiver template or test changed;
+no rule added or retired; the report format v2 keeps its nine fields.
+
+- Rule index: references/rejection.md keeps the operating rules, the gap
+  register, same-state proof and waivers word for word, and one line per
+  rule: ID, title, severity, threshold, card link. It falls from 4,400 to
+  1,180 words (`LC_ALL=C wc -w`) and stays loaded at every route.
+  Threshold values live there only.
+- Card files: references/cards/NMU-001.md to NMU-045.md hold every other
+  field of each card word for word, 3,347 words in all, 66 to 86 each.
+  An agent reads the card file of an ID before citing it; card files do
+  not count against the three references.
+- SKILL.md routes to the index and the card files, 892 to 913 words.
+- Words loaded per route with no card file read: 6,438 to 7,813 before,
+  3,239 to 4,614 after, 41 % to 50 % less; each card file read adds 66 to
+  86 words. Measures and the proof block in
+  [docs/load-budget.md](docs/load-budget.md): 45 IDs before and after, 495
+  fields and four sections identical once links are resolved.
+- Rule pages link their index line and card file, with a 2.3.0 history
+  row. CONTRIBUTING.md: thresholds change on the index line; new
+  self-check gesture "loaded words measured".
+- Replay of the phase 1 review, under a protocol sealed before the runs
+  in `32f923c`: three runs on 2.2.0 and three on 2.3.0, same fixture,
+  prompt, grid and model. Quality holds by the sealed rule: expected
+  verdicts 33 and 32 of 36, false positives 0 and 0, traps kept 12 and 12;
+  median words loaded 9,635 and 5,938. Only one 2.3.0 run read the card
+  file of every ID it cited, registered as a P2 maintainer decision. One
+  deviation, published: the batch script's void check misread a failed
+  tool call and was fixed after the first run, which stays valid. See
+  [docs/trials/2026-12-21-phase-4-replay](docs/trials/2026-12-21-phase-4-replay/README.md).
+- Register: the loaded-words row moves to history; new row "card files
+  skipped before citing"; router discipline updated with the replay.
+
+## 2.2.0 — 2026-12-21
+
+Phase 3 of the reference mission, one page per rule, by Claude on branch
+`reference/claude-phase-3-rule-pages`. Minor: a new documentation surface,
+announced here. No threshold, severity or applicability changed, no rule
+added, the report format v2 keeps its nine fields.
+
+- Rule pages: [docs/rules](docs/rules/README.md), 45 pages and an index,
+  for human readers, not loaded by the skill. Each carries its card word
+  for word, the source checked against the published text on 2026-12-21,
+  the reason, a fictional case that passes and one that fails, the
+  exceptions in force and those of the source the card does not adopt,
+  the test that measures it, where the repository shows it, and its
+  history by version from 1.0.0.
+- Rule cards: each card links its page; the header says the skill does not
+  load the pages and that the card holds where they differ. The file the
+  skill loads at every route grows from 4,225 to 4,400 words (`wc -w`),
+  registered for phase 4.
+- Source check: 11 cards name a public standard, 34 are NMU thresholds.
+  Two source lines said more than their standard, a P1: NMU-013, where
+  WCAG 3.3.1 and 3.3.3 cover automatically detected input errors only, and
+  NMU-039, where WCAG 2.3.3 covers motion triggered by interaction only.
+  Both lines now end with "NMU, assumed"; nothing else in those cards
+  changed. The Core Web Vitals "good" bound for layout shift is 0.1 or
+  less: CREDITS.md and references/landing-brand.md called "under 0.1"
+  that bound and are corrected; NMU-041 keeps under 0.1, stricter at the
+  boundary, now said. CREDITS.md adds the Apple HIG detail (44x44 pt
+  button hit region, 28x28 pt minimum control size), Android's 48 dp and
+  Lighthouse's score bands.
+- Register: four new rows, decisions left to the maintainer: standard
+  exceptions not written in six sourced cards; NMU-010 indicator contrast;
+  the README visual's threshold next to NMU-001, which differs from its
+  card; card test fields that miss or overstate their static checks (P3).
+- CONTRIBUTING.md: self-check gesture "rule pages match their cards"; a
+  threshold change adds a history row on the rule's page.
+- Trial record of phase 1: the model name is removed from the author line
+  of docs/trials/2026-12-21-claude-code/grid.md and SEAL.txt, at the
+  maintainer's request. SEAL.txt keeps its sealed hashes and says how to
+  check the sealed grid in commit `a61bfac`; git history still holds the
+  name.
+- Not changed, maintainer decisions still open: NMU-001 exceptions,
+  NMU-044 glyph names, landscape on the mobile route, form fallback,
+  report contract additions, the eval threshold of criterion 2.
+
+## 2.1.0 — 2026-12-21
+
+Second round of phase 2, by Claude on branch
+`reference/claude-phase-2-evals`. Minor: one rule's applicability changes,
+announced here.
+
+- NMU-011, behaviour change: the card no longer applies to a real end
+  where the indicator leaves without a final 100% beat. Motivation: in
+  the 2.0.4 eval run, the only false positive with the skill came from
+  this ambiguity; the card's "Applies when" never listed the missing beat,
+  its "Does not apply when" named the beat as the compliant case, and a P0
+  for a missing 380 ms beat would be a false refusal. The beat stays in
+  [references/loading.md](references/loading.md) as guidance. A 100%
+  shown before the real end is still a P0.
+- Eval round 2: fixtures, grids, prompts and run script sealed before the
+  runs in
+  [docs/evals/2026-12-21-claude-code-round-2](docs/evals/2026-12-21-claude-code-round-2/SEAL.txt).
+  Same prompts, frozen IDs and scoring rules as round 1; new fictional
+  products, defects less visible. Result by the sealed rule: won brief 1,
+  tie 2 to 6, lost none, 0 false positives in either arm. The threshold
+  adopted by the maintainer, 6 of 6 won, is not met. The skill's measured
+  difference is in delivery: P0 at the top tier 18 of 18 against 17,
+  Not reviewed list 18 against 1, retest steps 18 against 0, browser
+  measures 15 against 1. Record:
+  [round 2](docs/evals/2026-12-21-claude-code-round-2/README.md).
+- Register: brief 3 loss closed by the NMU-011 fix; the threshold row
+  states both rounds and the decision now needed.
+
+## 2.0.4 — 2026-12-21
+
+Phase 2 of the reference mission, evals against baseline, by Claude on
+branch `reference/claude-phase-2-evals`. No threshold changed, no rule
+added, no report field added, no skill instruction changed: patch.
+
+- Eval record:
+  [docs/evals/2026-12-21-claude-code](docs/evals/2026-12-21-claude-code/README.md).
+  The six briefs of [tests/evals.md](tests/evals.md), three runs without
+  and three with the skill, Claude Code 2.1.353 headless, one pinned
+  model, a clean folder per run. Fixtures, grids, prompts and run script
+  sealed by SHA-256 in `f2ce2e8` before the first run; all 36 reports
+  published verbatim with time, turns and cost.
+- Result by the sealed rule: won briefs 1, 5 and 6, tie 2 and 4, lost 3.
+  The threshold proposed before the runs, at least 5 won and none lost,
+  is not met. The maintainer then adopted 6 of 6 won, no tie, no loss;
+  this run reaches 3 of 6. Catches 36 of 36 with the skill against
+  32 of 36; false positives 1 against 5; mean time 77 s against 31 s,
+  mean cost at list price 0.48 against 0.14 USD.
+- Deviation: sixteen runs of the first launch hit the account's usage
+  limit and were void; the same harness reran them in sealed order after
+  the reset. Stated in the record.
+- tests/evals.md: the per-run and scoring tables filled from the record;
+  the frozen grids unchanged.
+- Register: the lost brief, the two ties, a landscape miss on mobile and
+  a form-fallback miss the baseline found, report format slips, and more
+  evidence for the report contract decision.
+- Agent trials: the skill loaded by itself in 18 of 18 with-skill runs
+  from prompts that never name it.
+
+## 2.0.3 — 2026-12-21
+
+Phase 1 of the reference mission, agent proofs, by Claude on
+branch `reference/claude-phase-1-agent-proofs`. No threshold changed, no
+rule added, no report field added: patch. One SKILL.md sentence makes the
+existing one-ID finding line explicit.
+
+- Agent trials: new register [docs/agent-trials.md](docs/agent-trials.md).
+  Claude Code 2.1.353 installed with the README command, prompt naming
+  only "with No More Ugly", blind against a grid sealed and committed
+  before the run: skill loaded by itself, 8 of 8 expected P0, 4 of 4
+  expected P1, 4 of 4 traps kept, one verdict on an element the grid
+  wrongly called compliant, published strict and corrected. Codex 0.179.0:
+  discovery of four install folders executed, model triggering not run.
+  Cursor not available. Files in
+  [docs/trials/2026-12-21-claude-code](docs/trials/2026-12-21-claude-code/README.md).
+- SKILL.md: one rule ID per finding line, two rules on one element take
+  two lines; a remark no card covers is not a finding. Both slips were in
+  the blind run; the rerun, not blind, kept the line format.
+- Install: both READMEs say what the one command creates
+  (`.agents/skills/no-more-ugly/`, a link per detected agent,
+  `skills-lock.json` with the commit) and add the `.agents/skills` paths
+  for Codex and Cursor; troubleshooting entry for an agent that reads
+  another folder.
+- Browser specification: NMU-004 measures only fields that take typed
+  text, as its card says; a must-pass checkbox fixture added; run 4
+  recorded.
+- External read-through: one-page protocol for the maintainer,
+  [docs/external-read-protocol.md](docs/external-read-protocol.md). No
+  reader simulated.
+- Register: Codex and Cursor state, NMU-044 card and browser test
+  disagreement, router discipline watch, report contract evidence, a P3
+  stale comment in the motion specification. Decisions stay with the
+  maintainer.
+
 ## 2.0.2 — 2026-12-18
 
 Audit patch from four independent audits of 2.0.1 compiled together. No

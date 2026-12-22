@@ -1,0 +1,8 @@
+Seal of the phase 4 replay protocol, committed before the first run.
+Author: Claude, Claude Code cloud session, branch reference/claude-phase-4-load.
+Arm b is commit 0757435; arm a is commit 2c7eab2.
+
+d084a622c415c85aeb3479cc23dc994e407718a29fc503273914b711b97ebb39  protocol.md
+5f402e106cf3afd990d0624b311bec963b833d0c594630dbc7c45cadbcb24a07  app.html (fixture of docs/trials/2026-12-21-claude-code)
+4d1e7a210db2619db40afd1de07cb5b158a9d15a917710e4967be7a4499a6ef3  grid.md as sealed in 05a5aac
+sealed 2026-12-21T20:25:28Z

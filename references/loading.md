@@ -23,13 +23,13 @@ When real progress stalls, a slow simulated ramp is allowed for perceived qualit
 - Visible start, about 8%.
 - Asymptotic slowdown, time constant about 4 seconds: roughly 26% at 1 s, 40% at 2 s, 60% at 4 s, 79% at 8 s: 8 + 82 × (1 − e^(−t/4)).
 - Cap at 90% until loading truly ends. Real progress always dominant, if real passes the ramp, follow real, itself capped at 90% before the end.
-- Never backwards. Frank completion at 100% only at real end, about 380 ms, then fade.
+- Never backwards. Frank completion at 100% only at real end, about 380 ms, then fade. This beat is guidance: its absence at a real end is not an NMU-011 finding; a 100% before the real end is.
 - Failure: immediate disappearance plus visible error. Never a fake 100%, never a frozen line.
 - Reduced motion: no animated ramp, real progress or static line, information in aria.
 
 ## Line under the header on mobile
 
-On mobile, prefer a fine line, about 2.5 px, full width on the bottom contour of the header, discreet track, contrasted accent fill, no layout shift, over a small ring that gets lost. On desktop a ring in the header is acceptable only if legible: minimum segment about 15% from the start, contrasted accent arc meeting 4.5:1 (NMU-003), visible track, stroke about 3 px at 20 px diameter, reserved slot so nothing moves. An invisible indicator is refused, see [rejection.md](rejection.md).
+On mobile, prefer a fine line, about 2.5 px, full width on the bottom contour of the header, discreet track, contrasted accent fill, no layout shift, over a small ring that gets lost. On desktop a ring in the header is acceptable only if legible: minimum segment about 15% from the start, contrasted accent arc, visible track, stroke about 3 px at 20 px diameter, reserved slot so nothing moves. An invisible indicator is refused, see [rejection.md](rejection.md).
 
 ## Transient failure
 

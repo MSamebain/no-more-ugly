@@ -14,13 +14,14 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 ## 2. Navigation and safe areas
 
 - [ ] Mobile side menu imposed? Refuse, propose bottom bar and More page.
-- [ ] `viewport-fit=cover` present? Safe-area insets on fixed bars, landscape included?
+- [ ] `viewport-fit=cover` present? Safe-area insets on fixed bars, landscape included? Focused control never entirely under a fixed or sticky bar?
+- [ ] Fixed bar or drawer: landscape opened at 667 × 320, every destination reached, nothing drawn over a control (NMU-023)?
 - [ ] Any target inside the home-indicator zone, or labels glued to the edge?
 - [ ] Veils or overlays able to intercept taps on menu items? Drag and drop active on touch?
 
 ## 3. Targets and density
 
-- [ ] Every target measured: at least 44 px on touch (NMU-001), 32 px primary and 24 px dense secondary on pointer (NMU-042). Navigation rows 46 to 52 px.
+- [ ] Every target measured: at least 44 px on touch (NMU-001), 32 px primary and 24 px dense secondary on pointer (NMU-042). Navigation rows 46 to 52 px, guidance, not a threshold.
 - [ ] Inputs at least 16 px on touch (NMU-004). Bottom-bar labels at least 11 px (NMU-021). Badges legible.
 - [ ] Density sized for the device, not desktop compressed. Long names truncate without overlap.
 
@@ -69,6 +70,6 @@ Blockers first, then majors, then polish. Measure, threshold, user consequence, 
 - [ ] Same-state evidence: before and after same data, filters, selection, viewport, theme; useful density counted.
 - [ ] Waivers read before judging: expired or useless waiver reported as failure, P0 waived still shown P0 with its expiry.
 
-## Report v2
+## Report v3
 
-Use the fixed fields from SKILL.md, in order: Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Review changes nothing, so Baseline after repeats Baseline before.
+Use the fixed fields from SKILL.md, in order: Skill, Verdict, Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Empty lists say `none`. Review changes nothing, so Baseline after repeats Baseline before.
