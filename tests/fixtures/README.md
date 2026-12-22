@@ -37,6 +37,8 @@ input::placeholder{color:inherit;opacity:1}
 - NMU-004, must still pass: compliant block plus `<input type="checkbox" aria-label="Fictional reminder" style="width:48px;height:48px">`; a checkbox takes no typed text, so its small computed font never fails NMU-004.
 - NMU-007: compliant block with `transition:opacity 301ms ease-out`.
 - NMU-023: compliant block with viewport meta without `viewport-fit=cover`.
+- NMU-023, focus hidden: compliant block plus `<header style="position:fixed;top:0;left:0;right:0;height:240px;background-color:inherit">Fictional header</header>` as the first child of `body`; every control sits under the header when focused, and must fail NMU-023 on the pointer viewport.
+- NMU-023, focus clear, must still pass: the same header with `body{padding-top:240px}`; nothing focused is hidden.
 - NMU-037, outline removed: compliant block with `*:focus{outline:none}`.
 - NMU-037, faint ring: compliant block with `*:focus-visible{outline:2px solid #dddddd}`.
 - NMU-037, custom control: compliant block with `.custom:focus-visible{outline:none}`; the custom checkbox is reached by Tab and must fail NMU-037.

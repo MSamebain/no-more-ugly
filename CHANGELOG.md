@@ -2,6 +2,31 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 2.5.0 — 2026-12-22
+
+Decisions of the maintainer on 2026-12-22, on Claude's recommendations,
+applied by Claude on branch `reference/claude-decisions`. Minor,
+announced: one rule's applicability widens. Report contract unchanged, v2.
+
+- NMU-023 also refuses a keyboard-focused control entirely hidden by a
+  fixed or sticky element, WCAG 2.4.11 AA cited for that clause. Index
+  line, card, page, FAQ, review and delivery checklists; the browser
+  specification checks it along the Tab walk, run 5 recorded. Why: the
+  skill recommends fixed bars; 2.4.11 names sticky headers and footers.
+- Governance: at least one released minor version between deprecation
+  and retirement, confirmed. Issue templates for rule proposals and false
+  refusals added; the YAML criterion form retired.
+- NMU-041: Interaction to Next Paint not adopted, with its reason on the
+  page; card unchanged.
+- CITATION.cff, SECURITY.md and CODE_OF_CONDUCT.md added; "pure Markdown"
+  read as nothing in the repository executes. CITATION.cff joins the
+  version carriers checked before a release.
+- Loaded words, `LC_ALL=C wc -w`: rule index 1,180 to 1,186; review
+  checklist 796 to 806; delivery checklist 1,239 to 1,249.
+- Register: five decision rows closed into History; two maintainer
+  gestures added to the showcase, labels and private vulnerability
+  reporting.
+
 ## 2.4.0 — 2026-12-21
 
 Improvement lot after phase 7, by Claude on branch

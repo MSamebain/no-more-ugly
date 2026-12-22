@@ -27,7 +27,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 ## Mobile and installed web app
 
-- [ ] `viewport-fit=cover` present. Safe areas top, bottom, sides on every fixed bar.
+- [ ] `viewport-fit=cover` present. Safe areas top, bottom, sides on every fixed bar. No focused control entirely under a fixed or sticky bar.
 - [ ] Bottom bar compact, buttons fully above the home indicator, labels at least 11 px (NMU-021), badges legible.
 - [ ] Main screens and creation in one tap. Taps counted before and after, reported.
 - [ ] Visible back, permanent screen title, readable active state.

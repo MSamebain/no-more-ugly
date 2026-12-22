@@ -2,7 +2,7 @@
 
 Short answers to the refusals people meet first. Each one gives the
 threshold as the [rule index](../references/rejection.md#card-index)
-holds it in 2.4.0, when the rule does not apply, and the rule's page,
+holds it in 2.5.0, when the rule does not apply, and the rule's page,
 where its source, reason and fictional cases live. Where an answer and the
 index differ, the index holds.
 
@@ -60,6 +60,12 @@ written since 1.4.0. A token no visible text uses is debt, not a verdict.
 against its surroundings, [NMU-037](rules/NMU-037.md), measured along the
 real Tab sequence. A screen with no keyboard-focusable control in scope is
 outside it.
+
+**My sticky header hides the field I tab to.** A fixed or sticky element
+may not entirely hide a keyboard-focused control,
+[NMU-023](rules/NMU-023.md), WCAG 2.4.11 AA, since 2.5.0. Setting
+`scroll-padding-top` to the header height is one correction. A page with no
+fixed bar and no sticky element is outside it.
 
 **Priority is shown by colour.** State, priority, error and progress may
 not rest on colour alone, [NMU-040](rules/NMU-040.md); text or an icon

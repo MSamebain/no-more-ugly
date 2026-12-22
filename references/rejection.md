@@ -28,7 +28,7 @@ One line per rule: ID, title, severity, threshold, card file. Read the card file
 - NMU-020 — Blocking secondary loading — P1 — Useful screen first; comments on demand. [Card](cards/NMU-020.md)
 - NMU-021 — Bottom-bar legibility — P1 — Labels at least 11 px; counters legible; no compressed desktop density. [Card](cards/NMU-021.md)
 - NMU-022 — Touch hover/drag — P1 — No hover-only/HTML5 drag touch. [Card](cards/NMU-022.md)
-- NMU-023 — Safe areas — P1 — Fixed bars respect safe-area insets; content not hidden. [Card](cards/NMU-023.md)
+- NMU-023 — Safe areas — P1 — Fixed bars respect safe-area insets; content not hidden; a focused control never entirely hidden. [Card](cards/NMU-023.md)
 - NMU-024 — Illustration standard — P1 — Human refusal or written asset standard decides. [Card](cards/NMU-024.md)
 - NMU-025 — Desktop journey — P1 — Keyboard journey, focus return, drag alternative, counted selection. [Card](cards/NMU-025.md)
 - NMU-026 — Forms — P1 — Visible labels; repairable errors; values kept; ambiguity shown. [Card](cards/NMU-026.md)

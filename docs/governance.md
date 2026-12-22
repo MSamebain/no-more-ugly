@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-21, in 2.4.0, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 2.5.0, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -38,7 +38,7 @@ None is deprecated or retired.
 | Proposed to active, a new ID | Minor, announced, motivated | 1.4.0 added NMU-037 to NMU-045 |
 | Threshold, severity or applicability changed | Minor, announced, motivated, a history row on the rule page | 2.1.0 changed NMU-011 applicability |
 | Active to deprecated | Minor, announced, with the reason and the replacement | None yet |
-| Deprecated to retired | Minor, at the earliest one released minor version after deprecation; this delay is proposed by this page, for the maintainer to confirm | None yet |
+| Deprecated to retired | Minor, at the earliest one released minor version after deprecation; delay confirmed by the maintainer on 2026-12-22 | None yet |
 | Card or page reworded, same meaning | Patch; a minor when it restructures what the agent loads or the rule pages | 2.0.1, a patch: sentences where an ID had replaced a number reworded; 2.3.0 card split, a minor |
 | Report format changed | Major, with a written migration, see the [report specification](report-spec.md#compatibility-rule) | 2.0.0 |
 
@@ -48,6 +48,7 @@ release notes, as CONTRIBUTING.md asks for card changes.
 
 ## Proposing a rule
 
+Open an issue with the [rule proposal template](../.github/ISSUE_TEMPLATE/rule-proposal.md).
 A proposal holds the same parts as an active rule, and the evidence that
 it refuses what it should and nothing else.
 
@@ -82,6 +83,7 @@ accepted or refused, with its reason.
 
 ## Reporting a false refusal
 
+Open an issue with the [false refusal template](../.github/ISSUE_TEMPLATE/false-refusal.md).
 A false refusal is a finding the skill wrote where the rule does not
 apply, or a severity it should not carry. It is the costliest failure of
 a refusal tool, and the one this process exists to catch.
@@ -110,8 +112,9 @@ so old reports and links still resolve.
 ## Decision log
 
 Decisions read from the changelog and the register. Versions after 2.0.2
-exist on review branches, `reference/claude-phase-*` and
-`reference/claude-improvements`, and wait for the
+exist on review branches, `reference/claude-phase-*`,
+`reference/claude-improvements` and `reference/claude-decisions`, and wait
+for the
 maintainer's merge; until then they are proposals, recorded as such.
 
 | Date | Version | Decision | Motivation | Where |
@@ -124,6 +127,12 @@ maintainer's merge; until then they are proposals, recorded as such.
 | 2026-12-21 | none | Eval success threshold adopted by the maintainer: 6 briefs of 6 won, no tie, no loss | Phase 2 proposal labelled "proposed"; reached 3 of 6, then not reached in round 2 | [Register](known-gaps.md), row Evals |
 | 2026-12-21 | 2.2.0, proposed | Source lines of NMU-013 and NMU-039 end with "NMU, assumed"; model name removed from two trial files at the maintainer's request | The source said less than the card; mission rule on model identifiers | [Release notes](releases/v2.2.0.md) |
 | 2026-12-21 | 2.3.0, proposed | Rule index plus one card file per ID, wording unchanged | 3,199 fewer words loaded on each route with no card read | [Load budget](load-budget.md) |
+| 2026-12-22 | 2.5.0, proposed | At least one released minor version between a rule's deprecation and its retirement | Confirmed by the maintainer, as proposed in 2.3.2; no rule retires by surprise | [Transitions](#transitions-and-versions) |
+| 2026-12-22 | 2.5.0, proposed | Issue templates for rule proposals and false refusals added; YAML form retired | The form asked neither for applicability nor for impact on false refusals | [Issue templates](#issue-templates) |
+| 2026-12-22 | 2.5.0, proposed | NMU-023 also refuses a keyboard-focused control entirely hidden by a fixed or sticky element, citing WCAG 2.4.11 AA | The skill recommends fixed bars; 2.4.11 names sticky headers and footers | [NMU-023](rules/NMU-023.md) |
+| 2026-12-22 | none | Interaction to Next Paint not adopted in NMU-041 | Measured on real interactions; an agent reviewing a folder has none to read | [NMU-041](rules/NMU-041.md) |
+| 2026-12-22 | 2.5.0, proposed | CITATION.cff added; "pure Markdown" read as: the skill is Markdown and nothing in the repository executes; no plugin marketplace manifest for now | GitHub's citation button; a data file runs nothing | [CITATION.cff](../CITATION.cff) |
+| 2026-12-22 | 2.5.0, proposed | SECURITY.md and CODE_OF_CONDUCT.md added, short, each naming its channel and promising no response time | GitHub's community profile; both commit the maintainer, so both stay minimal | [SECURITY.md](../SECURITY.md) |
 
 ### Waiting for a decision
 
@@ -134,85 +143,18 @@ exceptions; exceptions of other sourced cards; NMU-010 indicator contrast;
 NMU-044 card and test; landscape on the mobile route; form fallback; card
 files skipped before citing; archetype risks on review; browser
 specification sampling; README visual value; the eval rule for delivery
-and the round 3 proposal; focus hidden by fixed bars, WCAG 2.4.11; INP in
-NMU-041; files that are not Markdown; community files; the two choices of
-this page, below the lifecycle table and in the register row "Governance,
-choices to confirm".
+and the round 3 proposal. Focus hidden by fixed bars, INP, files that are
+not Markdown, community files and this page's two choices were decided on
+2026-12-22, listed above.
 
-## Draft issue templates, waiting for validation
+## Issue templates
 
-The mission adds issue templates to `.github/ISSUE_TEMPLATE/` only once
-the maintainer validates them. Until then they are drafts, here, so they
-can be read and changed. Once validated, each block becomes its own file
-under the name given, and the register row "Governance, choices to
-confirm" closes.
-
-`.github/ISSUE_TEMPLATE/rule-proposal.md`
-
-````markdown
----
-name: Rule proposal
-about: Propose a new rule or a threshold change, with proof
-title: "[Rule] "
-labels: ["rule-proposal"]
----
-
-Read [docs/governance.md](https://github.com/MSamebain/no-more-ugly/blob/main/docs/governance.md#proposing-a-rule) first.
-Fictional or anonymised data only: no client name, no real account, no
-uncleaned capture.
-
-## The rule
-
-- Title:
-- Threshold:
-- Severity, P0 to P3:
-- Source, a standard with criterion and level, or "NMU, assumed" with its method:
-- Method of measure:
-
-## Evidence
-
-Before and after, same screen, same data, numbers on both sides.
-
-## Applies when / does not apply when
-
-## One correction
-
-## Test
-
-A test specification block, or a manual retest with its gesture.
-
-## Impact on false refusals
-
-Compliant elements of the sealed grids in docs/cases, docs/evals and
-docs/trials that this rule would refuse, listed. Zero, or the reason.
-
-## Exceptions
-
-Each with its reason and cap.
-````
-
-`.github/ISSUE_TEMPLATE/false-refusal.md`
-
-````markdown
----
-name: False refusal
-about: The skill refused something the rule does not cover
-title: "[False refusal] NMU-0"
-labels: ["false-refusal"]
----
-
-Read [docs/governance.md](https://github.com/MSamebain/no-more-ugly/blob/main/docs/governance.md#reporting-a-false-refusal) first.
-Fictional or anonymised data only.
-
-## The report line, as written
-
-## Rule ID and its card
-
-Quote "Applies when" and "Does not apply when" from references/cards/<ID>.md.
-
-## Why this surface is on the wrong side
-
-## Smallest fictional reproduction
-
-## Skill version or commit reviewed
-````
+Two Markdown templates, added in 2.5.0 once the maintainer validated them
+on 2026-12-22: [rule proposal](../.github/ISSUE_TEMPLATE/rule-proposal.md)
+asks for every part listed in "Proposing a rule", impact on false refusals
+included; [false refusal](../.github/ISSUE_TEMPLATE/false-refusal.md) asks
+for what "Reporting a false refusal" lists. The YAML form
+`rejection-criterion.yml`, which asked neither for applicability nor for
+false refusals, is retired. Each template sets a label, `rule-proposal` or
+`false-refusal`; the maintainer creates both labels, a gesture listed in
+[repository-showcase.md](repository-showcase.md#labels).

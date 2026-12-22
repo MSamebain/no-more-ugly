@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Governance
+    url: https://github.com/MSamebain/no-more-ugly/blob/main/docs/governance.md
+    about: How a rule is proposed, changed, deprecated and retired, and what a proposal must prove.
   - name: Contributing guide
     url: https://github.com/MSamebain/no-more-ugly/blob/main/CONTRIBUTING.md
     about: Read before proposing a criterion or threshold change.

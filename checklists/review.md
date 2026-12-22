@@ -14,7 +14,7 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 ## 2. Navigation and safe areas
 
 - [ ] Mobile side menu imposed? Refuse, propose bottom bar and More page.
-- [ ] `viewport-fit=cover` present? Safe-area insets on fixed bars, landscape included?
+- [ ] `viewport-fit=cover` present? Safe-area insets on fixed bars, landscape included? Focused control never entirely under a fixed or sticky bar?
 - [ ] Any target inside the home-indicator zone, or labels glued to the edge?
 - [ ] Veils or overlays able to intercept taps on menu items? Drag and drop active on touch?
 

@@ -19,7 +19,7 @@ waiting for a maintainer decision under
 
 ## Terms
 
-- **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 from 1.4.0 to 2.4.0. The
+- **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 from 1.4.0 to 2.5.0. The
   [rule index](../references/rejection.md#card-index) gives each one its
   title, severity and threshold; its card file gives source, method,
   applicability and examples; its [page](rules/README.md) explains it.

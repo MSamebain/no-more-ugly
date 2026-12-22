@@ -2,7 +2,7 @@
 
 > A UI and UX product design skill for AI agents. Refuse unproven product UI and UX.
 
-Pure Markdown skill, version 2.4.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
+Pure Markdown skill, version 2.5.0. Zero script, zero hook, zero telemetry, zero network; static illustrations in the README, nothing executes. Terrain: daily product UI and UX, mobile and installed web apps first, desktop product, forms and dense dashboards, landing and brand under the brand's direction.
 
 Ten non-negotiable rules, in short: remake below blocker thresholds; measure, never estimate; classify A, B or C before coding; STOP on missing decisions, never invent; route intention to one verb and at most three references; triple proof per finding or hypothesis, a suspicion never raises severity; same-state before-and-after, density counted; baseline never worsened, waivers with expiry; keyboard instant, daily gestures within 300 ms (NMU-007), feedback at the gesture and never an early success, loading honest; no measured report, no delivery, Not reviewed written.
 
@@ -43,9 +43,10 @@ Verbs, four maximum: review, refuse, mobile, prove. Findings: `file:line — NMU
 - [Rule pages](docs/rules/README.md): one page per rule for human readers, not loaded by the skill; source checked against the published standard, reason, fictional cases that pass, fail and do not apply, exceptions, test, history.
 - [Eval round 3 proposal](docs/evals/round-3-proposal.md): proposed, not sealed, not run; would measure remake, already good and ship against the absence of the skill, with blind re-grading.
 - [Documentation index](docs/README.md): every page for people, grouped by use, proof and governance.
+- [Security](SECURITY.md), [code of conduct](CODE_OF_CONDUCT.md), [citation](CITATION.cff): what to report and where, community rules, how to cite a version.
 - [Known gaps before sharing](docs/known-gaps.md): open blockers, nothing claimed that did not happen.
 - [Credits](CREDITS.md): inspirations, licences, ideas retained and not retained, verification dates.
 
 ## Limits
 Not a component library, style generator, detector, hook or CLI. Not a brand-identity generator. Proof breadth today: one product, one day, stated plainly; desktop, forms, dashboards and landing references ship without a worked prove case yet. Install and triggering state: see docs/known-gaps.md, the single source; not recopied here.
-Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.4.0.
+Counts: 10 rules, 4 verbs, 13 archetypes, 45 rule IDs, 45 card files, 45 rule pages, version 2.5.0.

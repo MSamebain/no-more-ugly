@@ -28,7 +28,10 @@ light and dark:
   viewport until it returns to the first stop or ends, custom controls
   included, indicator present and at least 3:1 against its surroundings
   (NMU-037);
-- `viewport-fit=cover` in the viewport meta: NMU-023.
+- `viewport-fit=cover` in the viewport meta, and, along that Tab walk, no
+  focused control entirely hidden behind a fixed or sticky element: five
+  points of its box, centre and corners, all topped by such an element
+  (NMU-023, WCAG 2.4.11).
 
 Every check is soft: one run lists every failure, not only the first.
 Threshold values are canonical in
@@ -201,8 +204,15 @@ for (const vp of VIEWPORTS) {
             if (!el || el === document.body) return null;
             const cs = getComputedStyle(el);
             const signature = N.signature(el);
+            // NMU-023, WCAG 2.4.11: entirely hidden when the centre and the
+            // four inner corners of the focused box are all topped by a
+            // fixed or sticky element that is neither it nor its ancestor.
+            const r = el.getBoundingClientRect();
+            const bar = (o) => { for (let n = o; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
+            const hidden = r.width > 0 && r.height > 0 && [[0.5, 0.5], [0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]]
+              .every(([a, b]) => { const top = document.elementFromPoint(r.left + a * r.width, r.top + b * r.height); return !!top && !el.contains(top) && !top.contains(el) && bar(top); });
             // 'auto' is the browser's own two-tone ring: visible on light and dark.
-            if (cs.outlineStyle === 'auto') return { label: N.label(el), signature, auto: true };
+            if (cs.outlineStyle === 'auto') return { label: N.label(el), signature, hidden, auto: true };
             let color = null;
             if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) color = N.parse(cs.outlineColor);
             else if (cs.boxShadow !== 'none') color = N.parseAll(cs.boxShadow).at(-1) || null;
@@ -211,12 +221,13 @@ for (const vp of VIEWPORTS) {
               const a = color.a * N.opacity(el);
               return v * a + around[j] * (1 - a);
             }) : null;
-            return { label: N.label(el), signature, color: rendered, around };
+            return { label: N.label(el), signature, hidden, color: rendered, around };
           });
           if (!f) { if (seen.size) { completed = true; break; } unmeasured++; continue; }
           if (seen.has(f.signature)) { completed = f.signature === first; break; }
           if (!first) first = f.signature;
           seen.add(f.signature);
+          expect.soft(f.hidden, `NMU-023 focus entirely hidden by a fixed or sticky element ${f.label}`).toBe(false);
           if (f.auto) continue;
           expect.soft(f.color, `NMU-037 focus indicator visible ${f.label}`).not.toBeNull();
           if (f.color) expect.soft(ratio(f.color, f.around), `NMU-037 focus contrast ${f.label}`).toBeGreaterThanOrEqual(3);
@@ -267,6 +278,10 @@ rendered measures at two viewports and nothing more:
 - **Names.** The accessible name is approximated from `aria-label`,
   `aria-labelledby`, labels, text, image `alt` and `title`; a screen reader
   retest settles it.
+- **Hidden focus.** NMU-023 focus is checked on the pointer viewport only,
+  where the Tab walk runs, at five points of the focused box; a control
+  hidden between those points, or behind a non-modal dialog that is not
+  fixed or sticky, needs a keyboard retest by eye.
 - Installed-app safe areas, real finger taps, announcements and human
   perception stay human retest.
 
@@ -335,3 +350,19 @@ that take typed text, as its card says; 2.0.2 also failed checkboxes.
 | NMU-001, NMU-003 with opacity and placeholder, NMU-004, NMU-007, NMU-023, NMU-037 three variants, NMU-042, NMU-044, NMU-045 | Each fails on its ID, values identical to run 3 where run 3 recorded one |
 | Review example app | Fail, same rule and element pairs as run 2 |
 | Agent trial app, [2026-12-21](../docs/trials/2026-12-21-claude-code/README.md) | Fail on NMU-001, NMU-003, NMU-004 on the quantity field only, NMU-007, NMU-023, NMU-044; the 2.0.2 specification also failed NMU-004 on its two checkboxes |
+
+**Run 5, 2026-12-22, 2.5.0 specification (above):** Node v22.23.5,
+Playwright 1.63.0, Chromium 158.0.8127.88, fixtures from
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository. Change since run 4: along the Tab walk, a focused
+control whose five sampled points are all topped by a fixed or sticky
+element fails NMU-023, WCAG 2.4.11. Only the fixtures that reach the
+changed code were run.
+
+| Fixture | Result, 2.5.0 specification |
+|---|---|
+| Compliant | Pass, 4 of 4 contexts |
+| NMU-023, focus hidden | Fail, NMU-023, all four Tab stops entirely hidden, pointer light and dark |
+| NMU-023, focus clear, must pass | Pass, 4 of 4 contexts |
+| NMU-023, `viewport-fit` absent | Fail, NMU-023, 4 of 4 contexts, as run 4 |
+| NMU-037 outline removed, faint ring, custom control | Each fails on NMU-037 as in run 4: no indicator on three stops; 1.36:1, light only; custom checkbox without indicator |

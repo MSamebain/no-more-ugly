@@ -44,9 +44,9 @@ design-guidelines
 GitHub, Releases, "Draft a new release". Only once the review branches
 are merged into `main`, on the merge commit:
 
-- Tag: `v2.4.0`, created on publish, target `main`
-- Title: `No More Ugly v2.4.0 — Refuse unproven product UI and UX`
-- Notes: copy [releases/v2.4.0.md](releases/v2.4.0.md) whole
+- Tag: `v2.5.0`, created on publish, target `main`
+- Title: `No More Ugly v2.5.0 — Refuse unproven product UI and UX`
+- Notes: copy [releases/v2.5.0.md](releases/v2.5.0.md) whole
 - Set as the latest release: yes
 - Set as a pre-release: no
 - If more versions are merged first, use the version that SKILL.md
@@ -83,6 +83,28 @@ Remove the default categories not in this table. Rule proposals and
 false refusals stay in issues, as [governance](governance.md) says,
 because each needs a decision recorded in the log.
 
+## Labels
+
+Issues, Labels, "New label", twice. The issue templates of 2.5.0 apply
+them; GitHub's documentation does not say what a template does with a
+label that does not exist, so create both first:
+
+| Name | Description |
+|---|---|
+| `rule-proposal` | A new rule or a threshold change, with proof |
+| `false-refusal` | The skill refused something its rule does not cover |
+
+The label `criterion` of the retired YAML form can stay for old issues.
+
+## Private vulnerability reporting
+
+Settings, then in the sidebar section "Security and quality", Advanced
+Security; to the right of "Private vulnerability reporting", "Enable".
+[SECURITY.md](../SECURITY.md) sends reporters there; until it is on, they
+fall back to an issue asking for a private channel. Path read on
+2026-12-22 in GitHub's documentation, "Configuring private vulnerability
+reporting for a repository".
+
 ## Trust signals already in the repository
 
 - MIT licence detected by GitHub.
@@ -90,6 +112,8 @@ because each needs a decision recorded in the log.
 - Quick start at the top of both READMEs, then install paths per agent.
 - A FAQ for refused screens and a factual positioning page.
 - Report specification and governance, with a decision log.
-- Pure Markdown skill, zero script, zero hook, zero telemetry, zero network.
+- Pure Markdown skill, zero script, zero hook, zero telemetry, zero network; nothing in the repository executes.
+- CITATION.cff, which turns on GitHub's "Cite this repository"; SECURITY.md and a code of conduct, both short.
+- Issue templates for rule proposals and false refusals.
 - Credits and inspirations with licences.
 - Contribution by proven rejection criterion, not opinion.

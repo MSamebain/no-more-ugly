@@ -20,8 +20,10 @@ licences and the ideas credited from them are in [CREDITS.md](../CREDITS.md).
 - **Covers five terrains** with a fictional case each, and one lived
   case for mobile: [terrain cases](cases/README.md).
 - **Pure Markdown.** No script, hook, telemetry or network call in the
-  skill. Browser test specifications are blocks you copy into your own
-  project and run there: [tests](../tests/README.md).
+  skill; nothing in the repository executes, its two data files included,
+  GitHub's issue configuration and CITATION.cff. Browser test
+  specifications are blocks you copy into your own project and run there:
+  [tests](../tests/README.md).
 
 ## What it does not do
 

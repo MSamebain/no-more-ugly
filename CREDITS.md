@@ -27,7 +27,7 @@ Checked against the published texts on 2026-12-21; each rule page in
 [docs/rules](docs/rules/README.md) quotes the passage it relies on.
 
 - **WCAG 2.2** (W3C): text contrast 4.5:1 (1.4.3), non-text and focus
-  contrast 3:1 (1.4.11), target size 44 px (2.5.5, AAA) and 24 px (2.5.8,
+  contrast 3:1 (1.4.11), focus not entirely hidden (2.4.11, AA), target size 44 px (2.5.5, AAA) and 24 px (2.5.8,
   AA), use of colour (1.4.1), reflow at 320 px and 200% (1.4.10, 1.4.4),
   dragging alternative (2.5.7), status messages (4.1.3).
 - **Apple Human Interface Guidelines**: a button hit region of at least
