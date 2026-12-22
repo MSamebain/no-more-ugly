@@ -55,7 +55,8 @@ rereads is decoration.
 
 ## Lessons from corrections
 
-Every human correction becomes a dated line here, same day:
+Every human correction becomes a dated line here, same day, with the
+user's consent:
 
 ```md
 - 2026-12-18 — Refused: loading ring at 0% arc, 1.34:1, read as a pale

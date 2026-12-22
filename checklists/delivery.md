@@ -71,8 +71,8 @@ Before delivering interface work. Every box is observable or measurable. A box t
 - [ ] Typecheck clean, or baseline count stated and not worsened.
 - [ ] Full relevant test suite run, result with numbers. A failing test is reported, never hidden behind a build that passes.
 - [ ] Lint compared to the pre-existing baseline count. New lint debt from this lot: zero, or registered with its fix.
-- [ ] The refusal is tested as much as the success: invalid input refused, past date refused, unauthorised action refused, ambiguous match shown ambiguous. Tests that only certify the happy path have certified failures before.
-- [ ] Deployed verification when local proves nothing: preview URL checked, Lighthouse mobile performance at least 80 and accessibility at least 90 measured on the deployed preview, installed shell and safe areas stated as verified or not verified.
+- [ ] The refusal is tested as much as the success, locally and on fictional data: invalid input refused, past date refused, unauthorised action refused, ambiguous match shown ambiguous. Tests that only certify the happy path have certified failures before.
+- [ ] Deployed verification when local proves nothing and a preview exists; ask before deploying one: preview URL checked, Lighthouse mobile performance at least 80 and accessibility at least 90 measured on the deployed preview, installed shell and safe areas stated as verified or not verified.
 - [ ] Gap register updated: gaps before, gaps after, exceptions justified on the spot and bounded, fixed gaps moved to history with their commit.
 - [ ] Waivers carry rule ID, reason, scope, cap, test, owner and expiry; expired or no-longer-masking waivers removed or reported as failures; waiver count stated in the report headline.
 - [ ] Intent gate written before building: job, archetype risks cited, direction five lines validated where open, what will be proven and what stays not verified. Already good stated plainly, no compulsive redesign.
