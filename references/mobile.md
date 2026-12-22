@@ -14,7 +14,7 @@ Every module gets a written class before interface code. The class decides which
 
 Rules:
 
-- The class is stated in the delivery report, per module touched. Unsettled class: STOP and ask, with a recommendation.
+- The class is stated in the delivery report, per module touched. Unsettled class: STOP and ask, with a recommendation; ordered to redo or create, take the strictest plausible one, written `assumed`.
 - A B or C screen still owes safe areas, legible type, 44 px targets (NMU-001) and a visible way back. Degraded never means careless.
 - Promoting B to A is a product decision with its own proof loop, not a responsive accident.
 

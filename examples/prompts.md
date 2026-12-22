@@ -14,6 +14,10 @@ One prompt per capability. Point your agent at this skill first, then say the ve
 
 > Refuse what fails on this screen. Fix blockers and majors inside the authorised scope, never change business rules, re-verify every touched criterion, and report before and after with numbers, exceptions and limits.
 
+## Redo a screen
+
+> Redo this screen with No More Ugly. Compare two or three directions that differ in structure, recommend one and build it, then give before and after with numbers.
+
 ## mobile
 
 > Make this daily mobile product with No More Ugly. No side menu. Bottom bar and More page, real safe areas in installed web app mode, creation in one tap, taps counted before and after, toast above the bar, nothing hidden at the bottom of lists.

@@ -4,9 +4,9 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 ## Before the screen: classification, baseline, STOP
 
-- [ ] Module classified A, B or C in writing before coding. Unsettled: STOP plus question, never invented.
+- [ ] Module classified A, B or C in writing before coding. Unsettled: STOP plus question; ordered to redo or create, strictest plausible class written `assumed`.
 - [ ] Baseline recorded before touching: typecheck, test suite, lint count, known gaps. Delivery proves it did not worsen it.
-- [ ] Open direction shown as comparable proposals in a lab or preview, reported before correcting. No single silent guess delivered.
+- [ ] Open direction or remake: two or three directions compared, different in structure, one recommended. No single silent guess delivered.
 - [ ] Missing decision, data, naming, permission or brand call: STOP plus question with recommendation and options. Nothing invented.
 
 ## Blockers

@@ -17,7 +17,7 @@ Refuse unproven product UI and UX. Below a blocker threshold, remake the screen 
 
 1. Below a blocker threshold, remake. Never decorate a failing screen.
 2. Measure, never estimate: contrast, targets, taps, durations, counts.
-3. Classify A, B or C before coding. Unsettled: STOP and ask.
+3. Classify A, B or C before coding. Unsettled: STOP and ask; ordered to redo or create, assume and say so.
 4. Missing decision: STOP plus question, recommendation, implication, options. Never invent.
 5. Load at most three references, routed by intention.
 6. Finding = triple proof: rule, applicability on this surface, one correction. Otherwise hypothesis. Suspicion never raises severity.
@@ -46,7 +46,7 @@ Missing product, brand, business, naming, data, permission, price, legal or clas
 | Intention | Verb | References |
 |---|---|---|
 | Audit screen | `review` | rejection + surface + states |
-| Remake failures | `refuse` | rejection + surface + delivery checklist |
+| Fix, redo, remake | `refuse` | rejection + surface + delivery checklist |
 | Daily mobile | `mobile` | mobile + rejection + loading or animation |
 | Prove delivery | `prove` | delivery checklist + rejection + surface |
 | Landing/brand | `review`, then `refuse` if authorised | landing-brand + design-context + rejection |
@@ -63,13 +63,13 @@ Host product context is read before judging and does not count against three; no
 
 ## Loop
 
-1. Intent gate when direction is open: job, archetype and risks, five-line direction, one bold place, proof plan. Stop for validation. Already good: say so, at most three refinements, do not redesign.
+1. Open direction, screen to redo, new screen or landing: job, archetype and risks, proof plan, then two or three directions, three lines each: structure, one bold place, cost. They differ in structure or main gesture, not in colour or wording. Recommend one and say why. Ordered to redo or create: build it, on the strictest plausible class written `assumed`, which alone never makes the verdict ESCALATE; stop only for a missing brand, price, legal, permission or business fact. No such order: stop for validation. Already good: say so, at most three refinements, do not redesign.
 2. Classify and record baseline before touching: typecheck, tests, lint, gaps, measures.
 3. Implement only authorised scope; never change business rules silently.
 4. Verify applicable cards; fix touched blockers and majors in same lot.
 5. Report: every final report carries the whole v3 block below, whatever prose goes around it. Never claim browser, phone, install or user test not done.
 
-Open direction means lab proposals to compare, not one silent guess. Existing debt is named, counted, scheduled; new gap from your lot is failure of your lot.
+Existing debt is named, counted, scheduled; new gap from your lot is failure of your lot.
 
 ## Classification
 
@@ -77,7 +77,7 @@ Open direction means lab proposals to compare, not one silent guess. Existing de
 - **B degraded consultation:** read and light actions mobile; heavy editing desktop, stated plainly with useful summary.
 - **C desktop assumed:** explicit mobile screen and read-only summary where possible; never shrunk desktop.
 
-Class is a product decision. Unsettled class: STOP. Detail: [mobile](references/mobile.md).
+Class is a product decision. Detail: [mobile](references/mobile.md).
 
 ## Surface rules, by reference
 

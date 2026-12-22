@@ -123,7 +123,8 @@ The separator inside a Findings or Hypotheses line is a space, an em dash
 - **Allowed values:** `A` fully mobile, `B` degraded consultation, `C`
   desktop assumed, with a short gloss, or one class per screen or module
   when they differ. Class is a product decision: when it is unsettled, the
-  agent stops and asks; it never invents one.
+  agent stops and asks. Since 3.2.0, ordered to redo or create, it takes the
+  strictest plausible class and says so in the gloss: `A, assumed`.
 - **Valid:** `Classification: C, desktop assumed, pointer only`
 - **Invalid:** `Classification: responsive` (not a class; settles nothing
   about which gestures must work on a phone).

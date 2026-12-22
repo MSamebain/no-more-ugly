@@ -92,9 +92,10 @@ repaired, reduced motion on, slow network, zoom 200%. Report measures and
 what was not verified. The brand chose the direction; the page still has
 to prove it.
 
-## Direction in five lines, then stop
+## Two or three directions, five lines each
 
-Before passes, the direction fits in five lines, shown and validated:
+Before passes, each direction fits in five lines. They differ in
+structure or signature, not in palette alone:
 
 1. Product: what it is, for whom, in plain words.
 2. Character: three words the brand would defend.
@@ -102,4 +103,4 @@ Before passes, the direction fits in five lines, shown and validated:
 4. Colour moments: where colour speaks, and where it stays silent.
 5. Signature detail: the one detail a competitor cannot reuse without looking like a copy.
 
-Then stop for validation. Passes follow in order: structure, type, colour, motion, proof. If the page already passes its thresholds and carries its claims, say already good, propose at most three refinements, and do not redesign (NMU-034).
+Recommend one. Ordered to create or redo, build it; without that order, or without any brand source, stop for the choice. Passes follow in order: structure, type, colour, motion, proof. If the page already passes its thresholds and carries its claims, say already good, propose at most three refinements, and do not redesign (NMU-034).
