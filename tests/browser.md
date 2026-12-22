@@ -124,7 +124,7 @@ const HELPERS = `
     label(el) {
       const id = el.id ? '#' + el.id : '';
       const cls = typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '';
-      return el.tagName.toLowerCase() + id + cls + ' "' + (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().slice(0, 30) + '"';
+      return el.tagName.toLowerCase() + id + cls + ' "' + (el.innerText || (el.matches('input[type=submit],input[type=button],input[type=reset]') ? el.value : '') || el.getAttribute('aria-label') || '').trim().slice(0, 30) + '"';
     },
     signature(el) {
       const parts = [];
@@ -433,7 +433,7 @@ both versions.
 | Compliant; NMU-004 checkbox; NMU-023 focus clear, must pass | Pass, runs 4 and 5 | Pass, 4 of 4 contexts each |
 | Every other variant | Fails on its ID, runs 3 to 5 | Fails on its ID, same values |
 
-**Run 7, 2026-12-22, 3.1.0 specification (above):** Node v22.24.0,
+**Run 7, 2026-12-22, 3.1.0 specification:** Node v22.24.0,
 Playwright 1.63.0, Chromium 159.0.8154.112, every fixture of
 [fixtures/README.md](fixtures/README.md) and the two
 [terrain case](../docs/cases/README.md) screens, on both versions, in a
@@ -455,3 +455,10 @@ ready selector or declare a pointer-only screen.
 The AI screen passes because its eight expected defects live in states
 this specification does not reach; a pass here is not a pass of the
 screen.
+
+**Run 8, 2026-12-22, 3.2.0 specification (above):** same versions as run
+7. Change: a failure message no longer copies the value of a field, which
+could hold a password or a token; only the text of input buttons is read.
+The 26 fixtures give the same passes and failures. A short field holding
+a fictional value fails NMU-001 as before; its value is in the 3.0.2
+message, and no longer in this one.

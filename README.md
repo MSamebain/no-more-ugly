@@ -126,6 +126,8 @@ The skill is pure Markdown. Zero script, zero hook, zero telemetry, zero network
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
+That installs the current default branch. To pin what you reviewed, add its commit: `npx skills add MSamebain/no-more-ugly#<commit> --skill no-more-ugly`, then compare the SHA-256 given in the release notes.
+
 Honest state lives in one place only: [docs/known-gaps.md](docs/known-gaps.md) records install and triggering proof, open blockers and waivers; this README does not recopy that state. The installer is a third-party tool with its own policies; this repository sends nothing.
 
 - **What the one command creates, in a project:** the whole folder in `.agents/skills/no-more-ugly/`, a link to it for each agent the installer detects (for Claude Code, `.claude/skills/no-more-ugly/`), and `skills-lock.json` with the installed commit. Agents checked, with versions and dates: [docs/agent-trials.md](docs/agent-trials.md).

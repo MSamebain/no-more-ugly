@@ -4,7 +4,7 @@ Canonical rule index, loaded at every route. Threshold values live in this index
 
 ## Card index
 
-One line per rule: ID, title, severity, threshold, when it applies and when it does not, card file. Both applicability texts are the card's, word for word: check them against the element before writing a finding. Read the card file before citing the ID; a card file holds no threshold.
+Both applicability texts are the card's, word for word: check them against the element before writing a finding. Read the card file before citing the ID; a card file holds no threshold.
 
 - NMU-001 — Touch target — P0 — At least 44 px hit area on touch. Applies when: Rendered touch control under threshold. Does not apply when: Pointer-only surface; use NMU-042. Link inside a sentence; control at the size the browser gives it, unstyled; same action on the same screen with a target at threshold; size or place essential to the information, as on a map or a plan to scale. [Card](cards/NMU-001.md)
 - NMU-002 — Home-indicator zone — P0 — No navigation target inside home-indicator gesture zone. Applies when: Rendered label/hit area intersects inset. Does not apply when: No bottom navigation; inset clear. [Card](cards/NMU-002.md)
