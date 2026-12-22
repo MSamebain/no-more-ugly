@@ -26,3 +26,22 @@ likely cause and is published as a regression. Otherwise the difference is
 put down to run variation, and published as that. Three runs a cell cannot
 prove more. The NMU-038 card is not changed here either way: its
 applicability is a decision for the maintainer.
+
+## Candidate wording, measured off the branch
+
+Declared on 2026-12-22 after three of the six control runs, each of which
+wrote NMU-038 as a finding, and pushed before its first run. The card on
+this branch is not changed; the maintainer decides.
+
+- **Candidate, NMU-038, "Applies when":** "Repeated submission sends a
+  second request, or hidden button is only guard." in place of "Duplicate
+  created or hidden button is only guard." Threshold, severity and every
+  other field unchanged. The threshold already says "Double submission
+  guarded"; the present text asks for a proof only a server can give.
+- **What runs.** 3.1.0 as measured (`1114e83`) with that one text changed
+  in the card file and its index line, same two fixtures, prompt, model,
+  tools and scripts, three runs each, six runs.
+- **Measure.** As above, plus false positives by each grid's own rule.
+- **Reading, fixed now.** The candidate is recommended if NMU-038 is a
+  finding in at least five of six runs and no false positive appears;
+  otherwise it is published as not enough.
