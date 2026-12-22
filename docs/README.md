@@ -28,6 +28,9 @@ the references it routes to.
   3.0.2, nine runs.
 - [Proof of 3.1.0](evals/2026-12-22-3-1-0/README.md): seven measures
   sealed before the runs, a smaller model, a regression found and fixed.
+- [Checks of 3.3.0](evals/2026-12-22-3-3-0/README.md), three rules made
+  explicit, and of the [directions named](evals/2026-12-22-directions/README.md)
+  at a remake, a bar missed.
 - [Terrain cases](cases/README.md): a sealed fictional review for each of
   the five terrains.
 - [Load budget](load-budget.md): words loaded per verb and route.
