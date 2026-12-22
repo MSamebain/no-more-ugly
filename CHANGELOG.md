@@ -9,8 +9,9 @@ or report field changes. Prepared on branch `reference/claude-3-3-1`.
 
 - **Directions not built:** the delivery checklist now asks the final answer
   to name each one, with why not. SKILL.md already did. The checklist goes
-  from 1,324 to 1,333 words; reviews load nothing more.
-  [Record](docs/evals/2026-12-22-3-3-1/README.md).
+  from 1,324 to 1,333 words; reviews load nothing more. Measured: 2 of 3
+  runs named them, as before the change. Bar of 3 missed, the gap stays
+  open. [Record](docs/evals/2026-12-22-3-3-1/README.md).
 
 - **README** rewritten in both languages: a close-up before and after from
   the fictional dashboard case first, what to ask, then the measured gains
