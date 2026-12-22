@@ -64,5 +64,6 @@ rm -rf "$D"/.agents/skills/no-more-ugly/docs/evals
 PROMPT=$(sed -n "${B}p" /var/tmp/block/prompts.txt); export PROMPT MODEL D
 START=$(date -u +%FT%TZ)
 unshare -m bash -c 'mount --bind "$D.tmp" /tmp && cd "$D" && env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT timeout 1500 claude -p "$PROMPT" --model "$MODEL" --setting-sources project --strict-mcp-config --no-session-persistence --allowedTools "Read Glob Grep Skill Bash Edit Write" --output-format stream-json --verbose' > "$OUT"/b$B-r$R.jsonl 2> "$OUT"/b$B-r$R.err
-echo "{\"job\":\"b$B-r$R\",\"start\":\"$START\",\"end\":\"$(date -u +%FT%TZ)\",\"rc\":$?}" > "$OUT"/b$B-r$R.meta.json
+RC=$?
+echo "{\"job\":\"b$B-r$R\",\"start\":\"$START\",\"end\":\"$(date -u +%FT%TZ)\",\"rc\":$RC}" > "$OUT"/b$B-r$R.meta.json
 `````
