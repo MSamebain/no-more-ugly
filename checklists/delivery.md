@@ -89,4 +89,4 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 ## Report v3
 
-The final answer carries this whole block, whatever prose goes around it; a table of fixes does not replace it. Use the fixed fields from SKILL.md, in order: Skill, Verdict, Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Empty lists say `none`. Baseline fields identical before and after.
+The final answer carries this whole block after a summary of three to five lines; a table of fixes does not replace it. Use the fixed fields from SKILL.md, in order: Skill, Verdict, Route, Classification, Baseline before, Baseline after, Findings, Hypotheses, Waivers, Not reviewed, Human retest. Empty lists say `none`. Baseline fields identical before and after.

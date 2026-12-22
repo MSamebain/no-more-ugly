@@ -415,3 +415,4 @@ The two additions still pending were refused by the maintainer on
 | 3.0.0 | Report format v3: Skill and Verdict lines; location without code and line ranges; `none` for empty lists; cap of 15 findings; `fixed, <measure after>` on findings fixed in the lot. Revision 2 of this page, with the migration from v2 |
 | 3.0.2 | What conforms is unchanged. SKILL.md asks for the block in every final report and carries its version on the Skill line; O3, O5, O8 and O9 settled, two additions refused. Revision 3 of this page |
 | 3.1.0 | What conforms is unchanged: report format v3, and both applicability fields of each card now also stand on its index line. Revision 4 of this page |
+| 3.2.0 | What conforms is unchanged. Advice to the writer: a short summary before the block, findings of 25 words, other fields of 40, identical defects grouped on one line with every element named, three hypotheses at most. Revision 5 of this page |

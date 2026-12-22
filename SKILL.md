@@ -67,7 +67,7 @@ Host product context is read before judging and does not count against three; no
 2. Classify and record baseline before touching: typecheck, tests, lint, gaps, measures.
 3. Implement only authorised scope; never change business rules silently.
 4. Verify applicable cards; fix touched blockers and majors in same lot.
-5. Report: every final report carries the whole v3 block below, whatever prose goes around it. Never claim browser, phone, install or user test not done.
+5. Report: a summary of three to five lines, 60 words at most: verdict, worst defects, what the fix changes, decision needed. Then the whole v3 block, always. After it, only one question if one blocks; a review with an open P0 or P1 asks "Apply these corrections?". A decision that blocks one correction holds back no other. Never claim browser, phone, install or user test not done.
 
 Existing debt is named, counted, scheduled; new gap from your lot is failure of your lot.
 
@@ -108,7 +108,7 @@ Not reviewed: <domain: reason; every omitted domain>
 Human retest: <precise gestures, screens, hand, expected result>
 ```
 
-Verdict judges the screen after this lot: PASS only when no P0 or P1 finding stays open; REVISE when one does, and an open P0 means the screen does not ship; ESCALATE when a missing decision stops the verdict. A finding fixed in this lot ends its correction with `fixed, <measure after>`. Location: `file:line` or `file:line-line` where code exists, else `screen <name>, <element>`. Empty Findings, Hypotheses or Not reviewed: write `none`. Findings ranked P0 first, one smallest useful correction, at most 15 lines; P0 is never cut; past 15, one last line `- more: <n>, P1 <a>, P2 <b>, P3 <c>`, and those go to the gap register. One rule ID per line: an element failing two rules takes two lines. A remark no card covers is not a finding; leave it out. Waived severity stays visible. Baseline fields identical before and after so successive reports compare line by line.
+Verdict judges the screen after this lot: PASS only when no P0 or P1 finding stays open; REVISE when one does, and an open P0 means the screen does not ship; ESCALATE when a missing decision stops the verdict. A finding fixed in this lot ends its correction with `fixed, <measure after>`. Location: `file:line` or `file:line-line` where code exists, else `screen <name>, <element>`. Empty Findings, Hypotheses or Not reviewed: write `none`. A finding takes 25 words at most, any other field 40. Same rule and same correction: one line, first location, every other element named in its evidence. At most three hypotheses, likeliest first. Findings ranked P0 first, one smallest useful correction, at most 15 lines; P0 is never cut; past 15, one last line `- more: <n>, P1 <a>, P2 <b>, P3 <c>`, and those go to the gap register. One rule ID per line. A remark no card covers is not a finding; leave it out. Waived severity stays visible. Baseline fields identical before and after so successive reports compare line by line.
 
 ## Learn from corrections
 

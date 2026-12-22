@@ -60,7 +60,7 @@ Reviewing an existing screen. No modification without being asked. Route first: 
 
 ## Report
 
-Blockers first, then majors, then polish. Measure, threshold, user consequence, fix. End with what was not verified and the precise human retest that would settle it.
+Three to five lines first: verdict, worst defects, what the fix changes, decision needed. Then the block. An open P0 or P1 ends on one question: "Apply these corrections?"
 
 ## Stress protocols
 
