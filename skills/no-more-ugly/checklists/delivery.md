@@ -6,7 +6,7 @@ Before delivering interface work. Every box is observable or measurable. A box t
 
 - [ ] Module classified A, B or C in writing before coding. Unsettled: STOP plus question; ordered to redo or create, strictest plausible class written `assumed`.
 - [ ] Baseline recorded before touching: typecheck, test suite, lint count, known gaps. Delivery proves it did not worsen it.
-- [ ] Open direction or remake: two or three directions compared, different in structure, one recommended. No single silent guess delivered.
+- [ ] Open direction or remake: two or three directions compared, different in structure, one recommended. The final answer names each one not built, in one line, with why not.
 - [ ] Missing decision, data, naming, permission or brand call: STOP plus question with recommendation and options. Ordered to redo or create: stop only for a missing brand, price, legal, permission or business fact. Nothing invented.
 
 ## Blockers
