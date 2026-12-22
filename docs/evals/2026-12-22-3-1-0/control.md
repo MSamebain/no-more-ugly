@@ -76,3 +76,13 @@ the card, its index line and its page. Declared and pushed before the runs:
   each, nine runs. Bar: 9 of 9 whole blocks closes the register row;
   anything less keeps it open with the count. Before: 5 of 9. The primary
   measures of the briefs are published too.
+
+### Did the checklist sentence cause a redesign?
+
+Declared after reading the fifteen runs above, pushed before these. One of
+the three smaller-model runs on the already-good screen changed 182 lines,
+where the six runs of measure 7 changed 15 to 70. Same brief, same smaller
+model, six runs an arm: this branch (`55279c1`); the same without the new
+checklist sentence; no skill. **Reading, fixed now:** the sentence stays if
+the median of changed lines with it is at most 1.5 times the median without
+it; otherwise it is withdrawn before the merge. Every value is published.
