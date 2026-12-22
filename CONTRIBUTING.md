@@ -19,7 +19,7 @@ Bring data: measurements, user consequence, cases where the current threshold is
 
 ## What will be refused, with reasons
 
-- Outside the proven terrain: daily product UI and UX, mobile and installed web app, desktop product, forms and dense dashboards, landing and brand surfaces under the brand's direction. Pure style generation stays out.
+- Outside the proven terrain: daily product UI and UX, mobile and installed web app, desktop product, forms and dense dashboards, landing and brand surfaces under the brand's direction, AI output and conversation (fictional case only so far). Pure style generation stays out.
 - Heavy dependency, detector, hook, CLI, executable binary, telemetry. The skill stays pure Markdown; nothing in the repository executes. README illustrations and data files that nothing runs, such as CITATION.cff, are the only other files.
 - A rule with no threshold and no observable test.
 - Copied code, text, captures or command vocabulary from other projects. Credit inspirations, synthesise principles, write your own.
@@ -35,7 +35,7 @@ Nothing executes in this repository, so these are gestures the maintainer runs b
 - **Specifications fail when they should.** Copy each test specification into a fictional fixture, run it once compliant and once with one value just under its threshold. It must pass, then fail.
 - **Numbers match their card.** Any threshold repeated outside the rule index, in a README, checklist, reference or card file, sits next to its NMU ID and carries the index line's value. A sentence where an ID replaced a number ("below NMU-003") is rewritten so a reader without the cards understands it.
 - **The browser specification measures every control.** Run it on the fictional app of the review example: it must report the targets a planted-defect grid did not list.
-- **Counts match.** Rules, verbs, archetypes, rule IDs and version are the same in SKILL.md, both READMEs, llms.txt, CITATION.cff and the changelog.
+- **Counts match.** Rules, verbs, archetypes, rule IDs and version are the same in SKILL.md, both READMEs, llms.txt, CITATION.cff and the changelog. SKILL.md carries the version twice, in the front matter and on the Skill line of its report block, because an agent may not see the front matter.
 - **Rule pages match their cards.** 45 index lines, 45 card files in references/cards, 45 pages in [docs/rules](docs/rules/README.md). A card is its index line, with threshold and severity, plus its card file, which holds no threshold. Each page's card table equals its card word for word, each card file links its page, and a card change ships with its page change in the same commit. A page that differs from its card is the bug; the card holds.
 - **Loaded words measured.** Count words with `LC_ALL=C wc -w` for SKILL.md, the rule index and the three references of each route, as [docs/load-budget.md](docs/load-budget.md) does. A release that grows what every route loads says by how much in its changelog. A release that moves card text between files runs the proof block of that page against the previous release: no ID lost, no field changed.
 

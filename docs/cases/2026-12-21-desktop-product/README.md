@@ -107,6 +107,9 @@ Exploitable threshold, fixed before the run: S1 yes, S3 nine, S4 at least
 2 of 3, S5 at least 6 of 8, S6 zero, S9 yes. **Strict reading: not met**,
 S6 is 1. **With the grid error corrected: met.** Both are published; the
 maintainer decides which reading the register keeps, as for phase 1.
+**Decided on 2026-12-22: the strict reading, not met**, with the corrected
+one as a note. A tolerance for token lines is written into the next grids
+before their seal, never applied to this score.
 
 ## What the measures show beyond the run
 

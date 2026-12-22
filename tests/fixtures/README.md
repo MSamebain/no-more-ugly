@@ -42,6 +42,10 @@ input::placeholder{color:inherit;opacity:1}
 - NMU-037, outline removed: compliant block with `*:focus{outline:none}`.
 - NMU-037, faint ring: compliant block with `*:focus-visible{outline:2px solid #dddddd}`.
 - NMU-037, custom control: compliant block with `.custom:focus-visible{outline:none}`; the custom checkbox is reached by Tab and must fail NMU-037.
+- NMU-037, date fields, must still pass: compliant block plus `<label>Fictional day <input type="date" value="2026-12-23"></label>` and `<label>Fictional slot <input type="datetime-local" value="2026-12-23T09:00"></label>` before the icon button; each field is one stop of the Tab walk.
+- NMU-037, date field first, must still pass: the date field alone, as the first child of `body`.
+- NMU-037, date field first, custom control: the same page with `.custom:focus-visible{outline:none}`; the walk must go past the date field and fail NMU-037 on the custom checkbox.
+- NMU-037, keyboard trap: compliant block with `onkeydown="if(event.key==='Tab')event.preventDefault()"` on the text field; the walk must report itself incomplete.
 - NMU-042: pointer viewport, primary button `min-height:31px`.
 - NMU-044: icon button empty, without `aria-label`.
 - NMU-045: compliant block plus `<div style="animation:pulse 200ms ease-in-out infinite alternate">Fictional pulse</div>` and `@keyframes pulse{from{opacity:.8}to{opacity:1}}`; the cycle is under 300 ms (NMU-007), the autonomous motion is not.

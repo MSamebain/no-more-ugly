@@ -194,9 +194,14 @@ for (const vp of VIEWPORTS) {
       if (!vp.hasTouch && data.controls.length) {
         // NMU-037: walk the real Tab sequence, custom controls included,
         // until it returns to the first stop or leaves the page. A stop
-        // that cannot be read is counted, never silently skipped.
+        // that cannot be read is counted, never silently skipped. A native
+        // date or time field keeps the focus while Tab moves between its
+        // parts: up to MAX_PARTS presses in a row on the same element are
+        // one stop. Past that, the element holds the focus: a keyboard trap,
+        // reported incomplete.
+        const MAX_PARTS = 10;
         const seen = new Set();
-        let first = null, unmeasured = 0, completed = false;
+        let first = null, last = null, parts = 0, unmeasured = 0, completed = false;
         for (let i = 0; i < 500; i++) {
           await page.keyboard.press('Tab');
           const f = await page.evaluate(() => {
@@ -224,6 +229,8 @@ for (const vp of VIEWPORTS) {
             return { label: N.label(el), signature, hidden, color: rendered, around };
           });
           if (!f) { if (seen.size) { completed = true; break; } unmeasured++; continue; }
+          if (f.signature === last) { if (++parts >= MAX_PARTS) break; continue; }
+          last = f.signature; parts = 0;
           if (seen.has(f.signature)) { completed = f.signature === first; break; }
           if (!first) first = f.signature;
           seen.add(f.signature);
@@ -248,6 +255,15 @@ Static specifications ([targets](targets.md), [contrast](contrast.md),
 [motion](motion.md)) prove only what their text reads. This one proves
 rendered measures at two viewports and nothing more:
 
+- **One sample, at load.** Everything but the Tab walk is measured once,
+  when the page has loaded. Rows that arrive later are missed, the first
+  frame of an entry animation is read as the final contrast, and no state
+  behind a tap, a question, a failure or a timer is reached. Open that
+  state in your own test before measuring it.
+- **Every viewport, every rule.** It measures touch even on a screen the
+  product keeps off phones, `viewport-fit` even with no fixed bar, and
+  NMU-007 or NMU-045 on a loading indicator. A failure where the card does
+  not apply is not a finding: read "Does not apply when" first.
 - **Frequency.** It cannot tell a daily gesture from a rare one, so every
   motion over the cap fails until a waiver lists its selector.
 - **Inline links.** Links inside a sentence are measured like any target
@@ -272,7 +288,9 @@ rendered measures at two viewports and nothing more:
   control works, the human retest does.
 - **Focus walk.** The real Tab sequence is followed for at most 500 stops;
   a longer sequence, a focus trap that never returns, or stops inside
-  shadow roots and iframes are reported incomplete, not passed. A
+  shadow roots and iframes are reported incomplete, not passed. The parts
+  of a native date or time field count as one stop, up to ten presses in a
+  row; its picker is not opened. A
   `box-shadow` indicator is read from its last colour layer; multi-layer
   decorative shadows need an eye check.
 - **Names.** The accessible name is approximated from `aria-label`,
@@ -337,7 +355,7 @@ outside this repository.
 | NMU-044 variant | Fail, NMU-044, name empty |
 | NMU-045 variant | Fail, NMU-045, infinite 200 ms cycle, autonomous over 5 s |
 
-**Run 4, 2026-12-21, 2.0.3 specification (above):** Node v22.23.5,
+**Run 4, 2026-12-21, 2.0.3 specification:** Node v22.23.5,
 Playwright 1.63.0, Chromium 158.0.8127.88, fixtures from
 [fixtures/README.md](fixtures/README.md), copied into a host project
 outside this repository. Change since run 3: NMU-004 measures only fields
@@ -351,7 +369,7 @@ that take typed text, as its card says; 2.0.2 also failed checkboxes.
 | Review example app | Fail, same rule and element pairs as run 2 |
 | Agent trial app, [2026-12-21](../docs/trials/2026-12-21-claude-code/README.md) | Fail on NMU-001, NMU-003, NMU-004 on the quantity field only, NMU-007, NMU-023, NMU-044; the 2.0.2 specification also failed NMU-004 on its two checkboxes |
 
-**Run 5, 2026-12-22, 2.5.0 specification (above):** Node v22.23.5,
+**Run 5, 2026-12-22, 2.5.0 specification:** Node v22.23.5,
 Playwright 1.63.0, Chromium 158.0.8127.88, fixtures from
 [fixtures/README.md](fixtures/README.md), copied into a host project
 outside this repository. Change since run 4: along the Tab walk, a focused
@@ -366,3 +384,21 @@ changed code were run.
 | NMU-023, focus clear, must pass | Pass, 4 of 4 contexts |
 | NMU-023, `viewport-fit` absent | Fail, NMU-023, 4 of 4 contexts, as run 4 |
 | NMU-037 outline removed, faint ring, custom control | Each fails on NMU-037 as in run 4: no indicator on three stops; 1.36:1, light only; custom checkbox without indicator |
+
+**Run 6, 2026-12-22, 3.0.2 specification (above):** Node v22.23.5,
+Playwright 1.63.0, Chromium 158.0.8127.88, every fixture of
+[fixtures/README.md](fixtures/README.md), copied into a host project
+outside this repository. Change since run 5: several Tab presses on the
+same element count as one stop. Before the change, a native date field in
+the middle of the page reported the walk incomplete, and one placed first
+ended the walk at the second press, so every later control passed
+unmeasured. The four date and trap fixtures were run on both versions.
+
+| Fixture | 2.5.0 specification | 3.0.2 specification |
+|---|---|---|
+| Date and date-time fields in the page, must pass | Fail, walk incomplete | Pass, 4 of 4 contexts |
+| Date field first, must pass | Pass, after one stop only | Pass, 4 of 4 contexts |
+| Date field first, custom control without indicator | **Pass, wrongly** | Fail, NMU-037, custom control, pointer light and dark |
+| Field that swallows Tab | Fail, walk incomplete | Fail, walk incomplete |
+| Compliant; NMU-004 checkbox; NMU-023 focus clear, must pass | Pass, runs 4 and 5 | Pass, 4 of 4 contexts each |
+| Every other variant | Fails on its ID, runs 3 to 5 | Fails on its ID, same values |

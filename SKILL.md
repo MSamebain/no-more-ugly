@@ -3,7 +3,7 @@ name: no-more-ugly
 description: "UI and UX product design skill for AI agents. Refuse unproven product UI and UX. Use before building, modifying, reviewing or delivering any product interface or experience: mobile and installed web apps, desktop product, forms and dense dashboards, landing and brand surfaces, navigation, counted taps, states, loading, animation, accessibility, colour, empty and error states. Skip for pure backend, APIs and infrastructure."
 license: MIT
 metadata:
-  version: "3.0.1"
+  version: "3.0.2"
   author: Mathieu Delahousse
 ---
 
@@ -60,7 +60,7 @@ Host product context is read before judging and does not count against three; no
 2. Classify and record baseline before touching: typecheck, tests, lint, gaps, measures.
 3. Implement only authorised scope; never change business rules silently.
 4. Verify applicable cards; fix touched blockers and majors in same lot.
-5. Report in fixed v3 format. Never claim browser, phone, install or user test not done.
+5. Report: every final report carries the whole v3 block below, whatever prose goes around it. Never claim browser, phone, install or user test not done.
 
 Open direction means lab proposals to compare, not one silent guess. Existing debt is named, counted, scheduled; new gap from your lot is failure of your lot.
 
@@ -86,7 +86,7 @@ Examples: [classification](examples/mobile-classification.md), [gap register](ex
 ## Report v3, fixed format
 
 ```markdown
-Skill: no-more-ugly <version>; report v3; commit <hash or not known>
+Skill: no-more-ugly 3.0.2; report v3; commit <hash or not known>
 Verdict: <PASS/REVISE/ESCALATE>; <one reason>
 Route: <verb>; references: <up to three>
 Classification: <A/B/C or surface per screen>
