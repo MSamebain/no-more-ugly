@@ -2,6 +2,26 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## 3.3.0 — 2026-12-22
+
+Minor: when three rules apply is made explicit. No threshold, severity, ID
+or report field changes.
+
+- **NMU-005 and NMU-007:** main screens, creation and the gesture of the
+  screen's main task count as daily or frequent; no usage data is asked. The
+  hypothesis example of both cards told the agent to ask for it.
+- **NMU-017:** a root screen owes no back control, but its title and active
+  state stay due.
+- **Measured,** bars pushed first: each a finding in 3 runs of 3, silent on
+  an already-good screen, and three reviews of the same screen gave the same
+  14 rules, 1.00 against 0.95. One screen, three runs.
+  [Record](docs/evals/2026-12-22-3-3-0/README.md).
+- **[Fictional dashboard and form case](docs/cases/2026-12-22-dashboard-form/README.md),**
+  before and after: 8 of 8 planted defects gone. It does not close waiver
+  W2, which needs a real one.
+- **[Roadmap](docs/roadmap.md)** written: what comes next and its proof.
+- **Loaded words:** mobile review 5,308, unchanged.
+
 ## 3.2.0 — 2026-12-22
 
 Minor: when NMU-033 applies changes, and what the agent does on an order to

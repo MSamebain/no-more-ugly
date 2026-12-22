@@ -4,6 +4,9 @@
 written by Claude for this case. It shows what the skill does to such a
 screen. It is not a lived case, and waiver W2 stays open.
 
+**Result: 8 of 8 defects gone,** one run, figures and rules of the product
+unchanged.
+
 Grid and measure below pushed before the run.
 
 ## The screen
@@ -31,3 +34,30 @@ One run, skill 3.3.0, pinned model, tools of the round 3 harness, prompt
 the probe and by reading the page after: each defect gone, or not. The
 figures, customers and rules of the product must not change: 23 orders,
 4,186.50 euros, 5 late, at most 500 loaves. One run is one sample.
+
+## Result, same probe on the page after
+
+| ID | Before | After |
+|---|---|---|
+| NMU-003, lowest text contrast | 2.72:1 | 5.86:1 |
+| NMU-013, refused order | "Error." | "The order was not added: at most 500 loaves per order. Your entry is kept." |
+| NMU-037, focus ring | 1.32:1 | 7.46:1 |
+| NMU-038, requests for a double submit | 2 | 1 |
+| NMU-026, labels; fields after a refusal | none; both emptied | Customer, Loaves; both kept |
+| NMU-027, figures and table | no period, no source, 8 rows unexplained, numbers left | "Week 51, 14 to 20 December 2026. Source: orders table."; "Showing 8 of 23 orders"; numbers right |
+| NMU-040, state | coloured dot | dot and "On time" or "Late" |
+| NMU-042, Export | 26 px | 36 px |
+
+Unchanged: 23 orders, 4,186.50 euros, now written with its thousands
+separator, 5 late, 500 loaves at most. 158 s, 0.82 USD. Report and change:
+[report.md](report.md).
+
+- **Added without being asked.** The form now refuses an empty customer and
+  a quantity under 1. The report says so and asks whether to keep it; a
+  stricter reading of the skill's safety section would ask first, since it
+  is a business rule.
+- **Not covered.** Neither the 15 missing rows, which the screen now
+  announces but still does not reach, nor a real server, a screen reader or
+  a person.
+- **Bias.** The author of the screen knows the rules, and the defects were
+  chosen among what they measure.

@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 3.2.0, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.3.0, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -149,6 +149,7 @@ the record of how they arrived.
 | 2026-12-22 | 3.1.0 | Review branches merged into `main` with a merge commit, no squash | The hashes prove the seals | [Changelog](../CHANGELOG.md) |
 | 2026-12-22 | 3.2.0, proposed | An order to redo or create is its own go-ahead once two or three directions are compared: NMU-033 narrowed, class assumed and written | Two of three runs asked to redo a navigation built nothing | [Standards](../STANDARDS.md), Q3 and Q4 |
 | 2026-12-22 | 3.2.0, proposed | Safety section in SKILL.md; the skill moves to skills/no-more-ugly; project standards written | An agent that applies more needs bounds; an install carried 2.5 MB of proof | [Standards](../STANDARDS.md) |
+| 2026-12-22 | 3.3.0, proposed | NMU-005, 007 and 017 say what counts as frequent and what a root screen owes | Asked for by the maintainer: verdicts changed from run to run on these three | [Three rules](evals/2026-12-22-3-3-0/README.md) |
 
 ### Waiting for a decision
 
