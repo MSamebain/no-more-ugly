@@ -27,7 +27,7 @@ the references it routes to.
   [check of the v3 block](evals/2026-12-22-v3-block-check/README.md) on
   3.0.2, nine runs.
 - [Proof of 3.1.0](evals/2026-12-22-3-1-0/README.md): seven measures
-  sealed before the runs, a smaller model, a regression found.
+  sealed before the runs, a smaller model, a regression found and fixed.
 - [Terrain cases](cases/README.md): a sealed fictional review for each of
   the five terrains.
 - [Load budget](load-budget.md): words loaded per verb and route.

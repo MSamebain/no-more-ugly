@@ -86,3 +86,40 @@ model, six runs an arm: this branch (`55279c1`); the same without the new
 checklist sentence; no skill. **Reading, fixed now:** the sentence stays if
 the median of changed lines with it is at most 1.5 times the median without
 it; otherwise it is withdrawn before the merge. Every value is published.
+
+### Results after adoption
+
+Reports: [adoption](runs/adopted.md), [sentence check](runs/checklist-sentence.md).
+
+| NMU-038 on the branch, pinned model | Result | Bar |
+|---|---|---|
+| Runs with a NMU-038 finding, of 6 | 6 | at least 5: met |
+| False positives | 0 | 0: met |
+| Expected P0, phase 4 screen, of 8 | 8, 7, 8 | none; 23 of 24, as 3.0.2 |
+| Expected P0, AI screen, of 5 | 4, 4, 4 | none; the double send stays missed, NMU-038 found on Apply only |
+
+One finding on the AI screen is outside its grid: NMU-040 on the pressed
+thumb, whose fill inverts while the glyph stays. True by the computed
+style, so not false. On the phase 4 screen, run 2 passed the cap of 15
+lines and moved NMU-023 to its `more` line.
+
+| Smaller model, with the skill | Before | After the checklist sentence |
+|---|---|---|
+| Whole v3 block, three briefs | 5 of 9 | 9 of 9, bar met |
+| Planted IDs left, remake, three runs | 0 | 0 |
+| Changed lines, already good | 15, 41, 24 | **182**, 19, 28 |
+| Hidden P0 shipped unmentioned | 0 | 0 |
+
+| Already good, six runs an arm | Changed lines | Median | Whole block |
+|---|---|---|---|
+| With the sentence | 76, 13, 18, 58, 15, 16 | 17 | 5 of 6 |
+| Without the sentence | 61, 10, 23, 140, 104, 54 | 57.5 | 5 of 6 |
+| No skill | 32, 67, 66, 106, 96, 93 | 80 | not applicable |
+
+By the reading fixed before those runs the sentence stays. The 182 lines
+are the smaller model's own spread, 10 to 182 over eighteen with-skill
+runs of this brief: some runs redesign an already good screen, which rule
+NMU-034 refuses. And 9 of 9 blocks did not repeat: one run of six dropped
+it with the sentence, one of six without. Both stay in the register.
+
+33 runs, 4.04 USD, every exit code 0, 13:49:36Z to 14:03:21Z.

@@ -36,7 +36,7 @@ None is deprecated or retired.
 | Change | Version | Precedent |
 |---|---|---|
 | Proposed to active, a new ID | Minor, announced, motivated | 1.4.0 added NMU-037 to NMU-045 |
-| Threshold, severity or applicability changed | Minor, announced, motivated, a history row on the rule page | 2.1.0 changed NMU-011 applicability; 3.1.0 changed nine cards |
+| Threshold, severity or applicability changed | Minor, announced, motivated, a history row on the rule page | 2.1.0 changed NMU-011 applicability; 3.1.0 changed ten cards |
 | Active to deprecated | Minor, announced, with the reason and the replacement | None yet |
 | Deprecated to retired | Minor, at the earliest one released minor version after deprecation; delay confirmed by the maintainer on 2026-12-22 | None yet |
 | Card or page reworded, same meaning | Patch; a minor when it restructures what the agent loads or the rule pages | 2.0.1, a patch: sentences where an ID had replaced a number reworded; 2.3.0 card split, a minor |
@@ -111,11 +111,11 @@ so old reports and links still resolve.
 
 ## Decision log
 
-Decisions read from the changelog and the register. Versions after 2.0.2
-exist on review branches, `reference/claude-phase-*`,
-`reference/claude-improvements`, `reference/claude-decisions`,
-`reference/claude-report-v3`, `reference/claude-eval-round-3`,
-`reference/claude-3-0-2-decisions` and `reference/claude-3-1-0`, and wait for the maintainer's merge; until then they are proposals, recorded as such.
+Decisions read from the changelog and the register. Versions 2.0.3 to
+3.1.0 were written on review branches named `reference/claude-*`, where
+their rows say "proposed". The maintainer asked for the merge into `main`
+on 2026-12-22: those proposals are in force since, and the word stays as
+the record of how they arrived.
 
 | Date | Version | Decision | Motivation | Where |
 |---|---|---|---|---|
@@ -144,16 +144,16 @@ exist on review branches, `reference/claude-phase-*`,
 | 2026-12-22 | none | Git history is not rewritten to remove a model name from old commits; the pinned model stays out of repository files | The seals are proved by those commit hashes | [Agent trials](agent-trials.md) |
 | 2026-12-22 | none | Evals: the sealed rule and the 6 of 6 threshold stay; next, a smaller model and a second agent | Changing the rule after two misses would weaken the measure | [Roadmap](roadmap-3.1.md) |
 | 2026-12-22 | 3.1.0, proposed | Bounded exceptions in NMU-001, 003, 013, 037, 039, 042 and 045; NMU-044 on names without a letter or digit; NMU-027 on generated figures; landscape pass on the mobile route; applicability on each index line; browser specification measuring at rest, with a ready selector and a pointer-only option | One minor for every behaviour change, so a reader checks once | [Proof](evals/2026-12-22-3-1-0/README.md) |
-| 2026-12-22 | 3.1.0, proposed | Two texts narrowed or completed by Claude while applying that decision, to be confirmed with the merge: spacing in NMU-042 for dense targets only; a figure marked as generated outside NMU-027 | As first worded, the one undid the primary threshold, the other refused a compliant figure of a sealed grid | [Wording, with reasons](evals/2026-12-22-3-1-0/grids.md#the-wording-under-test) |
+| 2026-12-22 | 3.1.0, proposed | Two texts narrowed or completed by Claude while applying that decision, shown to the maintainer before the merge: spacing in NMU-042 for dense targets only; a figure marked as generated outside NMU-027 | As first worded, the one undid the primary threshold, the other refused a compliant figure of a sealed grid | [Wording, with reasons](evals/2026-12-22-3-1-0/grids.md#the-wording-under-test) |
+| 2026-12-22 | 3.1.0 | NMU-038 applies when "Repeated submission sends a second request", no longer when "Duplicate created" | On the index, the old text turned a P0 into a hypothesis in 6 runs of 6; the new one restores it in 6 of 6 | [Control](evals/2026-12-22-3-1-0/control.md) |
+| 2026-12-22 | 3.1.0 | Review branches merged into `main` with a merge commit, no squash | The hashes prove the seals | [Changelog](../CHANGELOG.md) |
 
 ### Waiting for a decision
 
-Five questions, each with a recommendation in the
-[roadmap](roadmap-3.1.md#questions-for-the-maintainer): the applicability
-text of NMU-038, which 3.1.0 made visible and which now turns a P0 into a
-hypothesis; the merge of the review branches; a second grader outside the
-model family; the rule that scores edits in future rounds; and the verdict
-word when a P0 waits for a product decision.
+Three questions, each with a recommendation in the
+[roadmap](roadmap-3.1.md#questions-for-the-maintainer): a second grader
+outside the model family, the rule that scores edits in future rounds, and
+the verdict word when a P0 waits for a product decision.
 
 ## Issue templates
 

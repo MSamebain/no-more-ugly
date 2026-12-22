@@ -176,22 +176,23 @@ apply when". The price, `LC_ALL=C wc -w`, no card file read:
 
 | Verb | Route | 3.0.2 | 3.1.0 | Change |
 |---|---|---|---|---|
-| `review` | audit, mobile | 4,162 | 5,305 | +1,143 (+27 %) |
-| `review` | audit, desktop | 3,621 | 4,626 | +1,005 (+28 %) |
-| `review` | audit, forms-dashboards | 3,830 | 4,835 | +1,005 (+26 %) |
-| `refuse` | remake, mobile | 4,770 | 5,913 | +1,143 (+24 %) |
-| `refuse` | remake, desktop | 4,229 | 5,234 | +1,005 (+24 %) |
-| `refuse` | remake, forms-dashboards | 4,438 | 5,443 | +1,005 (+23 %) |
-| `mobile` | daily mobile, loading | 3,983 | 5,126 | +1,143 (+29 %) |
-| `mobile` | daily mobile, animation | 4,148 | 5,291 | +1,143 (+28 %) |
-| `review` | landing/brand | 3,563 | 4,568 | +1,005 (+28 %) |
-| `review` | new product brief | 3,374 | 4,379 | +1,005 (+30 %) |
+| `review` | audit, mobile | 4,162 | 5,309 | +1,147 (+28 %) |
+| `review` | audit, desktop | 3,621 | 4,630 | +1,009 (+28 %) |
+| `review` | audit, forms-dashboards | 3,830 | 4,839 | +1,009 (+26 %) |
+| `refuse` | remake, mobile | 4,770 | 5,937 | +1,167 (+24 %) |
+| `refuse` | remake, desktop | 4,229 | 5,258 | +1,029 (+24 %) |
+| `refuse` | remake, forms-dashboards | 4,438 | 5,467 | +1,029 (+23 %) |
+| `mobile` | daily mobile, loading | 3,983 | 5,130 | +1,147 (+29 %) |
+| `mobile` | daily mobile, animation | 4,148 | 5,295 | +1,147 (+28 %) |
+| `review` | landing/brand | 3,563 | 4,572 | +1,009 (+28 %) |
+| `review` | new product brief | 3,374 | 4,383 | +1,009 (+30 %) |
 
 `prove` loads the same files as `refuse`. The index goes from 1,192 to
-2,197 words, not the 570 more announced in the roadmap: that estimate
+2,201 words, not the 570 more announced in the roadmap: that estimate
 counted neither the two labels, 270 words over 45 lines, nor the new
-exceptions. mobile.md gains 138 words for the landscape pass. A route
-still loads fewer words than 2.2.0 did. Card files: 45, 3,896 words, 72 to
+exceptions. mobile.md gains 138 words for the landscape pass, the delivery
+checklist 20 for the report block. A route
+still loads fewer words than 2.2.0 did. Card files: 45, 3,900 words, 72 to
 146 each.
 
 The proof block above reads the 2.3.0 index line, without applicability.

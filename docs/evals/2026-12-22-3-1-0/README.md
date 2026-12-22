@@ -18,16 +18,19 @@ changed; the skill under test is `1114e83`; the first run started at
 | 6 | [Browser specification](#measure-6-browser-specification) | Listed false failures gone, no fixture changes result | As asked | Yes |
 | 7 | [A smaller model](#measure-7-a-smaller-model), 18 runs | None | Won 2, tie 1, as the pinned model | No bar |
 
-**The regression matters more than the bars.** With applicability on the
+**The regression mattered more than the bars.** With applicability on the
 index, runs stopped refusing a submit that can be sent twice, a P0. See
-[below](#a-regression-found).
+[below](#a-regression-found). **Fixed the same day:** the maintainer adopted
+the candidate text, measured again on the branch, a finding in 6 runs of
+6: [control](control.md#results-after-adoption). The tables of this page
+describe `1114e83`, before that fix.
 
 ## Files
 
 | File | What |
 |---|---|
 | [SEAL.txt](SEAL.txt), [grids.md](grids.md), [fixtures.md](fixtures.md), [harness.md](harness.md) | Sealed before the runs, unchanged since |
-| [control.md](control.md) | Two arms added after the first results, each declared and pushed before its own first run |
+| [control.md](control.md) | Everything added after the first results, each arm declared and pushed before its own first run: control on 3.0.2, candidate, adoption, checklist sentence |
 | [runs/](runs/) | Every final report, verbatim, with time, turns and cost; every change the smaller model made |
 
 ## Setup, executed
@@ -47,7 +50,8 @@ add` from a `git archive`. Each run saw its own folder and an empty
 | NMU-038 candidate | 6 | 3.29 USD | 12:42:57, 12:47:46 |
 | Harness check before the seal, one line of output each | 2 | 0.06 USD | 12:23:05, 12:23:13 |
 
-Total 17.69 USD, under the 30 USD set for the version.
+Total 17.69 USD. With the 33 runs after adoption, 21.73 USD, under the 30
+USD set for the version.
 
 ## Measure 1: exceptions
 
@@ -173,8 +177,8 @@ reading, fixed before its runs, it is recommended: 6 of 6, no false
 positive. Two reserves. It does not bring back the double send on the AI
 screen. And it also refuses a delete button that can be pressed twice, in
 3 runs of 3 on the phase 4 screen; true in the code, less harmful than a
-second harvest. The card on this branch is unchanged: applicability is
-the maintainer's decision, and this one was not taken.
+second harvest. Applicability is the maintainer's decision; it was taken
+on 2026-12-22, after these results: the candidate is the card's text.
 
 The same strict reading touches NMU-007, NMU-017 and NMU-005, in the
 tables above, with less evidence. Registered.

@@ -5,7 +5,8 @@ Versions are numbered and motivated. A threshold change is a behaviour change, a
 ## 3.1.0 — 2026-12-22
 
 Minor: when some rules apply changes, decided by the maintainer on
-2026-12-22 and applied by Claude on branch `reference/claude-3-1-0`. No
+2026-12-22, applied by Claude on branch `reference/claude-3-1-0` and
+merged into `main` the same day, with every version since 2.0.3. No
 threshold, severity or report field changes; the report stays v3.
 
 - **Exceptions of the standards, written and bounded** in "Does not apply
@@ -26,18 +27,23 @@ threshold, severity or report field changes; the report stays v3.
   optional `NMU_READY` selector and `NMU_POINTER_ONLY` declaration. Five
   fixtures added, run 7.
 - **Proof:** [seven measures](docs/evals/2026-12-22-3-1-0/README.md) sealed
-  before the runs, 53 runs, 17.69 USD. 38 of 38 exceptions left alone, 41
+  before the runs, then four arms declared as they were added: 86 runs, 21.73 USD. 38 of 38 exceptions left alone, 41
   of 42 defects found, so that bar is missed by one; 0 compliant element
   newly refused; the generated figure and the unreachable landscape setting
   each found in 3 of 3. A smaller model wins the same two round 3 briefs of
   three; its baseline is not weaker, so nothing shows that the skill helps
   a weaker model more.
-- **Regression, open:** NMU-038 on a submit that can be sent twice is a
-  finding in 6 runs of 6 on 3.0.2 and in 0 of 6 on 3.1.0, where it becomes
-  a hypothesis. A one-line candidate restores it; it waits for the
-  maintainer, and so should a release.
-- **Loaded words:** rule index 2,197, 1,005 more on every route, against
-  570 announced; mobile.md 1,425, 138 more; review checklist 833, 21 more;
+- **NMU-038:** "Repeated submission sends a second request" replaces
+  "Duplicate created" in "Applies when". The proof had found that, once on
+  the index, the old text turned this P0 into a hypothesis: a finding in 6
+  runs of 6 on 3.0.2, 0 of 6 before the change, 6 of 6
+  [after it](docs/evals/2026-12-22-3-1-0/control.md#results-after-adoption).
+  A delete that can be sent twice is refused too.
+- **Delivery checklist:** the final answer carries the whole v3 block; a
+  table of fixes does not replace it. Written for a smaller model that
+  dropped the block in 3 runs of 9.
+- **Loaded words:** rule index 2,201, 1,009 more on every route, against
+  570 announced; mobile.md 1,425, 138 more; review checklist 833, 21 more; delivery checklist 1,275, 20 more;
   SKILL.md unchanged at 1,036. Routes grow by 23 % to 30 % and stay under
   2.2.0. See the [load budget](docs/load-budget.md#310-applicability-on-the-index).
 
