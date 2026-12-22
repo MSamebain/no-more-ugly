@@ -14,7 +14,7 @@ best one applied and proved, in Claude Code as elsewhere.
 | An outside reader | One person | The [protocol](external-read-protocol.md) |
 | Other agents | Codex, Cursor, on a machine that has them | One recorded review in each, then the stability measure of the [standards](../STANDARDS.md) |
 | Smaller models | Nothing more | Agreement between reviews, report block present, a good screen left alone |
-| Directions shown at every remake | Nothing more | 3 runs of 3 naming the ones not built |
+| Directions shown at every remake | One line in the delivery checklist: [2 runs of 3](evals/2026-12-22-directions/README.md) named them on 3.3.0 | 3 runs of 3 naming the ones not built |
 | Lighter | Installed-app rules and stress protocols read on need | 4,800 words loaded, no serious defect lost |
 | New terrains, as native apps | One measured case each | A sealed grid |
 

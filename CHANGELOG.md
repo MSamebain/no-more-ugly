@@ -2,6 +2,17 @@
 
 Versions are numbered and motivated. A threshold change is a behaviour change, announced and motivated. Release notes exist for 1.0.0, 1.2.0, 1.3.0 and every later version; 1.1.0 and 1.1.1 are described here only. A tagged release is a pending maintainer action, see [docs/known-gaps.md](docs/known-gaps.md); until it exists, pin the exact commit you reviewed.
 
+## Unreleased
+
+Documentation only: the skill folder is unchanged, still 3.3.0.
+
+- **README** rewritten in both languages: a close-up before and after from
+  the fictional dashboard case first, what to ask, then the measured gains
+  beside what the skill does not improve.
+- **[Directions check](docs/evals/2026-12-22-directions/README.md):** three
+  navigation remakes, all built, the directions not built named in 2 of 3.
+  Bar of 3 missed; the gap stays open.
+
 ## 3.3.0 — 2026-12-22
 
 Minor: when three rules apply is made explicit. Merged into `main` the same
