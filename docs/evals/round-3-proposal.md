@@ -1,6 +1,10 @@
 # Eval round 3, proposal
 
-**Status: proposed, not sealed, not run.** Nothing here changes the
+**Status: adopted by the maintainer on 2026-12-22 and sealed:** see
+[round 3](2026-12-22-claude-code-round-3/README.md). The text below is the
+proposal as written on 2026-12-21.
+
+~~Status: proposed, not sealed, not run.~~ Nothing here changes the
 comparison rule or the threshold the maintainer adopted on 2026-12-21
 (6 briefs won out of 6). Whether to run this round, and how to score it,
 is the maintainer's decision, registered in the
