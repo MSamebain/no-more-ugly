@@ -44,7 +44,7 @@ The NMU-041 budgets are measured on the deployed preview, never localhost: media
 - Badges for waiting work, review queue, open tasks, legible at a glance, meeting 11 px text (NMU-021).
 - Desktop may keep its sidebar. Say clearly what is mobile-only and never degrade desktop to fix mobile.
 
-## Safe areas, the silent killer
+## Safe areas
 
 - `viewport-fit=cover` is mandatory, otherwise safe-area insets report zero and every padding you wrote does nothing.
 - Fixed bars respect `safe-area-inset-top`, `bottom`, `left`, `right`. Landscape included.
@@ -72,7 +72,7 @@ A destination cut off or covered is an NMU-023 finding, with the size it was see
 
 ## Density
 
-Mobile density is its own scale. Titles, cards and rows sized for a phone held in one hand, not desktop values shrunk. Compact bar, refined icons and labels, discreet badges, targets preserved. If it looks big in a screenshot, it is big.
+Mobile density is its own scale. Titles, cards and rows sized for a phone held in one hand, not desktop values shrunk. Compact bar, refined icons and labels, discreet badges, targets preserved.
 
 ## Layout
 
@@ -106,8 +106,8 @@ The centre is the installed web app, so the install itself is gated:
 
 ## Retest, one hand
 
-Give the human precise gestures: bottom bar everywhere, main screens in one tap, central creation, badges, More page search and projects, back visible, toast above the bar, nothing hidden at the bottom of lists, portrait and landscape, installed app closed and reopened.
+Give the human precise gestures: bottom bar, one-tap screens, creation, badges, More page, back, toast above the bar, end of lists, both orientations, installed app closed and reopened.
 
 ## Viewport-audit before delivery
 
-Mobile claims are proven by the viewport-audit protocol in [states.md](states.md), installed web app included. Widths not checked are written Not reviewed in the report, with the human retest that would settle them; landscape is not one of them when a bar is fixed or a drawer opens.
+The viewport-audit protocol is in [states.md](states.md). Widths not checked are written Not reviewed in the report, with the human retest that would settle them; landscape is not one of them when a bar is fixed or a drawer opens.

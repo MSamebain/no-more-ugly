@@ -32,8 +32,8 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | Report block with a smaller model | [3.1.0 proof](evals/2026-12-22-3-1-0/control.md#results-after-adoption): 5 whole blocks of 9 before the delivery checklist asked for it again, 9 of 9 after, then 5 of 6 on more runs of one brief. The pinned model: every review of the day | P2 minor | Watch; rerun when a report drops it on the pinned model | Open, watch, narrowed |
 | Already-good screen redesigned by a smaller model | Same record: over 18 with-skill runs of the already-good brief, 10 to 182 changed lines, five of them above 60, against 32 to 106 over nine runs without the skill. The median is lower with the skill, the worst run is not | P2 minor | Say in the delivery checklist, for a passing screen, that refinements are counted, at most three (NMU-034), then measure on six runs an arm | Open |
 | Directions compared, shown to the user | 3.2.0, navigation remakes: on 3.1.0, 1 of 3 built, none named another direction; on 3.2.0, 4 of 4 built. The other directions were named in 1 of 3 answers, then in the only run made after the wording asked for it | P2 minor | Three more runs, bar 3 of 3 | Open |
-| Applicability of NMU-005, 007 and 017 | Same fact, a finding in one review and a hypothesis in the next, on 3.1.0. On 3.2.0 NMU-007 is a finding in 3 of 3, NMU-017 in 2 of 3. Texts unchanged, postponed by the maintainer | P2 minor | "Main task" for 007, "back only: root screen" for 017, "main screen or creation only via menu" for 005, then the sealed controls | Open, postponed |
 | Instructions cut at reading | One review of three on 3.1.0 cited states.md without having been shown it: grouped commands are cut past a size | P2 minor | Ask to read each reference alone and whole | Open, postponed |
+| Business rule added on a fix | [Fictional dashboard case](cases/2026-12-22-dashboard-form/README.md), 3.3.0: asked to fix, the agent also refused an empty customer and a quantity under 1, said so and asked after the fact | P2 minor | Watch; the safety section already says to ask first | Open, watch |
 | Words loaded | Mobile review 5,308 words, target 4,800 in the [standards](../STANDARDS.md) | P2 minor | Move installed-app rules and stress protocols to files read on need, measured on verdicts | Open, postponed |
 | NMU-006 and essential motion | [3.1.0 proof](evals/2026-12-22-3-1-0/README.md#seen-not-declared): NMU-039 and NMU-045 set essential motion aside, NMU-006 does not; one run asked whether a simulation started with Enter counts as an animated keyboard action. Kept as a hypothesis, no false refusal | P3 polish | Decide whether NMU-006 takes the same bounded exception when that card next changes | Open |
 | Browser specification blind to the cards' exceptions | It lists inline links, unstyled controls, inactive text, logotypes and spaced dense targets as failures; the cards set them aside since 3.1.0. Written in "What it cannot prove" | P3 polish | Recognise the three that a page can tell by itself, inline link, disabled control and spacing, in a later version, measured on fixtures | Open |
@@ -45,6 +45,12 @@ reserve waits for the blockers to close; the maintainer decides, eyes open.
 | W2 | Proof breadth beyond mobile | One lived product, stated in README limits and llms.txt | Desktop, forms, dashboards, landing references | No worked prove claim for those surfaces; announcement states the limit | Second-domain prove case in v2 format, or expiry review renewing with a new reason | Maintainer | 2027-01-31, or a second-domain prove case, whichever comes first |
 
 An expired waiver equals failure: at expiry it is renewed with a new reason or the gap returns to blocker.
+
+## History, fixed in 3.3.0
+
+| Gap | Fixed by | Proof |
+|---|---|---|
+| Applicability of NMU-005, 007 and 017: the same fact, a finding in one review and a hypothesis in the next | 3.3.0: main screens, creation and the screen's main task count as frequent, no usage data needed; a root screen still owes its active state; two hypothesis examples that asked for usage figures replaced | [Three rules](evals/2026-12-22-3-3-0/README.md): 3 of 3 each, silent on the already-good screen, 14 rules of 14 in common over three reviews |
 
 ## History, fixed in 3.1.0
 

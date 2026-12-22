@@ -48,6 +48,7 @@ tests under that folder.
 - [Security](../SECURITY.md) and [code of conduct](../CODE_OF_CONDUCT.md):
   what to report, where, and what to expect.
 - [CITATION.cff](../CITATION.cff): how to cite a version.
+- [Roadmap](roadmap.md): what comes next and what would prove it.
 - [Roadmap to 3.1.0](roadmap-3.1.md): what was decided, where it stands,
   questions left.
 - [Known gaps](known-gaps.md): the register, open gaps, waivers, history.
