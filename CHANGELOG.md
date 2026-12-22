@@ -5,7 +5,8 @@ Versions are numbered and motivated. A threshold change is a behaviour change, a
 ## 3.2.0 — 2026-12-22
 
 Minor: when NMU-033 applies changes, and what the agent does on an order to
-redo or create. Prepared on branch `reference/claude-mise-a-niveau`. No
+redo or create. Prepared on branch `reference/claude-mise-a-niveau`, merged
+into `main` the same day. No
 threshold, severity or ID changes; the report stays v3.
 
 - **Redo and create build.** Two or three directions are compared, different
