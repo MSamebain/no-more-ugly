@@ -1,6 +1,6 @@
 # Rejection criteria
 
-Canonical rule index, loaded at every route. Each rule is one line below, with its threshold, and one card file in references/cards, read before its ID is cited: severity, source, method, applicability, non-applicability, examples, waiver template, test, and the link to its page for human readers in docs/rules. Threshold values live in this index only; other files cite the ID. The skill does not load the pages; where a page differs from its card, the card holds. Below a blocker threshold, remake, never decorate. A verdict needs rule, applicability evidence on this surface, and one correction; otherwise write a hypothesis. A suspicion never raises severity.
+Canonical rule index, loaded at every route. Threshold values live in this index only; other files cite the ID. The rule pages for human readers are not loaded; where a page differs from its card, the card holds.
 
 ## Card index
 
@@ -58,12 +58,12 @@ One line per rule: ID, title, severity, threshold, when it applies and when it d
 - **Triple proof.** Missing a leg, write a hypothesis with what would settle it. Hypotheses never block delivery; verdicts do. A finding takes the severity of the rule it proves; a rule only suspected on the same element is a separate hypothesis line.
 - **Applicability is what the user meets.** A value that fails its threshold but is not rendered on the reviewed surface, a token no visible text uses, a style for a state that cannot be reached, is a hypothesis or registered debt, never a verdict.
 - **Methods.** A number measured another way than the card's method is reported with its method. Lab numbers are labelled lab; field numbers name their percentile.
-- **Verdict words.** PASS, REVISE, ESCALATE to the human, each with evidence and the smallest useful correction; the report's Verdict line holds one. A REVISE carrying a P0 is a refusal: the screen does not ship.
+- **Verdict words.** PASS, REVISE or ESCALATE, as SKILL.md defines them. A REVISE carrying a P0 is a refusal: the screen does not ship.
 - **IDs are stable.** A retired rule keeps its ID and is marked retired.
 
 ## Living gap register
 
-Known gaps live in one register in the product documentation. Each entry states location, trigger, severity, chosen fix and state. Fix gaps in one block, except a critical gap harming users now. Exceptions are waivers: reason, exact scope, cap, test, owner, expiry or review trigger, never silently extended. Fixed gaps move to history with the commit. Baseline honesty: gaps before, gaps after, new gaps named as failures of the lot. Worked example: [examples/gap-register.md](../examples/gap-register.md).
+Known gaps live in one register in the product documentation. Each entry states location, trigger, severity, chosen fix and state. Fix gaps in one block, except a critical gap harming users now. Exceptions are waivers, below. Fixed gaps move to history with the commit. Baseline honesty: gaps before, gaps after, new gaps named as failures of the lot. Worked example: [examples/gap-register.md](../examples/gap-register.md).
 
 ## Same-state proof
 
@@ -71,4 +71,4 @@ Before and after share data, filters, selection, account state, viewport and the
 
 ## Waivers
 
-A waiver is a documented temporary decision not to apply a rule. Expired waiver equals failure. Useless waiver equals failure. Waivers are counted in every report and a delivery that adds one says so in its headline. A waived P0 stays P0, its expiry next to it. Renewal needs a new reason. Example: a validation toast may exceed the NMU-007 cap because it is the satisfaction moment the user asked to feel, capped at 600 ms total, once, errors sober, reduced motion respected; the cap lives in the test, so a drift fails loudly. See NMU-032.
+A waiver is a documented temporary decision not to apply a rule. It has a reason, exact scope, cap, test, owner and expiry, never silently extended. Expired or useless, it is a failure. Waivers are counted in every report and a delivery that adds one says so in its headline. A waived P0 stays P0, its expiry next to it. Renewal needs a new reason. The cap lives in the test, so a drift fails loudly. Example: a validation toast past the NMU-007 cap, in [animation](animation.md). See NMU-032.

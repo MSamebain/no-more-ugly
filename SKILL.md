@@ -11,7 +11,7 @@ metadata:
 
 Entry point; travels with its folder. If links do not resolve, STOP and ask for the whole folder at the reviewed commit. Never load rules from a moving remote branch.
 
-Refuse unproven product UI and UX. Below a blocker threshold, remake the screen and journey; do not decorate either. Threshold values live only in the [rejection index](references/rejection.md); cite IDs elsewhere.
+Refuse unproven product UI and UX. Below a blocker threshold, remake the screen and journey; do not decorate either. Thresholds live only in the [rejection index](references/rejection.md).
 
 ## Ten non-negotiable rules
 
@@ -28,11 +28,11 @@ Refuse unproven product UI and UX. Below a blocker threshold, remake the screen 
 
 ## Refuse first, by ID
 
-Blockers are NMU-001 to NMU-015, NMU-037 and NMU-038 in the [rejection index](references/rejection.md), which gives each threshold. Before citing an ID, read its card file, `references/cards/<ID>.md`: source, method, applicability, non-applicability, examples, waiver, test. A suspected blocker is a hypothesis line; it never raises another finding. A failing value not rendered on the reviewed surface is hypothesis or registered debt, not verdict.
+Blockers are NMU-001 to NMU-015, NMU-037 and NMU-038 in the index. Before citing an ID, read its card file, `references/cards/<ID>.md`: source, method, applicability, non-applicability, examples, waiver, test.
 
 ## STOP and intent
 
-Missing product, brand, business, naming, data, permission, price, legal or classification decision: STOP, recommend, state implication, give options, continue unrelated work. Unmeasured contrast, uncounted taps and untested phone claims are inventions; write `not verified`.
+Missing product, brand, business, naming, data, permission, price, legal or classification decision: STOP, recommend, state implication, give options, continue unrelated work.
 
 ## Safety
 
@@ -68,8 +68,6 @@ Host product context is read before judging and does not count against three; no
 3. Implement only authorised scope; never change business rules silently.
 4. Verify applicable cards; fix touched blockers and majors in same lot.
 5. Report: a summary of three to five lines, 60 words at most: verdict, worst defects, what the fix changes, decision needed. Then the whole v3 block, always. After it, only one question if one blocks; a review with an open P0 or P1 asks "Apply these corrections?". A decision that blocks one correction holds back no other. Never claim browser, phone, install or user test not done.
-
-Existing debt is named, counted, scheduled; new gap from your lot is failure of your lot.
 
 ## Classification
 

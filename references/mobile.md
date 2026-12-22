@@ -22,8 +22,6 @@ Worked example: [examples/mobile-classification.md](../examples/mobile-classific
 
 ## Canonical primitives, one source per responsibility
 
-One place per responsibility, or the copies start lying to each other:
-
 - One top bar, one bottom bar, one More page pattern, one sheet, one touch list row, one empty state, one toast. Named primitives, consumed everywhere, never recreated locally per screen.
 - One source for navigation items and badges, one for safe-area padding, one for target sizes. A screen that hard-codes its own bar height or badge logic is refused until it consumes the primitive.
 - When a primitive is missing, create it once, name it, use it. When two lists say the same thing, delete one in the same lot.
@@ -34,11 +32,7 @@ Mobile adaptation is fenced by its breakpoint: desktop stays identical, pixel fo
 
 ## Measured budgets, on the deployed preview
 
-Local numbers flatter. Budgets are measured on the deployed preview, real network, real shell:
-
-- Lighthouse mobile performance at least 80, accessibility at least 90, on the preview URL, not localhost: median of three runs, default mobile profile (NMU-041). Layout shift under 0.1, largest contentful paint at most 2.5 s (NMU-041).
-- Installed web app shell loads usefully before secondary data; request count before the useful screen reported.
-- A budget missed on preview is a major, recorded in the gap register with its chosen fix, never rounded up in the report.
+The NMU-041 budgets are measured on the deployed preview, never localhost: median of three runs, default mobile profile, with the request count before the useful screen. A miss is a major, recorded with its chosen fix, never rounded up.
 
 ## Navigation
 
@@ -116,4 +110,4 @@ Give the human precise gestures: bottom bar everywhere, main screens in one tap,
 
 ## Viewport-audit before delivery
 
-Mobile claims are proven by the viewport-audit protocol in [states.md](states.md): 320 px to desktop, portrait and landscape, installed web app included, captures annotated with width, target sizes and safe-area insets. Widths not checked are written Not reviewed in the report, with the human retest that would settle them; landscape is not one of them when a bar is fixed or a drawer opens.
+Mobile claims are proven by the viewport-audit protocol in [states.md](states.md), installed web app included. Widths not checked are written Not reviewed in the report, with the human retest that would settle them; landscape is not one of them when a bar is fixed or a drawer opens.
