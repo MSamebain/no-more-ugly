@@ -413,7 +413,7 @@ changed code were run.
 | NMU-023, `viewport-fit` absent | Fail, NMU-023, 4 of 4 contexts, as run 4 |
 | NMU-037 outline removed, faint ring, custom control | Each fails on NMU-037 as in run 4: no indicator on three stops; 1.36:1, light only; custom checkbox without indicator |
 
-**Run 6, 2026-12-22, 3.0.2 specification (above):** Node v22.23.5,
+**Run 6, 2026-12-22, 3.0.2 specification:** Node v22.23.5,
 Playwright 1.63.0, Chromium 158.0.8127.88, every fixture of
 [fixtures/README.md](fixtures/README.md), copied into a host project
 outside this repository. Change since run 5: several Tab presses on the
@@ -432,3 +432,26 @@ both versions.
 | One control, must pass | Pass | Pass, 4 of 4 contexts |
 | Compliant; NMU-004 checkbox; NMU-023 focus clear, must pass | Pass, runs 4 and 5 | Pass, 4 of 4 contexts each |
 | Every other variant | Fails on its ID, runs 3 to 5 | Fails on its ID, same values |
+
+**Run 7, 2026-12-22, 3.1.0 specification (above):** Node v22.24.0,
+Playwright 1.63.0, Chromium 159.0.8154.112, every fixture of
+[fixtures/README.md](fixtures/README.md) and the two
+[terrain case](../docs/cases/README.md) screens, on both versions, in a
+host project outside this repository. Change since run 6: the page is
+measured once its finite animations have ended, and the host may give a
+ready selector or declare a pointer-only screen.
+
+| Fixture | 3.0.2 specification | 3.1.0, no option | 3.1.0 with the option |
+|---|---|---|---|
+| The 22 fixtures of run 6 | As run 6 | Same failures, same values | Not run |
+| Entry fade, must pass | Fail, NMU-003, first frame read at 1:1 | Pass, 4 of 4 contexts | Not needed |
+| Late row | Pass, row missed | Pass, row missed | `NMU_READY`: fail, NMU-003, 4.48:1, 4 of 4 |
+| Ready selector absent | No such option | No such option | `NMU_READY`: fail after 10 s, 4 of 4 |
+| Pointer only, 36 px targets, no `viewport-fit` | Fail, NMU-001 and NMU-023 | Same | `NMU_POINTER_ONLY`: pass, 2 of 2 |
+| Long finite pulse, 7 s | Fail, NMU-007 and NMU-045 | Same | Not needed |
+| AI conversation screen | Fail, suggestion button at 1:1 on NMU-003, and NMU-037 | Pass, 4 of 4 contexts | Not needed |
+| Desktop product screen | Fail; among others NMU-001 on touch, NMU-023, and NMU-007 and NMU-045 on the 800 ms spinner cycle; table rows missed | Same | Both options: those four gone; NMU-003, NMU-037, NMU-042 and NMU-044 stay, all in that case's grid; the 20 rows measured |
+
+The AI screen passes because its eight expected defects live in states
+this specification does not reach; a pass here is not a pass of the
+screen.

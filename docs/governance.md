@@ -28,7 +28,7 @@ renumbered (1.4.0 changelog).
 | Deprecated | The same three places, its index line and card saying "Deprecated in x.y.z", why, and what replaces it, if anything | Yes, until retired |
 | Retired | The index line and card kept and marked "Retired in x.y.z", the page kept with its history | No; a line citing it does not conform for skill versions after retirement |
 
-On 2026-12-22, in 3.0.2, all 45 rules, NMU-001 to NMU-045, are active.
+On 2026-12-22, in 3.1.0, all 45 rules, NMU-001 to NMU-045, are active.
 None is deprecated or retired.
 
 ### Transitions and versions
@@ -36,7 +36,7 @@ None is deprecated or retired.
 | Change | Version | Precedent |
 |---|---|---|
 | Proposed to active, a new ID | Minor, announced, motivated | 1.4.0 added NMU-037 to NMU-045 |
-| Threshold, severity or applicability changed | Minor, announced, motivated, a history row on the rule page | 2.1.0 changed NMU-011 applicability |
+| Threshold, severity or applicability changed | Minor, announced, motivated, a history row on the rule page | 2.1.0 changed NMU-011 applicability; 3.1.0 changed nine cards |
 | Active to deprecated | Minor, announced, with the reason and the replacement | None yet |
 | Deprecated to retired | Minor, at the earliest one released minor version after deprecation; delay confirmed by the maintainer on 2026-12-22 | None yet |
 | Card or page reworded, same meaning | Patch; a minor when it restructures what the agent loads or the rule pages | 2.0.1, a patch: sentences where an ID had replaced a number reworded; 2.3.0 card split, a minor |
@@ -114,8 +114,8 @@ so old reports and links still resolve.
 Decisions read from the changelog and the register. Versions after 2.0.2
 exist on review branches, `reference/claude-phase-*`,
 `reference/claude-improvements`, `reference/claude-decisions`,
-`reference/claude-report-v3`, `reference/claude-eval-round-3` and
-`reference/claude-3-0-2-decisions`, and wait for the maintainer's merge; until then they are proposals, recorded as such.
+`reference/claude-report-v3`, `reference/claude-eval-round-3`,
+`reference/claude-3-0-2-decisions` and `reference/claude-3-1-0`, and wait for the maintainer's merge; until then they are proposals, recorded as such.
 
 | Date | Version | Decision | Motivation | Where |
 |---|---|---|---|---|

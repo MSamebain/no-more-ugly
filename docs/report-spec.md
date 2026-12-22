@@ -7,7 +7,7 @@ without reading the skill.
 | | |
 |---|---|
 | Contract | Report format v3, fixed in 3.0.0 (2026-12-22). Format v2 ran from 2.0.0 to 2.5.0 |
-| This specification | Revision 3, 2026-12-22, written for skill 3.0.2; revision 2 described the same v3, revision 1 described v2 |
+| This specification | Revision 4, 2026-12-22, written for skill 3.1.0; revision 3 was written for 3.0.2, revision 2 described the same v3, revision 1 described v2 |
 | Normative text | [SKILL.md](../SKILL.md) lines 86 to 104, the operating rules of the [rule index](../references/rejection.md) lines 57 to 62 and its Waivers section, line 74, and the last line of the [review checklist](../checklists/review.md) |
 | Precedence | Where this page and the normative text differ, the normative text holds and this page is the bug, as rule pages are for their cards |
 | Skill loads it | No. Agents read SKILL.md; this page is for people and tools |
@@ -20,9 +20,9 @@ not hold under [Additions refused](#additions-refused). How to read or convert a
 ## Terms
 
 - **Rule ID.** `NMU-` and three digits, NMU-001 to NMU-045 from 1.4.0 to
-  3.0.0. The [rule index](../references/rejection.md#card-index) gives
-  each one its title, severity and threshold; its card file gives source,
-  method, applicability and examples; its [page](rules/README.md)
+  3.1.0. The [rule index](../references/rejection.md#card-index) gives
+  each one its title, severity, threshold and, since 3.1.0, applicability;
+  its card file gives source, method and examples; its [page](rules/README.md)
   explains it.
 - **Severity.** P0 blocker: the screen is remade, not shipped. P1 major:
   fixed in the same lot as the work that touched it. P2 minor: fixed when
@@ -413,3 +413,4 @@ The two additions still pending were refused by the maintainer on
 | 2.3.2 | This specification, revision 1; the contract is unchanged |
 | 3.0.0 | Report format v3: Skill and Verdict lines; location without code and line ranges; `none` for empty lists; cap of 15 findings; `fixed, <measure after>` on findings fixed in the lot. Revision 2 of this page, with the migration from v2 |
 | 3.0.2 | What conforms is unchanged. SKILL.md asks for the block in every final report and carries its version on the Skill line; O3, O5, O8 and O9 settled, two additions refused. Revision 3 of this page |
+| 3.1.0 | What conforms is unchanged: report format v3, and both applicability fields of each card now also stand on its index line. Revision 4 of this page |
