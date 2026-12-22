@@ -8,43 +8,54 @@
 [![Aucun script, hook ou télémétrie](https://img.shields.io/badge/no-script%20%C2%B7%20hook%20%C2%B7%20telemetry-black.svg)](#installation)
 [![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
 
-![No More Ugly — Refuse unproven product UI and UX. Un écran mobile refusé, menu latéral, icônes minuscules, anneau de chargement fantôme et toast incertain, à côté d'un écran prouvé, ligne de chargement, grand bouton Done et barre basse. Mesuré : cibles de 32 px à 48 px, contraste de 1,34:1 à 7:1, 3 touches à 1 touche](assets/no-more-ugly-hero.png)
-
-No More Ugly est un petit skill tranchant pour les agents IA qui construisent ou modifient des interfaces produit. Il leur apprend à refuser les interfaces et expériences qui ne peuvent pas se prouver : seuils mesurés, touches comptées, navigation, états, chargement honnête, animation, accessibilité, rapport de livraison chiffré. Terrain : produit mobile quotidien et webapp installée d'abord, produit desktop, formulaires et tableaux de bord denses, landing et surfaces de marque sous la direction de la marque.
-
-Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. Chaque refus a produit un meilleur écran. Ce skill transforme ces refus en méthode.
-
-Les skills de design conseillent bien. Le conseil n'est pas la livraison : le jour où ce skill est né, l'humain est repassé au moins quatre fois derrière l'agent. Mesuré depuis, avec le même modèle : une revue sans le skill trouve presque les mêmes défauts plantés ; avec lui, les rapports portent des gestes de retest humain dans 18 exécutions sur 18 contre 0 sur 18, et des mesures navigateur dans 15 sur 18 contre 1 sur 18, pour environ trois fois le temps et quatre fois le coût par exécution ([tour 2 des évals](docs/evals/2026-12-21-claude-code-round-2/results.md), en anglais). Quand l'agent modifie un écran, défauts plantés encore en échec après l'exécution : 0 sur 21 avec le skill contre 6 sur 21 sans ; sur un écran qui n'a rien à refaire, 100 lignes modifiées contre 367 ([tour 3 des évals](docs/evals/2026-12-22-claude-code-round-3/results.md), en anglais). Les autres skills aident à concevoir ; No More Ugly refuse de livrer tant que ce n'est pas prouvé. Les leçons payées deviennent des règles : chaque échec réel devient un seuil écrit, un test, ou une ligne au registre.
-
-Par Mathieu Delahousse, directeur créatif à Bordeaux.
-
 English: [README.md](README.md)
 
-Mots-clés : UI, UX, product design, UX mobile, webapp installée, produit desktop, formulaires, tableaux de bord, landing pages, surfaces de marque, accessibilité, revue design, agents IA.
+![No More Ugly — Refuse unproven product UI and UX. Un écran mobile refusé, menu latéral, icônes minuscules, anneau de chargement fantôme et toast incertain, à côté d'un écran prouvé, ligne de chargement, grand bouton Done et barre basse. Mesuré : cibles de 32 px à 48 px, contraste de 1,34:1 à 7:1, 3 touches à 1 touche](assets/no-more-ugly-hero.png)
+
+Votre agent dit que l'écran est fini. L'est-il ? No More Ugly lui fait mesurer l'écran, refuser ce qui échoue, le réparer quand vous le demandez, et écrire ce qu'il n'a pas pu vérifier.
+
+C'est un dossier de Markdown pur que votre agent lit. Rien ne s'exécute. Il couvre d'abord le produit mobile quotidien et la webapp installée, puis le produit desktop, les formulaires et tableaux de bord denses, et les landing pages sous la direction de votre marque.
+
+## Voir la différence
+
+![Gros plans du même écran fictif de commandes, avant et après une exécution. Bouton Export et sa note : contraste du texte 2,72:1 puis 5,86:1, anneau de focus 1,32:1 puis 7,46:1. État d'une commande : une pastille de couleur seule, puis la pastille avec On time ou Late, et des montants alignés. Commande refusée : le mot Error et des champs vidés, puis la raison, quoi faire, et la saisie gardée](assets/before-after-dashboard.png)
+
+Une demande, une exécution, sur l'écran fictif d'une boulangerie avec huit défauts plantés : les huit ont disparu et les chiffres n'ont pas bougé. L'agent a aussi ajouté une règle de formulaire que personne n'avait demandée, et l'a dit. [Grille, mesures et rapport complet](docs/cases/2026-12-22-dashboard-form/README.md) (en anglais).
 
 ## Démarrage rapide
-
-Trois gestes, visés en 60 secondes pour qui découvre le skill. Cet objectif n'est pas encore mesuré avec un lecteur extérieur ; l'installation a pris 2,9 s et 3,3 s dans un dossier vide le 2026-12-21 (installeur 1.12.1, Node 22, un conteneur cloud).
-
-**Installez-le** dans votre projet :
 
 ```bash
 npx skills add MSamebain/no-more-ugly --skill no-more-ugly
 ```
 
-**Demandez** à votre agent, en nommant le skill et le fichier :
+Puis demandez à votre agent, avec vos mots :
 
-> Review the screen in app.html with No More Ugly. Do not modify anything.
+| Vous voulez | Dites |
+|---|---|
+| Savoir ce qui ne va pas | Relis l'écran app.html avec No More Ugly. Ne modifie rien. |
+| Le faire réparer | Corrige cet écran avant la mise en ligne, avec No More Ugly. |
+| Le faire repenser | Refais la navigation mobile de cette app avec No More Ugly. |
 
-**Lisez** le rapport. Un court résumé vient d'abord, puis le bloc, dont la ligne Verdict dit PASS, REVISE ou ESCALATE. Une ligne P0 veut dire que l'écran ne sort pas ; son ID de règle ouvre une [page de règle](docs/rules/README.md) qui dit pourquoi. Not reviewed liste ce qui n'a pas été vérifié ; Human retest donne les gestes qui tranchent le reste. Refusé et vous n'êtes pas d'accord : [pourquoi mon écran est-il refusé ?](docs/faq.md) (en anglais)
+Les essais publiés ont utilisé des demandes en anglais.
 
-Sans installer : donnez à votre agent le dossier entier au commit exact que vous avez relu, jamais [SKILL.md](skills/no-more-ugly/SKILL.md) seul ni une branche qui bouge, avec la même demande. Chaque chemin d'installation, par agent : [Installation](#installation). Ce que le skill ne fait pas, et quand un autre outil convient mieux : [positionnement](docs/positioning.md) (en anglais).
+**Lisez la réponse.** Un court résumé vient d'abord, puis un rapport dont la ligne Verdict dit PASS, REVISE ou ESCALATE. Une ligne P0 veut dire que l'écran ne sort pas ; son ID de règle ouvre une [page de règle](docs/rules/README.md) qui dit pourquoi. Not reviewed liste ce qui n'a pas été vérifié, Human retest les gestes qui vous restent. Vous n'êtes pas d'accord : [pourquoi mon écran est-il refusé ?](docs/faq.md) (en anglais)
 
-## L'ennemi
+Un autre agent, une copie manuelle ou un commit figé : [Installation](#installation).
 
-L'interface produit moyenne livrée sans preuve. Fonctionnelle mais fatigante. Pensée desktop, compressée sur mobile. Décorée avant d'être juste. Animée là où elle devrait être instantanée, invisible là où elle devrait se sentir. Indicateurs de chargement qui ne montrent rien. Navigation qui demande deux mains et une prière.
+## Ce que ça change, mesuré
 
-No More Ugly ne promet pas le beau. Il promet le refus : sous le seuil, l'écran est refait, pas décoré.
+Même modèle, mêmes écrans fictifs, avec et sans le skill. Trois exécutions par brief : de petits échantillons, une tendance et non un taux.
+
+| | Sans | Avec | Source |
+|---|---|---|---|
+| Défauts plantés encore en échec après une refonte, trois exécutions cumulées | 6 sur 21 | **0 sur 21** | [tour 3](docs/evals/2026-12-22-claude-code-round-3/results.md) |
+| Lignes modifiées sur un écran prévu déjà bon, trois exécutions cumulées | 367 | **100** | [tour 3](docs/evals/2026-12-22-claude-code-round-3/results.md), avec sa réserve : l'écran cachait un vrai défaut |
+| Revues qui disent quoi retester à la main | 0 sur 18 | **18 sur 18** | [tour 2](docs/evals/2026-12-21-claude-code-round-2/results.md) |
+| Revues appuyées sur des mesures navigateur | 1 sur 18 | **15 sur 18** | [tour 2](docs/evals/2026-12-21-claude-code-round-2/results.md) |
+
+**Ce que ça ne change pas.** Pour une simple revue, le même modèle sans le skill trouve presque les mêmes défauts plantés, et le skill prend environ trois fois le temps et quatre fois le coût ([tour 2](docs/evals/2026-12-21-claude-code-round-2/results.md)). Le seuil fixé pour les évaluations, 6 briefs gagnés sur 6, n'est pas atteint : [tour 1](docs/evals/2026-12-21-claude-code/README.md), 3 gagnés, 2 nuls, 1 perdu ; tour 2, 1 gagné, 5 nuls, 0 perdu. Aucun lecteur extérieur ne l'a encore testé.
+
+Autres preuves, défaites comprises (en anglais) : [trois revues d'un même écran, les 14 mêmes règles à chaque fois](docs/evals/2026-12-22-3-3-0/README.md), [les exceptions laissées en paix](docs/evals/2026-12-22-3-1-0/README.md), [un contrôle des refontes qui a manqué sa barre](docs/evals/2026-12-22-directions/README.md), [un cas par terrain](docs/cases/README.md), [les mots chargés](docs/load-budget.md), [chaque exécution d'agent, datée](docs/agent-trials.md), [les écarts ouverts](docs/known-gaps.md).
 
 ## Ce qu'il refuse
 
@@ -76,33 +87,9 @@ Quatre verbes maximum. Chacun est une phrase qu'un humain peut dire et qu'un age
 - **`mobile`** — passer en produit mobile quotidien. Une main, barre basse et page Plus par défaut, zones de sécurité, touches comptées avant et après.
 - **`prove`** — prouver la livraison. Checklist, chiffres, limites honnêtes, retest humain précis. Jamais prétendre un test non effectué.
 
-Prompts à essayer : [examples/prompts.md](skills/no-more-ugly/examples/prompts.md)
-
-## Avant et après
-
-Cas réels anonymisés, même écran, même brief, même état, chiffres avant et après. La preuve avant et après est ici même-état : mêmes données, filtres, sélection et viewport, densité utile comptée, sinon c'est du marketing.
-
-1. [Le toast invisible](skills/no-more-ugly/examples/before-after/01-toast.md) — retour émis après les appels réseau, perçu comme rien, puis immédiat, perceptible, réglé à l'œil.
-2. [Le menu mobile incliquable](skills/no-more-ugly/examples/before-after/02-mobile-nav.md) — menu latéral, voile interceptant, boutons dans la zone de l'indicateur d'accueil, puis barre basse, touches comptées, vraies zones de sécurité.
-3. [L'anneau fantôme](skills/no-more-ugly/examples/before-after/03-loading-line.md) — anneau pâle de 20 px à 0 %, contraste 1,34:1, puis ligne sous le header, rampe plafonnée, réel dominant.
-4. [Classer les modules A, B, C](skills/no-more-ugly/examples/mobile-classification.md) — pleinement mobile, consultation dégradée, ou desktop assumé, décidé par écrit avant de coder.
-5. [Le registre vivant des écarts](skills/no-more-ugly/examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
-6. [Rapport prove : navigation mobile](skills/no-more-ugly/examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
-7. [Audit localisé, IDs de règles](skills/no-more-ugly/examples/audit-file-line.md) — un rapport v3 : verdict d'abord, constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
-8. [Test de revue sur app fictive](skills/no-more-ugly/examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit ; son empreinte de scellé a été gardée hors du dépôt, on ne peut donc pas la vérifier depuis le dépôt.
-
-## Preuves dans ce dépôt
-
-Ce qui a été mesuré sur le skill lui-même, défaites comprises. Les exécutions sont datées et leurs rapports finaux publiés mot pour mot ; quand une grille les note, elle a été commitée avant qu'elles ne tournent.
-
-1. [Évaluations contre l'absence de skill](docs/evals/2026-12-21-claude-code/README.md) — six briefs fictifs, 36 exécutions avec le même modèle, avec et sans le skill, grilles scellées avant les exécutions, chaque rapport publié. Tour 1 : 3 briefs gagnés, 2 nuls, 1 perdu. [Tour 2](docs/evals/2026-12-21-claude-code-round-2/README.md), écrans plus durs : 1 gagné, 5 nuls, 0 perdu. Le seuil adopté, 6 briefs gagnés sur 6, n'est pas atteint ; les écarts sont au registre. Le [tour 3](docs/evals/2026-12-22-claude-code-round-3/README.md) mesure les modifications, pas les revues : écran à refaire et écran déjà bon gagnés, livraison nulle, les items lus renotés à l'aveugle par un second correcteur.
-2. [Budget de chargement et rejeu](docs/load-budget.md) — les mots que charge un agent, par verbe et par route : l'index des règles et les fiches par ID de la 2.3.0 chargent 41 % à 50 % de moins sans fiche lue ; un rejeu de la revue de la phase 1, scellé avant les exécutions, garde la même qualité (en anglais).
-3. [Cas par terrain](docs/cases/README.md) — chaque terrain, mobile, produit desktop, formulaires et dashboards denses, landing et marque, sortie d'IA conversationnelle, a une revue sur écran fictif contre une grille scellée avant elle, chaque contrôle mesuré ; desktop et IA conversationnelle ajoutés en 2.3.1, une exécution à l'aveugle chacun, rapports mot pour mot. Les cas vécus hors mobile attendent du matériau réel (en anglais).
-4. [Spécification du rapport](docs/report-spec.md) et [gouvernance](docs/governance.md) — le rapport v3 champ par champ, valeurs permises, un exemple valide et un invalide, la migration depuis la v2, la règle de compatibilité et ce que la v3 laisse ouvert ; le cycle de vie d'une règle, les procédures de proposition et de faux refus, le journal des décisions. Ajoutées en 2.3.2 (en anglais).
-5. [Preuve de la 3.1.0](docs/evals/2026-12-22-3-1-0/README.md) — sept mesures scellées avant les exécutions : 38 exceptions sur 38 laissées en paix et 41 défauts sur 42 trouvés, un réglage inatteignable en paysage signalé dans 3 exécutions sur 3, un modèle plus petit qui gagne les deux mêmes briefs du tour 3 sur trois. Elle a aussi trouvé une régression, un envoi qui peut partir deux fois n'était plus refusé, corrigée et remesurée le jour même (en anglais).
-6. [Essais par agent](docs/agent-trials.md) — chaque exécution d'agent, datée, avec version, chemin d'installation, prompt et résultat : Claude Code a déclenché le skill seul ; Codex le liste depuis quatre dossiers, un essai de déclenchement reste à faire ; Cursor non lancé (en anglais).
-
 ![Chargement honnête et états : progression réelle à 72 pour cent avec retour au geste, état vide avec une sortie, état d'erreur avec un réessai](assets/loading-and-states.png)
+
+Prompts à essayer : [examples/prompts.md](skills/no-more-ugly/examples/prompts.md)
 
 ## Pourquoi pas un skill design plus grand ?
 
@@ -116,7 +103,7 @@ Utilisez les grands pour ce qu'ils font le mieux. No More Ugly est volontairemen
 | Goût et polish d'animation | Skills d'Emil Kowalski |
 | UI et UX produit quotidien, webapp mobile installée, produit desktop, formulaires et tableaux de bord denses, landing sous la direction de la marque, touches comptées, zones de sécurité, toast au geste, chargement honnête, rapport de livraison chiffré | **No More Ugly** |
 
-La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Les illustrations de ce README sont des images statiques ; rien ne s'exécute. Les faits, licences et dates derrière ce tableau, et ce que le skill ne fait pas : [positionnement](docs/positioning.md) (en anglais).
+La différence n'est pas plus de règles, c'est une porte de refus pour les écrans utilisés chaque jour, en Markdown pur, sans script, hook, télémétrie ni appel réseau. Les faits, licences et dates derrière ce tableau, et ce que le skill ne fait pas : [positionnement](docs/positioning.md) (en anglais).
 
 ## Installation
 
@@ -168,17 +155,30 @@ Vérification de confiance : le skill est en Markdown seulement ; le dépôt ajo
 
 ## La boucle de preuve
 
-Chaque livraison rapporte : classification par écran, baseline avant et après, règles appliquées avec chiffres, écarts trouvés et corrigés, état du registre avec exceptions bornées, limites honnêtes, retest humain en gestes précis. Une case non vérifiable est marquée non vérifiée, jamais cochée par optimisme.
+Une demande va vers un verbe et trois références au maximum. L'agent note l'état de départ, travaille, remesure sur le même état, et signale tout ce qu'il a aggravé. Chaque constat porte un ID de règle, un endroit et une mesure, sinon il s'appelle hypothèse. Une décision manquante est une question, jamais une invention. Déjà bon est un verdict valide : pas de refonte pour la refonte.
 
 ![Refusé, avec des chiffres : un rapport de revue d'écran listant P0 NMU-001 cible de 32 px contre un seuil de 44 px, P0 NMU-003 contraste de 1,34:1 contre 4,5:1, P1 NMU-016 trois touches comptées à une, et Not reviewed écrit](assets/report-with-numbers.png)
 
-La boucle est forcée, pas suggérée : intention routée vers un verbe et trois références maximum, gate d'intention avant de construire, modules classés A, B ou C avant de coder, baseline enregistrée et jamais aggravée, typecheck, tests et lint comparés à cette baseline, refus testé autant que le succès, budgets mesurés sur la preview déployée, écarts connus dans un registre vivant unique, waivers avec raison, périmètre et expiration. Les constats portent des IDs de règles stables et une triple preuve, sinon ce sont des hypothèses. L'avant et après est même-état, densité comptée. Protocoles de stress nommés : break, state-machine, viewport-audit, Not reviewed écrit pour chaque domaine non couvert. Une décision manquante est un STOP plus une question, jamais une invention. Une direction ouverte se montre en propositions à comparer, direction en cinq lignes, avant toute correction. Déjà bon est un verdict valide ; pas de redesign compulsif.
+Le rapport, champ par champ : [spécification](docs/report-spec.md) (en anglais). Checklists : [livraison](skills/no-more-ugly/checklists/delivery.md) · [revue](skills/no-more-ugly/checklists/review.md). Tests à copier dans votre projet : [tests/README.md](skills/no-more-ugly/tests/README.md).
 
-Checklists : [livraison](skills/no-more-ugly/checklists/delivery.md) · [revue](skills/no-more-ugly/checklists/review.md)
+## Exemples et références
 
-Tests à copier dans votre projet : [tests/README.md](skills/no-more-ugly/tests/README.md)
+<details>
+<summary>Huit exemples détaillés : cas anonymisés, rapports types, une revue fictive</summary>
 
-## Références
+- [Le toast invisible](skills/no-more-ugly/examples/before-after/01-toast.md) — retour émis après les appels réseau, perçu comme rien, puis immédiat, perceptible, réglé à l'œil.
+- [Le menu mobile incliquable](skills/no-more-ugly/examples/before-after/02-mobile-nav.md) — menu latéral, voile interceptant, boutons dans la zone de l'indicateur d'accueil, puis barre basse, touches comptées, vraies zones de sécurité.
+- [L'anneau fantôme](skills/no-more-ugly/examples/before-after/03-loading-line.md) — anneau pâle de 20 px à 0 %, contraste 1,34:1, puis ligne sous le header, rampe plafonnée, réel dominant.
+- [Classer les modules A, B, C](skills/no-more-ugly/examples/mobile-classification.md) — pleinement mobile, consultation dégradée, ou desktop assumé, décidé par écrit avant de coder.
+- [Le registre vivant des écarts](skills/no-more-ugly/examples/gap-register.md) — écarts connus en un seul endroit, sévérité, correctif retenu, exceptions bornées, historique avec commits.
+- [Rapport prove : navigation mobile](skills/no-more-ugly/examples/prove-mobile-navigation.md) — un `prove` complet sur un vrai écran : classification A, B, C, touches de référence, porte de refus, correction, après compté, registre des écarts, retest humain précis.
+- [Audit localisé, IDs de règles](skills/no-more-ugly/examples/audit-file-line.md) — un rapport v3 : verdict d'abord, constats un par ligne, `fichier:ligne — NMU-000 — P0 à P3 — preuve — correction`, triple preuve, Not reviewed écrit.
+- [Test de revue sur app fictive](skills/no-more-ugly/examples/review-fictional-app.md) — grille scellée avant revue, 11 défauts plantés sur 11 trouvés, 2 cibles non plantées manquées puis rattrapées au recontrôle, 0 faux positif, pièges gardés en hypothèses, biais écrit ; son empreinte de scellé a été gardée hors du dépôt, on ne peut donc pas la vérifier depuis le dépôt.
+
+</details>
+
+<details>
+<summary>Ce que lit l'agent, par sujet</summary>
 
 - [Rejet](skills/no-more-ugly/references/rejection.md) — index des règles avec seuils et sévérités, règles d'application, registre des écarts, dérogations ; une [fiche](skills/no-more-ugly/references/cards/NMU-001.md) par règle, lue avant de la citer
 - [Pages de règles](docs/rules/README.md) — une page par règle pour les lecteurs humains, non chargée par le skill : source vérifiée, raison, cas fictifs, exceptions, test, historique ; en anglais
@@ -193,9 +193,17 @@ Tests à copier dans votre projet : [tests/README.md](skills/no-more-ugly/tests/
 - [Contexte design](skills/no-more-ugly/references/design-context.md) — template léger de contexte produit et design depuis votre propre produit, limites connues, leçons des corrections
 - [Archétypes produit](skills/no-more-ugly/references/product-archetypes.md) — treize archétypes courts, risques dominants, états obligatoires, seuils à prouver
 
+</details>
+
+## D'où ça vient
+
+Né le 2026-12-18, après une journée entière à livrer une vraie interface produit avec une IA : une figure rejetée, un toast invisible, un menu mobile incliquable, un anneau de chargement fantôme. L'humain est repassé au moins quatre fois derrière l'agent, et chaque refus a produit un meilleur écran. Chaque échec réel devient désormais un seuil, un test ou une ligne au [registre](docs/known-gaps.md).
+
+Par Mathieu Delahousse, directeur créatif à Bordeaux. La suite : [feuille de route](docs/roadmap.md) (en anglais).
+
 ## Contribuer
 
-Proposer un critère de rejet avec preuve : cas réel anonymisé, mesure, seuil, avant et après, test si possible. Des données, pas une opinion. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+Proposer un critère de rejet avec preuve : cas réel anonymisé, mesure, seuil, avant et après, test si possible. Des données, pas une opinion. Voir [CONTRIBUTING.md](CONTRIBUTING.md). Comment changent les règles : [gouvernance](docs/governance.md) (en anglais).
 
 ## Crédits et licence
 
@@ -204,5 +212,7 @@ Esprit open source : apprendre des meilleurs, les créditer, améliorer sur un t
 Licence MIT. Voir [LICENSE](LICENSE).
 
 <small>Crédit : Ergot Studio.</small>
+
+Mots-clés : UI, UX, product design, UX mobile, webapp installée, produit desktop, formulaires, tableaux de bord, landing pages, surfaces de marque, accessibilité, revue design, agents IA.
 
 Comptes : 10 règles, 4 verbes, 13 archétypes, 45 IDs de règles, 45 fiches, 45 pages de règles, version 3.3.0.
